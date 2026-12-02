@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown Timer & Stopwatch</title>
+  <meta name="description" content="Free online countdown timer and stopwatch. Set timers, track elapsed time, with presets.">
+  <meta name="keywords" content="countdown timer, stopwatch, online timer, countdown, timer">
+  <link rel="canonical" href="https://toolsbase.uk/countdown-timer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+<meta property="og:title" content="Countdown Timer & Stopwatch">
+  <meta property="og:description" content="Countdown timer and stopwatch with presets.">
+  <meta property="og:url" content="https://toolsbase.uk/countdown-timer/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Countdown Timer","description":"Countdown timer and stopwatch","applicationCategory":"Utility","operatingSystem":"All"}</script>
+  <style>
+    :root { --tools-red: #185FA5; --tools-dark: #0C447C; --tools-light: #E6F1FB; --bg: #F7F8FA; --bg-card: #fff; --text: #2c2c2c; --text-light: #666; --text-muted: #999; --radius: 16px; --shadow: 0 4px 20px rgba(0,0,0,.06); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: var(--tools-red); text-decoration: none; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    nav { background: var(--bg-card); border-bottom: 1px solid #eee; padding: 14px 0; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-brand .brand-icon { font-size: 28px; }
+    .nav-brand { font-size: 20px; font-weight: 800; color: var(--tools-dark); display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a { padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text); transition: all .2s; }
+    .nav-links a:hover { background: var(--tools-light); color: var(--tools-dark); text-decoration: none; }
+        .hero-compact { padding: 24px 0 12px; text-align: center; }
+    .hero-compact .hero-inline { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .hero-compact .hero-icon { font-size: 32px; display: inline; }
+    .hero-compact h1 { font-size: 22px; font-weight: 800; color: var(--tools-dark); margin: 0; }
+    .hero-compact .hero-desc { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+    .tool-section { padding: 12px 0 36px; }
+    .tool-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+
+    .mode-tabs { display: flex; gap: 4px; margin-bottom: 20px; padding: 4px; background: var(--tools-light); border-radius: 14px; }
+    .mode-tab { padding: 10px 28px; border-radius: 10px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; background: transparent; color: #999; opacity: .7; transition: all .2s; }
+    .mode-tab:hover { opacity: 1; color: var(--text); background: rgba(255,255,255,.6); }
+    .mode-tab.active { opacity: 1; background: var(--tools-red); color: #fff; font-weight: 700; box-shadow: 0 3px 10px rgba(24,95,165,.3); }
+
+    .timer-display { text-align: center; padding: 24px 0 16px; }
+    .time-nums { font-size: 72px; font-weight: 800; color: var(--tools-dark); letter-spacing: 2px; font-variant-numeric: tabular-nums; line-height: 1; }
+    .time-nums .secs { color: var(--tools-red); }
+    .time-labels { display: flex; justify-content: center; gap: 40px; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    .time-labels span { width: 60px; text-align: center; }
+    .tenths { font-size: inherit; color: var(--tools-red); font-weight: 700; margin-left: 2px; }
+    .timer-status { font-size: 13px; color: var(--text-light); margin-top: 4px; font-weight: 500; }
+
+    .controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+    .ctrl-btn { padding: 10px 24px; border-radius: 10px; border: none; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s; }
+    .ctrl-btn.start { background: var(--tools-red); color: #fff; box-shadow: 0 3px 10px rgba(24,95,165,.2); }
+    .ctrl-btn.start:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(24,95,165,.3); }
+    .ctrl-btn.pause { background: var(--tools-dark); color: #fff; }
+    .ctrl-btn.pause:hover { background: var(--accent-dark); }
+    .ctrl-btn.reset { background: var(--bg); color: var(--text); border: 2px solid var(--line); }
+    .ctrl-btn.reset:hover { border-color: var(--tools-red); color: var(--tools-dark); }
+    .ctrl-btn:disabled { opacity: .4; cursor: not-allowed; transform: none !important; }
+
+    .input-area { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+    .input-area .input-label { font-size: 17px; font-weight: 700; color: var(--tools-dark); margin-right: 10px; white-space: nowrap; }
+    .input-area .input-group { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .input-area .input-group label { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; }
+    .input-area .sep { font-size: 18px; font-weight: 700; color: var(--text-muted); margin-top: -14px; }
+    .input-area input { padding: 8px 12px; border-radius: 8px; border: 2px solid var(--line); font-size: 16px; font-weight: 600; width: 64px; text-align: center; outline: none; }
+    .input-area input:focus { border-color: var(--tools-red); }
+    .input-area input::placeholder { color: #ccc; }
+
+    .presets { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+    .preset-btn { padding: 8px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-card); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .15s; color: var(--text); }
+    .preset-btn:hover { border-color: var(--tools-red); background: var(--tools-light); }
+    .preset-btn.active-preset { border-color: var(--tools-red); background: var(--tools-light); color: var(--tools-dark); font-weight: 700; }
+
+    .progress-bar { height: 6px; background: var(--bg); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; background: var(--tools-red); border-radius: 3px; transition: width .3s; width: 0%; }
+
+    .laps { margin-top: 16px; }
+    .laps h4 { font-size: 13px; font-weight: 700; color: var(--tools-dark); margin-bottom: 6px; }
+    .lap-table { width: 100%; border-collapse: collapse; }
+    .lap-table td { padding: 6px 10px; font-size: 13px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    .lap-table td:first-child { color: var(--text-muted); width: 40px; }
+    .lap-table td:nth-child(2) { font-weight: 700; }
+    .lap-table td:last-child { text-align: right; color: var(--text-light); }
+
+        footer {
+      margin-top: auto; background: var(--bg-card); border-top: 1px solid #eee;
+      padding: 24px 0; text-align: center;
+    }
+    
+    footer a { color: var(--tools-red); font-weight: 600; }
+    footer .foot-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+    footer .foot-links a { font-size: 15px; color: #3D4852; font-weight: 450; }
+    footer .foot-links a:hover { color: var(--tools-dark); text-decoration: none; }
+    
+
+    @media (max-width: 640px) {
+      nav .container { flex-direction: column; gap: 8px; }
+      .nav-links { justify-content: center; flex-wrap: wrap; }
+      .hero-compact .hero-icon { font-size: 28px; }
+      .tool-card { padding: 16px; }
+      .time-nums { font-size: 48px; }
+      .tenths { font-size: inherit; }
+      .time-labels { gap: 20px; }
+      .time-labels span { width: 40px; }
+    }
+  
+/* round88: align top menu right edge with the 760px content card (menu was pinned to the 1140px nav container). calc() tracks container width so it stays aligned at any viewport. */
+nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
+
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+</style>
+
+<style>
+/* ToolsBase · scientific aesthetic + Inter typography (2026-11-30) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{--tools-red:#0E7C7B;--tools-dark:#0A5F5E;--tools-light:#E7F2F1;--accent:#0E7C7B;--accent-dark:#0A5F5E;--accent-2:#1D5B8C;--ink:#171717;--body:#171717;--muted:#3D4852;--faint:#6B7785;--bg:#F5F7F9;--bg-card:#FFFFFF;--surface:#FFFFFF;--text:#171717;--text-light:#3D4852;--text-muted:#6B7785;--line:#D8E0E8;--line-soft:#E8EDF2;--chip:#E7F2F1;--radius:8px;--shadow:none;--shadow-hover:none;--mono:ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;position:relative;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-weight:600}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%);z-index:200}
+* { box-shadow: none !important; }
+nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:100;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav .container{max-width:1140px}
+.hero-shell{width:100%}
+.nav-brand{font-size:16px;font-weight:650;color:var(--ink);letter-spacing:-.2px}
+.nav-brand .brand-icon,.nav-brand [class*=icon]{display:none!important}
+.nav-links{gap:24px}
+.nav-links a{font-size:14px;font-weight:500;padding:4px 0;border-radius:0;color:var(--muted);background:transparent!important}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);text-decoration:none;background:transparent!important}
+.container{max-width:1140px}
+.hero-compact{padding:28px 0 18px;text-align:left}
+.hero-compact .hero-inline{justify-content:flex-start;gap:0}
+.hero-compact .hero-icon{display:none!important}
+.hero-compact h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.6px;line-height:1.25;margin:0}
+.hero-compact .hero-desc{font-size:14px;font-weight:400;color:#333;margin-top:8px;line-height:1.6}
+.tool-section{padding:6px 0 34px;flex:1}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;max-width:760px;margin:0}
+.btn-calc,.btn-primary{border-radius:8px;font-weight:600}
+input,select,textarea,button{font-family:inherit}
+label{font-size:14px;font-weight:500;color:#171717}
+footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface)}
+footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+@media(max-width:640px){.container{padding:0 20px}.hero-compact{padding:22px 0 14px}.hero-compact h1{font-size:24px}.tool-card{padding:20px}}
+
+/* round3 typography normalization */
+.result-value,.rl-value,.bmi-number,.big-time,.ctm,.hex-preview,.secs,.tenths,.input-operator,.badge-icon,.result-number,.calc-result{font-weight:600!important}
+html,body{height:auto}
+body{min-height:100vh;display:flex;flex-direction:column}
+.tool-section{flex:1 0 auto}
+footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!important}
+</style>
+
+<style>
+/* round4 bright theme + tree nav */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+body:not(.dark){background:#FFFFFF!important}
+.clock-card{background:#FFFFFF!important}
+.clock-card.nt{background:#1a1a2e!important}
+.region-header,.group-head{background:#EAF6F4!important}
+textarea.editor-textarea,.line-gutter .ln{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+
+/* ---- tree nav ---- */
+aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+aside.tree-nav::-webkit-scrollbar{width:6px}
+aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+/* brand lives in the tree rail now: hide the duplicate in the top bar */
+body.has-tree nav .nav-brand{display:none!important}
+aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+aside.tree-nav details{border:none;margin:0}
+aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+aside.tree-nav summary::-webkit-details-marker{display:none}
+aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+body.has-tree{padding-left:230px}
+@media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+</style>
+<script>
+(function(){
+  var TREE=[
+    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+    ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+  ];
+  function build(){
+    if(document.querySelector('aside.tree-nav'))return;
+    var h='<aside class="tree-nav">';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt=""><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<a class="tn-home" href="/">All tools</a>';
+    for(var i=0;i<TREE.length;i++){
+      h+='<details open><summary>'+TREE[i][0]+'</summary>';
+      var items=TREE[i][1];
+      for(var j=0;j<items.length;j++){
+        h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>';
+      }
+      h+='</details>';
+    }
+    h+='</aside>';
+    document.body.insertAdjacentHTML('afterbegin',h);
+    document.body.classList.add('has-tree');
+    var cur=location.pathname.replace(/index\.html$/,'');
+    var home=document.querySelector('aside.tree-nav a.tn-home');
+    if(home&&(cur==='/'||cur===''))home.classList.add('active');
+    var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+    for(var k=0;k<links.length;k++){
+      var href=links[k].getAttribute('href');
+      if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+        links[k].classList.add('active');
+        var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+  else build();
+})();
+</script>
+<style>
+/* round7 unified inner scale */
+/* shared scale tokens */
+:root{--u-pad:28px;--u-label:14px;--u-result:30px;--u-result-hi:32px;--u-gap:16px}
+
+/* 1) Consistent card padding + width on the primary tool card only.
+      We do NOT force width here (pages already converge at ~693px measured);
+      only normalize padding so content rhythm matches. */
+.tool-section .container>.tool-card{padding:var(--u-pad)!important;box-sizing:border-box}
+
+/* 2) Labels: one size, one weight across every tool page. */
+.tool-card label,
+.tool-card .input-label,
+.tool-card .field-label,
+.tool-card .form-label,
+.tool-card .input-field label,
+.tool-card .input-group label{
+  font-size:var(--u-label)!important;font-weight:600!important;
+  color:#171717!important;line-height:1.45!important;margin-bottom:7px!important
+}
+
+/* 3) Headline result numbers: collapse the 26~56px spread to one scale.
+      Covers BMI / tip / percentage / loan and the generic result classes. */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-total,
+.tool-card .result-value,
+.tool-card .result-number,
+.tool-card .big-result,
+.tool-card .calc-result-value,
+.tool-card .result-item .result-value{
+  font-size:var(--u-result)!important;font-weight:600!important;line-height:1.15!important
+}
+/* the ONE hero number per page gets a slightly bigger size */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-row.highlight .result-total,
+.tool-card .result-item.highlight .result-value,
+.tool-card .result-total#totalPerPerson{
+  font-size:var(--u-result-hi)!important
+}
+
+/* 4) Result sub-labels / categories consistent. */
+.tool-card .bmi-category,
+.tool-card .result-label,
+.tool-card .rl-label{font-size:15px!important;font-weight:600!important}
+
+/* 5) BMI page: balance top vs bottom, align info-box to card width. */
+.tool-card .unit-toggle{margin-bottom:20px!important;padding:4px}
+.tool-card .unit-toggle button{min-height:40px;font-size:14px}
+.tool-card .input-row{margin-bottom:var(--u-gap)!important}
+.tool-card .result-card{margin-top:20px!important;padding-top:20px!important;border-top:1px solid var(--line-soft)}
+.tool-card .bmi-category{margin:8px 0!important}
+.tool-card .bmi-range{font-size:13px!important}
+/* info-box: same width as the card, left aligned, same padding/font scale */
+.info-box{
+  width:100%!important;max-width:760px!important;margin:18px 0 0!important;
+  padding:var(--u-pad)!important;text-align:left!important;
+  box-sizing:border-box;border:1px solid var(--line)!important;
+  border-radius:8px!important;background:var(--surface)!important
+}
+.info-box h3{font-size:16px!important;font-weight:600!important;margin:0 0 14px!important}
+.info-box table,.info-box th,.info-box td{font-size:14px!important}
+.info-box th,.info-box td{padding:9px 12px!important}
+.info-box .note{font-size:13px!important;margin-top:14px!important}
+</style>
+<style>
+/* round20: kill refresh horizontal shift - padding applied at parse time, not after JS DCL */
+html.tree-ready body{padding-left:230px}
+@media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+</style>
+<script>document.documentElement.classList.add('tree-ready');</script>
+<style>
+/* round20b: reserve scrollbar gutter to stop 15px width jump on refresh */
+html{scrollbar-gutter:stable}
+</style>
+
+<style>
+/* round22: pin footer to viewport bottom - immune to reflow + no fade flicker */
+footer,.site-footer{position:fixed!important;right:0;bottom:0;margin:0!important;z-index:80;opacity:1!important;left:0}
+html.tree-ready footer{left:230px}
+@media(max-width:980px){html.tree-ready footer{left:0!important}}
+body{padding-bottom:84px!important}
+</style>
+
+<style>
+/* round43 countdown breathing room + richer progress */
+/* 1) breathing room: open up the vertical rhythm */
+.tool-section .container>.tool-card{padding:32px!important}
+.tool-card .mode-tabs{margin-bottom:28px!important}
+.tool-card .input-area{margin-bottom:22px!important;gap:12px!important;row-gap:14px!important}
+.tool-card .input-area .input-label{margin-right:14px!important}
+.tool-card .input-area input{padding:10px 12px!important;height:46px;font-size:17px!important}
+.tool-card .input-group label{margin-top:2px}
+.tool-card .presets{margin-bottom:10px!important;gap:8px!important}
+.tool-card .preset-btn{padding:9px 18px!important}
+/* 2) time display: lighter weight, calmer scale, more space under digits */
+.tool-card .timer-display{padding:32px 0 26px!important}
+.tool-card .time-nums{font-size:64px!important;font-weight:650!important;letter-spacing:3px!important;line-height:1.1!important}
+.tool-card .time-labels{gap:44px!important;margin-top:10px!important;font-size:13px!important}
+.tool-card .timer-status{margin-top:10px!important;font-size:14px!important}
+/* 3) progress bar: thick capsule, teal gradient, soft glow, subtle moving sheen */
+.tool-card .progress-bar{
+  height:14px!important;margin-top:16px!important;border-radius:999px!important;
+  background:#EAF1F0!important;box-shadow:inset 0 1px 3px rgba(14,124,123,.12)!important;
+}
+.tool-card .progress-fill{
+  height:100%!important;border-radius:999px!important;position:relative!important;overflow:hidden!important;
+  background:linear-gradient(90deg,#0E7C7B 0%,#12A199 55%,#2BB89A 100%)!important;
+  box-shadow:0 2px 8px rgba(14,124,123,.35)!important;
+  transition:width .35s ease!important;
+}
+.tool-card .progress-fill::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.18) 0 12px,rgba(255,255,255,0) 12px 24px);
+  animation:cdBarStripe 1.1s linear infinite;
+}
+@keyframes cdBarStripe{from{background-position:0 0}to{background-position:24px 0}}
+/* 4) controls: a touch more air */
+.tool-card .controls{margin-top:10px!important;margin-bottom:10px!important;gap:10px!important}
+.tool-card .ctrl-btn{padding:12px 26px!important}
+@media(max-width:640px){
+  .tool-card .time-nums{font-size:52px!important}
+  .tool-card .time-labels{gap:24px!important}
+  .tool-card .progress-bar{height:12px!important}
+}
+</style>
+
+<style>
+/* round44 thicken progress bar (was 14px / 12px narrow) */
+.tool-card .progress-bar{height:22px!important;margin-top:18px!important}
+@media(max-width:640px){.tool-card .progress-bar{height:18px!important}}
+/* round47: Laps header row + Clear Laps button (clear laps while timer keeps running) */
+.tool-card .laps-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.tool-card .laps-head h4{margin-bottom:0}
+.tool-card .btn-clear-laps{
+  font-family:var(--font-sans,"Inter",sans-serif);font-size:13px;font-weight:600;
+  color:var(--tools-red,#0E7C7B);background:transparent;
+  border:1px solid currentColor;border-radius:999px;padding:4px 12px;
+  cursor:pointer;line-height:1.4;transition:background .15s,color .15s;
+}
+.tool-card .btn-clear-laps:hover{background:rgba(14,124,123,.08)}
+.tool-card .btn-clear-laps:focus-visible{outline:2px solid var(--tools-red,#0E7C7B);outline-offset:2px}
+.tool-card .btn-clear-laps.cleared-feedback{background:var(--tools-red,#0E7C7B)!important;color:#fff!important;border-color:var(--tools-red,#0E7C7B)!important}
+</style>
+<style>
+/* round57: sticky brand + reveal active tree item */
+aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+ </style>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta name="theme-color" content="#0E7C7B"></head>
+<body>
+<nav>
+  <div class="container">
+    <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22"> ToolsBase</a>
+    <div class="nav-links">
+      <a href="/">Tools</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </div>
+  </div>
+</nav>
+<section class="hero-compact">
+  <div class="container">
+    <div class="hero-inline">
+      <h1>Countdown Timer</h1>
+    </div>
+    <p class="hero-desc">Countdown + Stopwatch</p>
+  </div>
+</section>
+<section class="tool-section">
+  <div class="container">
+    <div class="tool-card">
+      <div class="mode-tabs" id="modeTabs">
+        <button class="mode-tab active" data-mode="countdown" onclick="switchMode('countdown')">Countdown</button>
+        <button class="mode-tab" data-mode="stopwatch" onclick="switchMode('stopwatch')">Stopwatch</button>
+      </div>
+
+      <div id="countdownSection">
+        <div class="input-area">
+          <span class="input-label">Preset Time</span>
+          <div class="input-group">
+            <input type="number" id="cdDay" min="0" max="99" value="0" oninput="inputChanged()">
+            <label>Days</label>
+          </div>
+          <div class="input-group">
+            <input type="number" id="cdHour" min="0" max="23" value="0" oninput="inputChanged()">
+            <label>Hours</label>
+          </div>
+          <span class="sep">:</span>
+          <div class="input-group">
+            <input type="number" id="cdMin" min="0" max="59" value="5" oninput="inputChanged()">
+            <label>Minutes</label>
+          </div>
+          <span class="sep">:</span>
+          <div class="input-group">
+            <input type="number" id="cdSec" min="0" max="59" value="0" oninput="inputChanged()">
+            <label>Seconds</label>
+          </div>
+        </div>
+        <div class="presets" id="presets">
+          <button class="preset-btn" onclick="setPreset(0,0,1,0)">1 min</button>
+          <button class="preset-btn active-preset" onclick="setPreset(0,0,5,0)">5 min</button>
+          <button class="preset-btn" onclick="setPreset(0,0,10,0)">10 min</button>
+          <button class="preset-btn" onclick="setPreset(0,0,30,0)">30 min</button>
+          <button class="preset-btn" onclick="setPreset(0,1,0,0)">1 hour</button>
+          <button class="preset-btn" onclick="setPreset(0,2,0,0)">2 hours</button>
+
+        </div>
+      </div>
+
+      <div class="timer-display">
+        <div class="time-nums" id="display">
+          <span id="h">00</span>:<span id="m">05</span>:<span class="secs" id="s">00</span><span class="tenths" id="t">.0</span>
+        </div>
+        <div class="time-labels">
+          <span>Hours</span><span>Mins</span><span>Secs</span><span style="width:30px">1/10</span>
+        </div>
+        <div class="timer-status" id="status">Ready</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn start" id="startBtn" onclick="startTimer()">Start</button>
+        <button class="ctrl-btn pause" id="pauseBtn" onclick="pauseTimer()" disabled>Pause</button>
+        <button class="ctrl-btn reset" onclick="resetTimer()">Reset</button>
+        <button class="ctrl-btn reset" id="lapBtn" onclick="recordLap()" disabled>Lap</button>
+      </div>
+
+      <div class="laps" id="lapsSection" style="display:none">
+        <div class="laps-head">
+          <h4>Laps</h4>
+          <button class="btn-clear-laps" id="clearLapsBtn" onclick="clearLaps()" title="Clear recorded laps and restart numbering — the timer keeps running">Clear Laps</button>
+        </div>
+        <table class="lap-table" id="swLapTable"></table>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="foot-links">
+      <a href="/">Tools</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <span>© 2026 ToolsBase</span>
+    </div>
+  </div>
+</footer>
+<script>
+let mode = 'countdown'; // countdown | stopwatch
+let rafId = null;
+let running = false;
+let paused = false;
+let pauseRemaining = 0; // countdown: ms left when paused
+let pauseElapsed = 0;   // stopwatch: ms elapsed when paused
+
+// Timestamps (Date.now) for live tracking
+let targetTime = 0;     // countdown end timestamp
+let startTime = 0;      // stopwatch start timestamp
+
+let totalSecs = 0;
+let lapCount = 0;
+let lastLapMs = 0;
+
+function fmt(n) { return String(n).padStart(2, '0'); }
+
+function updateDisplay(h, m, s, tenth) {
+  document.getElementById('h').textContent = fmt(h);
+  document.getElementById('m').textContent = fmt(m);
+  document.getElementById('s').textContent = fmt(s);
+  document.getElementById('t').textContent = '.' + (tenth !== undefined ? tenth : 0);
+}
+
+function getCountdownSecs() {
+  const d = parseInt(document.getElementById('cdDay').value) || 0;
+  const h = parseInt(document.getElementById('cdHour').value) || 0;
+  const m = parseInt(document.getElementById('cdMin').value) || 0;
+  const s = parseInt(document.getElementById('cdSec').value) || 0;
+  return d * 86400 + h * 3600 + m * 60 + s;
+}
+
+function setPreset(d, h, m, s) {
+  document.getElementById('cdDay').value = d;
+  document.getElementById('cdHour').value = h;
+  document.getElementById('cdMin').value = m;
+  document.getElementById('cdSec').value = s;
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active-preset'));
+  event.target.classList.add('active-preset');
+  inputChanged();
+}
+
+function renderMs(ms, isCountdown) {
+  const total = Math.max(0, ms / 1000);
+  const ds = Math.floor(total);
+  const tenth = Math.floor((total - ds) * 10);
+  const h = Math.floor(ds / 3600);
+  const m = Math.floor((ds % 3600) / 60);
+  const s = ds % 60;
+  updateDisplay(h, m, s, tenth);
+  if (isCountdown && totalSecs > 0) {
+    const pct = (1 - total / totalSecs) * 100;
+    document.getElementById('progressFill').style.width = Math.min(pct, 100) + '%';
+  } else {
+    document.getElementById('progressFill').style.width = '0%';
+  }
+}
+
+function loop() {
+  if (!running || paused) {
+    rafId = requestAnimationFrame(loop);
+    return;
+  }
+  const now = Date.now();
+  if (mode === 'countdown') {
+    const remaining = targetTime - now;
+    if (remaining <= 0) {
+      renderMs(0, true);
+      stopTimer();
+      document.getElementById('status').textContent = 'Time\'s up!';
+      flashAlert();
+      return;
+    }
+    renderMs(remaining, true);
+    document.getElementById('status').textContent = 'Running — ' + formatTimeLeft(Math.round(remaining / 1000)) + ' remaining';
+  } else {
+    const elapsed = pauseElapsed + (now - startTime);
+    renderMs(elapsed, false);
+    document.getElementById('status').textContent = 'Elapsed — ' + formatTimeLeft(Math.round(elapsed / 1000));
+  }
+  rafId = requestAnimationFrame(loop);
+}
+
+function formatTimeLeft(secs) {
+  const h = Math.floor(secs / 3600);
+  const m = Math.floor((secs % 3600) / 60);
+  const s = secs % 60;
+  let parts = [];
+  if (h) parts.push(h + 'h');
+  if (m) parts.push(m + 'm');
+  parts.push(s + 's');
+  return parts.join(' ');
+}
+
+function flashAlert() {
+  const display = document.querySelector('.time-nums');
+  let count = 0;
+  const flash = setInterval(() => {
+    display.style.color = count % 2 === 0 ? '#ff0000' : 'var(--tools-dark)';
+    count++;
+    if (count > 10) { clearInterval(flash); display.style.color = 'var(--tools-dark)'; }
+  }, 300);
+}
+
+function startTimer() {
+  const now = Date.now();
+  if (running && paused) {
+    // Resume
+    paused = false;
+    if (mode === 'countdown') {
+      targetTime = now + pauseRemaining;
+    } else {
+      startTime = now;
+    }
+    document.getElementById('startBtn').textContent = 'Running';
+    document.getElementById('pauseBtn').disabled = false;
+    if (mode === 'stopwatch') document.getElementById('lapBtn').disabled = false;
+    document.getElementById('status').textContent = 'Running';
+    return;
+  }
+  if (running) return;
+
+  if (mode === 'countdown') {
+    const secs = getCountdownSecs();
+    if (secs <= 0) { document.getElementById('status').textContent = 'Set a time first'; return; }
+    if (pauseRemaining <= 0) {
+      totalSecs = secs;
+      pauseRemaining = secs * 1000;
+    }
+    targetTime = now + pauseRemaining;
+  } else {
+    startTime = now;
+    pauseElapsed = 0;
+    lastLapMs = 0;
+    lapCount = 0;
+    document.getElementById('lapBtn').disabled = false;
+  }
+
+  running = true;
+  paused = false;
+  document.getElementById('startBtn').textContent = 'Running';
+  document.getElementById('pauseBtn').disabled = false;
+  document.getElementById('cdDay').disabled = true;
+  document.getElementById('cdHour').disabled = true;
+  document.getElementById('cdMin').disabled = true;
+  document.getElementById('cdSec').disabled = true;
+  document.querySelectorAll('.preset-btn').forEach(b => b.style.pointerEvents = 'none');
+
+  rafId = requestAnimationFrame(loop);
+}
+
+function pauseTimer() {
+  if (!running || paused) return;
+  paused = true;
+  const now = Date.now();
+  if (mode === 'countdown') {
+    pauseRemaining = targetTime - now;
+  } else {
+    pauseElapsed += now - startTime;
+  }
+  document.getElementById('startBtn').textContent = 'Resume';
+  document.getElementById('pauseBtn').disabled = true;
+  if (mode === 'stopwatch') document.getElementById('lapBtn').disabled = true;
+  document.getElementById('status').textContent = 'Paused';
+}
+
+function stopTimer() {
+  running = false;
+  paused = false;
+  if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  document.getElementById('startBtn').textContent = 'Start';
+  document.getElementById('pauseBtn').disabled = true;
+  document.getElementById('cdDay').disabled = false;
+  document.getElementById('cdHour').disabled = false;
+  document.getElementById('cdMin').disabled = false;
+  document.getElementById('cdSec').disabled = false;
+  document.querySelectorAll('.preset-btn').forEach(b => b.style.pointerEvents = '');
+  document.getElementById('lapBtn').disabled = true;
+}
+
+function resetTimer() {
+  stopTimer();
+  document.getElementById('status').textContent = 'Ready';
+  document.getElementById('progressFill').style.width = '0%';
+  if (mode === 'countdown') {
+    pauseRemaining = getCountdownSecs() * 1000;
+    totalSecs = getCountdownSecs();
+    renderMs(pauseRemaining, true);
+  } else {
+    pauseElapsed = 0;
+    lastLapMs = 0;
+    lapCount = 0;
+    renderMs(0, false);
+    document.getElementById('swLapTable').innerHTML = '';
+    document.getElementById('lapsSection').style.display = 'none';
+  }
+}
+
+function recordLap() {
+  /* round45: ignore Lap while paused (button also disabled) */
+  if (mode !== 'stopwatch' || !running || paused) return;
+  lapCount++;
+  const current = pauseElapsed + (Date.now() - startTime);
+  const lapTime = Math.max(0, lapCount === 1 ? current : current - lastLapMs);
+  lastLapMs = current;
+  const fmtMs = ms => {
+    const total = Math.floor(ms / 1000);
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    const cs = Math.floor((ms % 1000) / 100);
+    return fmt(m) + ':' + fmt(s) + '.' + cs;
+  };
+  const row = document.getElementById('swLapTable').insertRow(0);
+  row.innerHTML = '<td>#' + lapCount + '</td><td>' + fmtMs(current) + '</td><td>+' + fmtMs(lapTime) + '</td>';
+  document.getElementById('lapsSection').style.display = 'block';
+}
+
+/* round47: clear recorded laps only — timer keeps running, elapsed time untouched */
+function clearLaps() {
+  if (mode !== 'stopwatch') return;
+  document.getElementById('swLapTable').innerHTML = '';
+  document.getElementById('lapsSection').style.display = 'none';
+  lapCount = 0;
+  lastLapMs = 0;
+  var btn = document.getElementById('clearLapsBtn');
+  if (btn) {
+    btn.textContent = 'Cleared';
+    btn.classList.add('cleared-feedback');
+    clearTimeout(btn._clrTimer);
+    btn._clrTimer = setTimeout(function () {
+      btn.textContent = 'Clear Laps';
+      btn.classList.remove('cleared-feedback');
+    }, 1000);
+  }
+}
+
+function switchMode(newMode) {
+  if (running) { stopTimer(); }
+  mode = newMode;
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
+  document.getElementById('countdownSection').style.display = mode === 'countdown' ? '' : 'none';
+  document.getElementById('lapBtn').style.display = mode === 'stopwatch' ? '' : 'none';
+  document.getElementById('lapsSection').style.display = 'none';
+  resetTimer();
+}
+
+function inputChanged() {
+  if (!running) {
+    totalSecs = getCountdownSecs();
+    pauseRemaining = totalSecs * 1000;
+    renderMs(pauseRemaining, true);
+  }
+}
+
+// Init
+totalSecs = getCountdownSecs();
+pauseRemaining = totalSecs * 1000;
+renderMs(pauseRemaining, true);
+</script>
+<script>
+/* round57: keep active tree item visible below the sticky brand on load */
+(function(){
+  function revealActive(){
+    var nav=document.querySelector('aside.tree-nav');
+    if(!nav)return;
+    var a=nav.querySelector('a.tn-item.active')||nav.querySelector('a.tn-home.active');
+    if(!a)return;
+    var brand=nav.querySelector('.tn-brand');
+    var reserve=brand?brand.getBoundingClientRect().height+8:10;
+    var aTop=a.offsetTop, aBot=aTop+a.offsetHeight;
+    var top=nav.scrollTop, bot=top+nav.clientHeight;
+    if(aTop<top+reserve || aBot>bot-6){
+      nav.scrollTop=Math.max(0,aTop-reserve-4);
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(revealActive,60);}
+  else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+})();
+</script>
+</body>
+</html>

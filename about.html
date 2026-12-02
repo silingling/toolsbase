@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About & Contact - ToolsBase</title>
+  <meta name="description" content="About ToolsBase - a collection of free online tools. Contact us at hello@toolsbase.uk.">
+  <link rel="canonical" href="https://toolsbase.uk/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+  <meta property="og:title" content="About & Contact - ToolsBase">
+  <meta property="og:description" content="About ToolsBase - a collection of free online tools. Contact us at hello@toolsbase.uk.">
+  <meta property="og:url" content="https://toolsbase.uk/about.html">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="About & Contact - ToolsBase">
+  <meta name="twitter:description" content="About ToolsBase - a collection of free online tools. Contact us at hello@toolsbase.uk.">
+  <style>
+    :root {
+      --tools-red: #185FA5;
+      --tools-dark: #0C447C;
+      --tools-light: #E6F1FB;
+      --bg: #F7F8FA;
+      --bg-card: #FFFFFF;
+      --text: #1e1e1e;
+      --text-light: #5a5a5a;
+      --text-muted: #8a8a8a;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(0,0,0,.07);
+      --border-light: #E4E9F0;
+      --nav-bg: var(--bg-card);
+      --nav-border: #eee;
+      --foot-bg: var(--bg-card);
+      --foot-border: #eee;
+    }
+    body.dark {
+      --tools-red: #5B9BE8;
+      --tools-dark: #8AB4F8;
+      --tools-light: #182B45;
+      --bg: #0d0d18;
+      --bg-card: #16162a;
+      --text: #dddef0;
+      --text-light: #adadc8;
+      --text-muted: #7a7a9a;
+      --shadow: 0 2px 12px rgba(0,0,0,.4);
+      --border-light: #2a2a48;
+      --nav-bg: #111124;
+      --nav-border: #282848;
+      --foot-bg: #111124;
+      --foot-border: #282848;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text); background: var(--bg); line-height: 1.8;
+      min-height: 100vh; display: flex; flex-direction: column;
+      transition: background .3s, color .3s;
+    }
+    a { color: var(--tools-red); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      background: var(--nav-bg); border-bottom: 1px solid var(--nav-border);
+      padding: 14px 0; position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(8px); transition: background .3s;
+    }
+    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 960px; }
+    .nav-brand { font-size: 20px; font-weight: 800; color: var(--tools-dark); display: flex; align-items: center; gap: 8px; }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a { padding: 6px 14px; border-radius: 8px; font-size: 15px; font-weight: 600; color: var(--text); transition: all .2s; }
+    .nav-links a:hover { background: var(--tools-light); color: var(--tools-dark); text-decoration: none; }
+    .nav-links a.active { background: var(--tools-red); color: #fff; }
+
+    main { flex: 1; padding: 40px 0; }
+    .card {
+      background: var(--bg-card); border-radius: var(--radius);
+      padding: 40px 36px; box-shadow: var(--shadow); border: 1px solid var(--border-light);
+      transition: background .3s;
+    }
+    h1 { font-size: 26px; color: var(--tools-dark); margin-bottom: 8px; }
+    .updated { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+    h2 { font-size: 18px; color: var(--tools-dark); margin-top: 28px; margin-bottom: 10px; }
+    p { margin-bottom: 14px; color: var(--text-light); }
+    ul { margin: 8px 0 16px 24px; }
+    li { margin-bottom: 6px; color: var(--text-light); }
+    .contact-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border-light); }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-item .icon { font-size: 20px; width: 28px; text-align: center; }
+    .contact-item .label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; min-width: 60px; }
+    .contact-item .value { font-size: 15px; color: var(--text); word-break: break-all; }
+
+    footer {
+      background: var(--foot-bg); border-top: 1px solid var(--foot-border);
+      padding: 24px 0; margin-top: auto; transition: background .3s;
+    }
+    footer .foot-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+    footer .foot-links a { font-size: 15px; color: #3D4852; font-weight: 450; }
+    footer .foot-links a:hover { color: var(--tools-dark); text-decoration: none; }
+
+    @media (max-width: 480px) {
+      .card { padding: 24px 18px; }
+      h1 { font-size: 22px; }
+    }
+  
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+</style>
+
+<style>
+/* ToolsBase · scientific aesthetic + Inter typography for static pages (2026-11-30) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{--tools-red:#0E7C7B;--tools-dark:#0A5F5E;--tools-light:#E7F2F1;--accent:#0E7C7B;--accent-dark:#0A5F5E;--accent-2:#1D5B8C;--ink:#171717;--bg:#F5F7F9;--bg-card:#FFFFFF;--text:#171717;--text-light:#3D4852;--text-muted:#6B7785;--radius:8px;--shadow:none;--border-light:#D8E0E8;--line:#D8E0E8;--nav-bg:#FFFFFF;--nav-border:#D8E0E8;--foot-bg:#FFFFFF;--foot-border:#D8E0E8}
+body.dark{--tools-red:#3FB9B3;--tools-dark:#79D4CE;--tools-light:#123A3A;--accent:#3FB9B3;--accent-dark:#79D4CE;--accent-2:#6FA8DC;--ink:#E8EEF4;--bg:#141A20;--bg-card:#1C242C;--text:#DDE5EC;--text-light:#AEBBC7;--text-muted:#8796A4;--border-light:#2E3A45;--line:#2E3A45;--nav-bg:#1C242C;--nav-border:#2E3A45;--foot-bg:#1C242C;--foot-border:#2E3A45}
+* { box-shadow: none !important; }
+body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:450;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;position:relative}
+h1,h2,h3,h4{font-weight:600}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%);z-index:200}
+nav{padding:12px 0;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--nav-bg);border-bottom:1px solid var(--nav-border)}
+nav .container{max-width:1140px}
+.nav-brand{font-size:16px;font-weight:650;color:var(--ink)}
+.nav-brand .brand-icon,.nav-brand [class*=icon]{display:none!important}
+.nav-links{gap:24px}
+.nav-links a{font-size:14px;font-weight:500;padding:4px 0;border-radius:0;color:var(--text-light);background:transparent!important}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);text-decoration:none;background:transparent!important}
+.container{max-width:1140px}
+main{padding:28px 0 40px}
+.card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:8px;padding:30px 34px;max-width:820px;margin:0 auto}
+.card h1{font-size:27px;font-weight:700;letter-spacing:-.5px;line-height:1.3;color:var(--ink)}
+.card h2{font-size:17px;font-weight:600;margin-top:26px;color:var(--ink)}
+.card p,.card li{font-size:16px;line-height:1.7;color:var(--text-light)}
+.updated{font-size:13px;color:var(--text-muted)}
+.contact-item .label{font-size:15px;font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0;min-width:64px}
+.contact-item .value{font-size:15px}
+footer{padding:16px 0;background:var(--foot-bg);border-top:1px solid var(--foot-border)}
+footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+@media(max-width:640px){.container{padding:0 20px}.card{padding:22px 20px}.card h1{font-size:23px}}
+
+/* round3 typography normalization */
+.result-value,.rl-value,.bmi-number,.big-time,.ctm,.hex-preview,.secs,.tenths,.input-operator,.badge-icon,.result-number,.calc-result{font-weight:600!important}
+html,body{height:auto}
+body{min-height:100vh;display:flex;flex-direction:column}
+.tool-section{flex:1 0 auto}
+footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!important}
+</style>
+
+<style>
+/* round4 bright theme + tree nav */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+body:not(.dark){background:#FFFFFF!important}
+.clock-card{background:#FFFFFF!important}
+.clock-card.nt{background:#1a1a2e!important}
+.region-header,.group-head{background:#EAF6F4!important}
+textarea.editor-textarea,.line-gutter .ln{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+
+/* ---- tree nav ---- */
+aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+aside.tree-nav::-webkit-scrollbar{width:6px}
+aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+/* brand lives in the tree rail now: hide the duplicate in the top bar */
+body.has-tree nav .nav-brand{display:none!important}
+aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+aside.tree-nav details{border:none;margin:0}
+aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+aside.tree-nav summary::-webkit-details-marker{display:none}
+aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+body.has-tree{padding-left:230px}
+@media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+</style>
+<script>
+(function(){
+  var TREE=[
+    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+    ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+  ];
+  function build(){
+    if(document.querySelector('aside.tree-nav'))return;
+    var h='<aside class="tree-nav">';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt=""><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<a class="tn-home" href="/">All tools</a>';
+    for(var i=0;i<TREE.length;i++){
+      h+='<details open><summary>'+TREE[i][0]+'</summary>';
+      var items=TREE[i][1];
+      for(var j=0;j<items.length;j++){
+        h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>';
+      }
+      h+='</details>';
+    }
+    h+='</aside>';
+    document.body.insertAdjacentHTML('afterbegin',h);
+    document.body.classList.add('has-tree');
+    var cur=location.pathname.replace(/index\.html$/,'');
+    var home=document.querySelector('aside.tree-nav a.tn-home');
+    if(home&&(cur==='/'||cur===''))home.classList.add('active');
+    var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+    for(var k=0;k<links.length;k++){
+      var href=links[k].getAttribute('href');
+      if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+        links[k].classList.add('active');
+        var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+  else build();
+})();
+</script>
+<style>
+/* round20: kill refresh horizontal shift - padding applied at parse time, not after JS DCL */
+html.tree-ready body{padding-left:230px}
+@media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+</style>
+<script>document.documentElement.classList.add('tree-ready');</script>
+<style>
+/* round20b: reserve scrollbar gutter to stop 15px width jump on refresh */
+html{scrollbar-gutter:stable}
+</style>
+<style>
+/* round57: sticky brand + reveal active tree item */
+aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+ 
+/* round91: align static-page content with tool pages - left-aligned 760px card + menu right edge aligned to card */
+main .card{max-width:760px!important;margin-left:0!important;margin-right:0!important;padding:24px!important}
+nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
+</style>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta name="theme-color" content="#0E7C7B"></head>
+<body>
+  <nav>
+    <div class="container">
+        <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22"> ToolsBase</a>
+        <div class="nav-links">
+            <a href="/">Tools</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </div>
+</nav>
+
+  <main>
+    <div class="container">
+      <div class="card">
+        <h1>About ToolsBase</h1>
+        <p class="updated">Last updated: December 2, 2026</p>
+
+        <p>ToolsBase is a collection of simple, fast, and free online tools for everyone — built to solve everyday problems. No sign-ups, no bloat — just tools that work. Simple Tools. Everyday Solutions.</p>
+
+        <p>Our mission is to provide high-quality web-based tools that are fast, easy to use, and process your input locally in the browser. Each tool is a self-contained HTML file; a few load a JavaScript library from a public CDN. The site has no ads. See our <a href="/privacy.html">Privacy Policy</a> for details.</p>
+
+        <h2>What We Offer</h2>
+        <p>We currently host <strong>25 free tools</strong> across 5 categories:</p>
+        <ul>
+          <li> Calculators — BMI, Tip, Percentage, Loan, Age & Date</li>
+          <li> Converters — Unit, Time Zone, Number Base</li>
+          <li> Creative Tools — Color Picker, Password Generator, QR Code, Random Picker, JSON↔CSV↔YAML</li>
+          <li> Text & Tools — Word Counter, UUID, Countdown</li>
+          <li> Developer Tools — Regex Tester, Base64, Formats, HTML↔Markdown, Text Diff, Line Sorter</li>
+        </ul>
+
+        <h2>Contact</h2>
+        <p>Have a question, suggestion, or found a bug? We'd love to hear from you.</p>
+        <div style="margin-top: 16px;">
+          <div class="contact-item"> <span class="label">Email</span>
+            <span class="value"><a href="mailto:hello@toolsbase.uk">hello@toolsbase.uk</a></span>
+          </div>
+          <div class="contact-item">
+            
+            <span class="label">Privacy</span>
+            <span class="value"><a href="/privacy.html">Privacy Policy</a></span>
+          </div>
+          <div class="contact-item">
+            
+            <span class="label">Terms</span>
+            <span class="value"><a href="/terms.html">Terms of Service</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+        <div class="foot-links">
+            <a href="/">Tools</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+            <span>© 2026 ToolsBase</span>
+        </div>
+    </div>
+</footer>
+
+  <script>
+    var darkModeKey = 'regex-dark-mode';
+    if (localStorage.getItem(darkModeKey) === '1' ||
+        (localStorage.getItem(darkModeKey) === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.body.classList.add('dark');
+    }
+  </script>
+<script>
+/* round57: keep active tree item visible below the sticky brand on load */
+(function(){
+  function revealActive(){
+    var nav=document.querySelector('aside.tree-nav');
+    if(!nav)return;
+    var a=nav.querySelector('a.tn-item.active')||nav.querySelector('a.tn-home.active');
+    if(!a)return;
+    var brand=nav.querySelector('.tn-brand');
+    var reserve=brand?brand.getBoundingClientRect().height+8:10;
+    var aTop=a.offsetTop, aBot=aTop+a.offsetHeight;
+    var top=nav.scrollTop, bot=top+nav.clientHeight;
+    if(aTop<top+reserve || aBot>bot-6){
+      nav.scrollTop=Math.max(0,aTop-reserve-4);
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(revealActive,60);}
+  else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+})();
+</script>
+</body>
+</html>

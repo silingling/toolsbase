@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Picker - Spin the Wheel, Pick Random Items</title>
+  <meta name="description" content="Free random picker wheel. Enter your choices and let fate decide! Perfect for giveaways, decisions, raffles, and fun.">
+  <meta name="keywords" content="random picker, spin wheel, random selector, decision maker, raffle wheel">
+  <link rel="canonical" href="https://toolsbase.uk/random-picker/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+<meta property="og:title" content="Random Picker - Spin the Wheel">
+  <meta property="og:description" content="Enter your choices and spin to pick a random winner!">
+  <meta property="og:url" content="https://toolsbase.uk/random-picker/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Random Picker",
+    "description": "Pick random items or names from a list. Spin the wheel or draw randomly.",
+    "applicationCategory": "Utility",
+    "operatingSystem": "All"
+  }
+  </script>
+
+  <style>
+    :root {
+      --tools-red: #185FA5;
+      --tools-dark: #0C447C;
+      --bg: #F7F8FA;
+      --bg-card: #fff;
+      --text: #2c2c2c;
+      --text-light: #666;
+      --text-muted: #999;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(0,0,0,.06);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text); background: var(--bg); line-height: 1.6;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    a { color: var(--tools-red); text-decoration: none; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      background: var(--bg-card); border-bottom: 1px solid #eee;
+      padding: 14px 0; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px);
+    }
+    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-brand .brand-icon { font-size: 28px; }
+    .nav-brand { font-size: 20px; font-weight: 800; color: var(--tools-dark); display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a { padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text); transition: all .2s; }
+    .nav-links a:hover { background: #E6F1FB; color: var(--tools-dark); text-decoration: none; }
+    .nav-links a.active { background: var(--tools-red); color: #fff; }
+
+        .hero-compact { padding: 24px 0 12px; text-align: center; }
+    .hero-compact .hero-inline { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .hero-compact .hero-icon { font-size: 32px; display: inline; }
+    .hero-compact h1 { font-size: 22px; font-weight: 800; color: var(--tools-dark); margin: 0; }
+    .hero-compact .hero-desc { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+    .tool-section { padding: 32px 0; }
+    .tool-card {
+      background: var(--bg-card); border-radius: var(--radius);
+      padding: 32px; box-shadow: var(--shadow); border: 1px solid #f0e8e0;
+      max-width: 560px; margin: 0 auto;
+    }
+
+    .input-area { margin-bottom: 16px; }
+    .input-area label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .input-area textarea {
+      width: 100%; min-height: 140px; padding: 12px; border-radius: 12px;
+      border: 2px solid #E4E9F0; background: #F7F8FA;
+      font-size: 15px; outline: none; resize: vertical; font-family: inherit;
+    }
+    .input-area textarea:focus { border-color: var(--tools-red); }
+    .input-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    .mode-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    .mode-btn {
+      flex: 1; padding: 10px; border: 2px solid #E4E9F0; border-radius: 12px;
+      background: var(--bg-card); font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: all .2s; text-align: center;
+    }
+    .mode-btn.active { border-color: var(--tools-red); background: #E6F1FB; color: var(--tools-dark); }
+    .mode-btn:hover { border-color: var(--tools-red); }
+
+    .btn-spin {
+      width: 100%; padding: 14px; border-radius: 50px;
+      font-size: 16px; font-weight: 700; border: none;
+      background: var(--tools-red); color: #fff;
+      cursor: pointer; transition: all .2s; margin-bottom: 24px;
+    }
+    .btn-spin:hover { background: var(--tools-dark); transform: translateY(-1px); }
+    .btn-spin:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+
+    .wheel-container {
+      position: relative; width: 280px; height: 280px;
+      margin: 0 auto 24px;
+    }
+    .wheel-container canvas {
+      width: 100%; height: 100%; border-radius: 50%;
+      box-shadow: 0 8px 30px rgba(0,0,0,.15);
+    }
+    .wheel-pointer {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 16px solid transparent; border-right: 16px solid transparent;
+      border-top: 24px solid var(--tools-dark);
+      z-index: 10; filter: drop-shadow(0 2px 4px rgba(0,0,0,.3));
+    }
+    .wheel-center {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--bg-card); border: 3px solid var(--tools-dark);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; z-index: 10;
+    }
+
+    .result-box {
+      text-align: center; padding: 16px; border-radius: 12px;
+      background: #E6F1FB; display: none;
+    }
+    .result-box.show { display: block; animation: fadeIn .5s; }
+    .result-box .result-label { font-size: 13px; color: var(--text-muted); }
+    .result-box .result-value { font-size: 28px; font-weight: 800; color: var(--tools-dark); margin: 4px 0; }
+
+    .history-box { margin-top: 16px; }
+    .history-box h4 { font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
+    .history-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .history-item {
+      padding: 4px 12px; border-radius: 50px; font-size: 13px;
+      background: #F7F8FA; color: var(--text-light); font-weight: 500;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        footer {
+      margin-top: auto; background: var(--bg-card); border-top: 1px solid #eee;
+      padding: 24px 0; text-align: center;
+    }
+    
+    footer a { color: var(--tools-red); font-weight: 600; }
+    footer .foot-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+    footer .foot-links a { font-size: 15px; color: #3D4852; font-weight: 450; }
+    footer .foot-links a:hover { color: var(--tools-dark); text-decoration: none; }
+    
+
+    @media (max-width: 640px) {
+      nav .container { flex-direction: column; gap: 8px; }
+      .nav-links { justify-content: center; flex-wrap: wrap; }
+      .hero-compact .hero-icon { font-size: 28px; }
+      .tool-card { padding: 20px; }
+      .wheel-container { width: 220px; height: 220px; }
+    }
+  
+/* round88: align top menu right edge with the 760px content card (menu was pinned to the 1140px nav container). calc() tracks container width so it stays aligned at any viewport. */
+nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
+
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+</style>
+
+<style>
+/* ToolsBase · scientific aesthetic + Inter typography (2026-11-30) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{--tools-red:#0E7C7B;--tools-dark:#0A5F5E;--tools-light:#E7F2F1;--accent:#0E7C7B;--accent-dark:#0A5F5E;--accent-2:#1D5B8C;--ink:#171717;--body:#171717;--muted:#3D4852;--faint:#6B7785;--bg:#F5F7F9;--bg-card:#FFFFFF;--surface:#FFFFFF;--text:#171717;--text-light:#3D4852;--text-muted:#6B7785;--line:#D8E0E8;--line-soft:#E8EDF2;--chip:#E7F2F1;--radius:8px;--shadow:none;--shadow-hover:none;--mono:ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;position:relative;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-weight:600}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%);z-index:200}
+* { box-shadow: none !important; }
+nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:100;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav .container{max-width:1140px}
+.hero-shell{width:100%}
+.nav-brand{font-size:16px;font-weight:650;color:var(--ink);letter-spacing:-.2px}
+.nav-brand .brand-icon,.nav-brand [class*=icon]{display:none!important}
+.nav-links{gap:24px}
+.nav-links a{font-size:14px;font-weight:500;padding:4px 0;border-radius:0;color:var(--muted);background:transparent!important}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);text-decoration:none;background:transparent!important}
+.container{max-width:1140px}
+.hero-compact{padding:28px 0 18px;text-align:left}
+.hero-compact .hero-inline{justify-content:flex-start;gap:0}
+.hero-compact .hero-icon{display:none!important}
+.hero-compact h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.6px;line-height:1.25;margin:0}
+.hero-compact .hero-desc{font-size:14px;font-weight:400;color:#333;margin-top:8px;line-height:1.6}
+.tool-section{padding:6px 0 34px;flex:1}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;max-width:760px;margin:0}
+.btn-calc,.btn-primary{border-radius:8px;font-weight:600}
+input,select,textarea,button{font-family:inherit}
+label{font-size:14px;font-weight:500;color:#171717}
+footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface)}
+footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+@media(max-width:640px){.container{padding:0 20px}.hero-compact{padding:22px 0 14px}.hero-compact h1{font-size:24px}.tool-card{padding:20px}}
+
+/* round3 typography normalization */
+.result-value,.rl-value,.bmi-number,.big-time,.ctm,.hex-preview,.secs,.tenths,.input-operator,.badge-icon,.result-number,.calc-result{font-weight:600!important}
+html,body{height:auto}
+body{min-height:100vh;display:flex;flex-direction:column}
+.tool-section{flex:1 0 auto}
+footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!important}
+</style>
+
+<style>
+/* round4 bright theme + tree nav */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+body:not(.dark){background:#FFFFFF!important}
+.clock-card{background:#FFFFFF!important}
+.clock-card.nt{background:#1a1a2e!important}
+.region-header,.group-head{background:#EAF6F4!important}
+textarea.editor-textarea,.line-gutter .ln{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+
+/* ---- tree nav ---- */
+aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+aside.tree-nav::-webkit-scrollbar{width:6px}
+aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+/* brand lives in the tree rail now: hide the duplicate in the top bar */
+body.has-tree nav .nav-brand{display:none!important}
+aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+aside.tree-nav details{border:none;margin:0}
+aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+aside.tree-nav summary::-webkit-details-marker{display:none}
+aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+body.has-tree{padding-left:230px}
+@media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+</style>
+<script>
+(function(){
+  var TREE=[
+    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+    ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+  ];
+  function build(){
+    if(document.querySelector('aside.tree-nav'))return;
+    var h='<aside class="tree-nav">';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt=""><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<a class="tn-home" href="/">All tools</a>';
+    for(var i=0;i<TREE.length;i++){
+      h+='<details open><summary>'+TREE[i][0]+'</summary>';
+      var items=TREE[i][1];
+      for(var j=0;j<items.length;j++){
+        h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>';
+      }
+      h+='</details>';
+    }
+    h+='</aside>';
+    document.body.insertAdjacentHTML('afterbegin',h);
+    document.body.classList.add('has-tree');
+    var cur=location.pathname.replace(/index\.html$/,'');
+    var home=document.querySelector('aside.tree-nav a.tn-home');
+    if(home&&(cur==='/'||cur===''))home.classList.add('active');
+    var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+    for(var k=0;k<links.length;k++){
+      var href=links[k].getAttribute('href');
+      if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+        links[k].classList.add('active');
+        var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+  else build();
+})();
+</script>
+<style>
+/* round7 unified inner scale */
+/* shared scale tokens */
+:root{--u-pad:28px;--u-label:14px;--u-result:30px;--u-result-hi:32px;--u-gap:16px}
+
+/* 1) Consistent card padding + width on the primary tool card only.
+      We do NOT force width here (pages already converge at ~693px measured);
+      only normalize padding so content rhythm matches. */
+.tool-section .container>.tool-card{padding:var(--u-pad)!important;box-sizing:border-box}
+
+/* 2) Labels: one size, one weight across every tool page. */
+.tool-card label,
+.tool-card .input-label,
+.tool-card .field-label,
+.tool-card .form-label,
+.tool-card .input-field label,
+.tool-card .input-group label{
+  font-size:var(--u-label)!important;font-weight:600!important;
+  color:#171717!important;line-height:1.45!important;margin-bottom:7px!important
+}
+
+/* 3) Headline result numbers: collapse the 26~56px spread to one scale.
+      Covers BMI / tip / percentage / loan and the generic result classes. */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-total,
+.tool-card .result-value,
+.tool-card .result-number,
+.tool-card .big-result,
+.tool-card .calc-result-value,
+.tool-card .result-item .result-value{
+  font-size:var(--u-result)!important;font-weight:600!important;line-height:1.15!important
+}
+/* the ONE hero number per page gets a slightly bigger size */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-row.highlight .result-total,
+.tool-card .result-item.highlight .result-value,
+.tool-card .result-total#totalPerPerson{
+  font-size:var(--u-result-hi)!important
+}
+
+/* 4) Result sub-labels / categories consistent. */
+.tool-card .bmi-category,
+.tool-card .result-label,
+.tool-card .rl-label{font-size:15px!important;font-weight:600!important}
+
+/* 5) BMI page: balance top vs bottom, align info-box to card width. */
+.tool-card .unit-toggle{margin-bottom:20px!important;padding:4px}
+.tool-card .unit-toggle button{min-height:40px;font-size:14px}
+.tool-card .input-row{margin-bottom:var(--u-gap)!important}
+.tool-card .result-card{margin-top:20px!important;padding-top:20px!important;border-top:1px solid var(--line-soft)}
+.tool-card .bmi-category{margin:8px 0!important}
+.tool-card .bmi-range{font-size:13px!important}
+/* info-box: same width as the card, left aligned, same padding/font scale */
+.info-box{
+  width:100%!important;max-width:760px!important;margin:18px 0 0!important;
+  padding:var(--u-pad)!important;text-align:left!important;
+  box-sizing:border-box;border:1px solid var(--line)!important;
+  border-radius:8px!important;background:var(--surface)!important
+}
+.info-box h3{font-size:16px!important;font-weight:600!important;margin:0 0 14px!important}
+.info-box table,.info-box th,.info-box td{font-size:14px!important}
+.info-box th,.info-box td{padding:9px 12px!important}
+.info-box .note{font-size:13px!important;margin-top:14px!important}
+</style>
+<style>
+/* round20: kill refresh horizontal shift - padding applied at parse time, not after JS DCL */
+html.tree-ready body{padding-left:230px}
+@media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+</style>
+<script>document.documentElement.classList.add('tree-ready');</script>
+<style>
+/* round20b: reserve scrollbar gutter to stop 15px width jump on refresh */
+html{scrollbar-gutter:stable}
+</style>
+
+<style>
+/* round36 clear button */
+.input-area .input-label-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.input-area .input-label-row label{margin-bottom:0}
+.btn-clear{
+  flex:none;padding:5px 14px;border:1.5px solid #E4E9F0;border-radius:8px;
+  background:#fff;color:#0E7C7B;font-size:13px;font-weight:600;
+  font-family:inherit;cursor:pointer;transition:all .2s;line-height:1.4;
+}
+.btn-clear:hover{border-color:#0E7C7B;background:#EAF6F4}
+.btn-clear:active{transform:translateY(1px)}
+.btn-clear.cleared{border-color:#0E7C7B;background:#0E7C7B;color:#fff}
+.btn-clear:focus-visible{outline:2px solid #0E7C7B;outline-offset:2px}
+</style>
+
+<style>
+/* round37 history clear button */
+.history-box .history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.history-box .history-head h4{margin-bottom:0}
+.btn-history-clear{
+  flex:none;padding:3px 12px;border:1.5px solid #E4E9F0;border-radius:8px;
+  background:#fff;color:#0E7C7B;font-size:12px;font-weight:600;
+  font-family:inherit;cursor:pointer;transition:all .2s;line-height:1.4;
+}
+.btn-history-clear:hover{border-color:#0E7C7B;background:#EAF6F4}
+.btn-history-clear:active{transform:translateY(1px)}
+.btn-history-clear.cleared{border-color:#0E7C7B;background:#0E7C7B;color:#fff}
+.btn-history-clear:focus-visible{outline:2px solid #0E7C7B;outline-offset:2px}
+</style>
+<style>
+/* round57: sticky brand + reveal active tree item */
+aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+ </style>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta name="theme-color" content="#0E7C7B"></head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22"> ToolsBase</a>
+    <div class="nav-links">
+      <a href="/">Tools</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero-compact">
+  <div class="container">
+    <div class="hero-inline">
+      <h1>Random Picker</h1>
+    </div>
+    <p class="hero-desc">Enter your choices and let fate decide</p>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container">
+    <div class="tool-card">
+      <div class="mode-row">
+        <button class="mode-btn active" id="modeWheel" onclick="setMode('wheel')">Spin Wheel</button>
+        <button class="mode-btn" id="modeDraw" onclick="setMode('draw')">Draw Random</button>
+      </div>
+
+      <div class="input-area">
+        <div class="input-label-row">
+          <label for="itemInput">Enter your items <small>(one per line)</small></label>
+          <button type="button" class="btn-clear" id="clearBtn" onclick="clearAll()">Clear</button>
+        </div>
+        <textarea id="itemInput" placeholder="Alice&#10;Bob&#10;Charlie&#10;Diana&#10;Eve">Alice
+Bob
+Charlie
+Diana
+Eve</textarea>
+        <div class="input-hint" id="itemCount">5 items</div>
+      </div>
+
+      <button class="btn-spin" id="spinBtn" onclick="spin()">Spin the Wheel!</button>
+
+      <div class="wheel-container" id="wheelMode">
+        <div class="wheel-pointer"></div>
+        <canvas id="wheelCanvas" width="400" height="400" style="transform-origin:50% 50%"></canvas>
+        <div class="wheel-center">?</div>
+      </div>
+
+      <div class="result-box" id="resultBox">
+        <div class="result-label">Result</div>
+        <div class="result-value" id="resultValue">—</div>
+      </div>
+
+      <div class="history-box" id="historyBox" style="display:none">
+        <div class="history-head"><h4>History</h4><button class="btn-history-clear" id="historyClearBtn" onclick="clearHistory()" title="Clear history">Clear</button></div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+let currentMode = 'wheel';
+let isSpinning = false;
+let history = [];
+
+// 转义用户输入，避免拼接到 innerHTML 时被当作标记执行
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+const COLORS = [
+  '#e53935', '#43a047', '#1e88e5', '#fb8c00', '#8e24aa',
+  '#00acc1', '#f4511e', '#3949ab', '#c0ca33', '#6d4c41',
+  '#d81b60', '#7cb342', '#039be5', '#fdd835', '#5e35b1'
+];
+
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById('modeWheel').className = 'mode-btn' + (mode === 'wheel' ? ' active' : '');
+  document.getElementById('modeDraw').className = 'mode-btn' + (mode === 'draw' ? ' active' : '');
+  document.getElementById('wheelMode').style.display = mode === 'wheel' ? 'block' : 'none';
+  document.getElementById('spinBtn').textContent = mode === 'wheel' ? 'Spin the Wheel!' : 'Draw Random';
+  document.getElementById('resultBox').classList.remove('show');
+  updateItemCount();
+  if (mode === 'wheel') drawWheel();
+}
+
+function getItems() {
+  return document.getElementById('itemInput').value.split('\n')
+    .map(s => s.trim()).filter(s => s.length > 0);
+}
+
+function updateItemCount() {
+  const items = getItems();
+  document.getElementById('itemCount').textContent = items.length + ' items';
+  document.getElementById('spinBtn').disabled = items.length < 2;
+}
+
+document.getElementById('itemInput').addEventListener('input', () => {
+  updateItemCount();
+  if (currentMode === 'wheel') drawWheel();
+});
+
+// round36: clear all previous items / state before starting a new round
+function clearAll() {
+  document.getElementById('itemInput').value = '';
+  updateItemCount();                               // 0 items + disable spinBtn
+  document.getElementById('resultBox').classList.remove('show');
+  document.getElementById('resultValue').textContent = '—';
+  if (currentMode === 'wheel') drawWheel();        // canvas -> "Add at least 2 items"
+  // brief visual feedback on the button
+  var btn = document.getElementById('clearBtn');
+  btn.textContent = 'Cleared';
+  btn.classList.add('cleared');
+  clearTimeout(btn._t);
+  btn._t = setTimeout(function () {
+    btn.textContent = 'Clear';
+    btn.classList.remove('cleared');
+  }, 1000);
+  document.getElementById('itemInput').focus();
+}
+
+// round37: clear the result history list only (keeps current items)
+function clearHistory() {
+  history = [];
+  document.getElementById('historyList').innerHTML = '';
+  document.getElementById('historyBox').style.display = 'none';
+  var btn = document.getElementById('historyClearBtn');
+  btn.textContent = 'Cleared';
+  btn.classList.add('cleared');
+  clearTimeout(btn._t);
+  btn._t = setTimeout(function () {
+    btn.textContent = 'Clear';
+    btn.classList.remove('cleared');
+  }, 1000);
+}
+
+function drawWheel() {
+  const items = getItems();
+  const canvas = document.getElementById('wheelCanvas');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  const cx = w / 2, cy = h / 2, r = Math.min(cx, cy) - 8;
+
+  ctx.clearRect(0, 0, w, h);
+
+  if (items.length < 2) {
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = '#eee'; ctx.fill();
+    ctx.fillStyle = '#999'; ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('Add at least 2 items', cx, cy);
+    return;
+  }
+
+  const arc = (Math.PI * 2) / items.length;
+  for (let i = 0; i < items.length; i++) {
+    const start = i * arc - Math.PI / 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, start + arc);
+    ctx.closePath();
+    ctx.fillStyle = COLORS[i % COLORS.length];
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Text
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + arc / 2);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 17px Inter, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    const label = items[i].length > 8 ? items[i].slice(0, 7) + '…' : items[i];
+    ctx.fillText(label, r - 20, 0);
+    ctx.restore();
+  }
+}
+
+function spin() {
+  if (isSpinning) return;
+  const items = getItems();
+  if (items.length < 2) { alert('Add at least 2 items!'); return; }
+
+  isSpinning = true;
+  document.getElementById('spinBtn').disabled = true;
+  document.getElementById('resultBox').classList.remove('show');
+
+  if (currentMode === 'wheel') {
+    spinWheel(items);
+  } else {
+    drawRandom(items);
+  }
+}
+
+function spinWheel(items) {
+  const target = Math.floor(Math.random() * items.length);
+  const segDeg = 360 / items.length;
+  const fullSpins = (5 + Math.floor(Math.random() * 6)) * 360;
+  // Rotate so target segment center aligns with top pointer
+  const finalDeg = fullSpins - target * segDeg - segDeg / 2;
+  const canvas = document.getElementById('wheelCanvas');
+  const duration = 3000;
+  const start = performance.now();
+  function animate(now) {
+    const elapsed = now - start;
+    const progress = Math.min(1, elapsed / duration);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    canvas.style.transform = 'rotate(' + (ease * finalDeg) + 'deg)';
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      onResult(items[target]);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function drawRandom(items) {
+  const duration = 600;
+  const start = performance.now();
+  let interval;
+
+  // Rapidly cycle through items for suspense
+  const cycle = () => {
+    const rand = Math.floor(Math.random() * items.length);
+    document.getElementById('resultBox').classList.add('show');
+    document.getElementById('resultValue').textContent = items[rand];
+    document.getElementById('resultValue').style.opacity = '.6';
+  };
+  cycle();
+  interval = setInterval(cycle, 80);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    const winner = items[Math.floor(Math.random() * items.length)];
+    document.getElementById('resultValue').textContent = winner;
+    document.getElementById('resultValue').style.opacity = '1';
+    onResult(winner);
+  }, duration + Math.random() * 600);
+}
+
+function onResult(winner) {
+  isSpinning = false;
+  document.getElementById('spinBtn').disabled = false;
+  document.getElementById('resultBox').classList.add('show');
+  document.getElementById('resultValue').textContent = winner;
+
+  history.unshift(winner);
+  if (history.length > 20) history.pop();
+
+  const historyBox = document.getElementById('historyBox');
+  const historyList = document.getElementById('historyList');
+  historyBox.style.display = '';
+  historyList.innerHTML = history.map(h => `<span class="history-item">${escapeHtml(h)}</span>`).join('');
+
+  // Confetti effect (simple)
+  for (let i = 0; i < 30; i++) {
+    const el = document.createElement('div');
+    el.style.cssText = `
+      position: fixed; pointer-events: none; z-index: 999;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: ${COLORS[Math.floor(Math.random() * COLORS.length)]};
+      left: ${Math.random() * 100}vw; top: -10px;
+      animation: confetti ${1 + Math.random() * 2}s ease-out forwards;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+}
+
+// Add confetti animation
+const style = document.createElement('style');
+style.textContent = `@keyframes confetti { to { transform: translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 720}deg); opacity: 0; } }`;
+document.head.appendChild(style);
+
+// Init
+updateItemCount();
+drawWheel();
+</script>
+
+<footer>
+  <div class="container">
+    <div class="foot-links">
+      <a href="/">Tools</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <span>© 2026 ToolsBase</span>
+    </div>
+  </div>
+</footer>
+<script>
+/* round57: keep active tree item visible below the sticky brand on load */
+(function(){
+  function revealActive(){
+    var nav=document.querySelector('aside.tree-nav');
+    if(!nav)return;
+    var a=nav.querySelector('a.tn-item.active')||nav.querySelector('a.tn-home.active');
+    if(!a)return;
+    var brand=nav.querySelector('.tn-brand');
+    var reserve=brand?brand.getBoundingClientRect().height+8:10;
+    var aTop=a.offsetTop, aBot=aTop+a.offsetHeight;
+    var top=nav.scrollTop, bot=top+nav.clientHeight;
+    if(aTop<top+reserve || aBot>bot-6){
+      nav.scrollTop=Math.max(0,aTop-reserve-4);
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(revealActive,60);}
+  else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+})();
+</script>
+</body>
+</html>

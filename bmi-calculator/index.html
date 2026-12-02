@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator - Body Mass Index Calculator</title>
+  <meta name="description" content="Calculate your Body Mass Index (BMI) instantly. Free online BMI calculator for men and women. Check your weight category: underweight, normal, overweight, or obese.">
+  <meta name="keywords" content="BMI calculator, body mass index, BMI chart, weight calculator, health tool">
+  <link rel="canonical" href="https://toolsbase.uk/bmi-calculator/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+<meta property="og:title" content="BMI Calculator - Body Mass Index">
+  <meta property="og:description" content="Calculate your Body Mass Index (BMI) instantly. Free tool.">
+  <meta property="og:url" content="https://toolsbase.uk/bmi-calculator/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "BMI Calculator",
+    "description": "Calculate Body Mass Index and check weight category",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "All"
+  }
+  </script>
+
+  <style>
+    :root {
+      --tools-red: #185FA5;
+      --tools-dark: #0C447C;
+      --tools-light: #E6F1FB;
+      --bg: #F7F8FA;
+      --bg-card: #fff;
+      --text: #2c2c2c;
+      --text-light: #666;
+      --text-muted: #999;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(0,0,0,.06);
+      --shadow-hover: 0 8px 30px rgba(0,0,0,.12);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text); background: var(--bg); line-height: 1.6;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    a { color: var(--tools-red); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      background: var(--bg-card); border-bottom: 1px solid #eee;
+      padding: 14px 0; position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-brand .brand-icon { font-size: 28px; }
+    .nav-brand { font-size: 20px; font-weight: 800; color: var(--tools-dark); display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a { padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text); transition: all .2s; }
+    .nav-links a:hover { background: var(--tools-light); color: var(--tools-dark); text-decoration: none; }
+    .nav-links a.active { background: var(--tools-red); color: #fff; }
+
+        .hero-compact { padding: 24px 0 12px; text-align: center; }
+    .hero-compact .hero-inline { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .hero-compact .hero-icon { font-size: 32px; display: inline; }
+    .hero-compact h1 { font-size: 22px; font-weight: 800; color: var(--tools-dark); margin: 0; }
+    .hero-compact .hero-desc { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+    .tool-section { padding: 32px 0; }
+    .tool-card {
+      background: var(--bg-card); border-radius: var(--radius);
+      padding: 32px; box-shadow: var(--shadow); border: 1px solid #f0e8e0;
+      max-width: 480px; margin: 0 auto;
+    }
+
+    .unit-toggle {
+      display: flex; background: #F7F8FA; border-radius: 50px;
+      padding: 4px; margin-bottom: 24px;
+    }
+    .unit-toggle button {
+      flex: 1; padding: 10px; border: none; border-radius: 50px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      background: transparent; color: var(--text-light); transition: all .2s;
+    }
+    .unit-toggle button.active { background: var(--tools-red); color: #fff; }
+
+    .input-row {
+      margin-bottom: 16px;
+    }
+    .input-row label {
+      display: block; font-size: 14px; font-weight: 600;
+      color: var(--text); margin-bottom: 6px;
+    }
+    .input-row input {
+      width: 100%; padding: 12px 16px; border-radius: 12px;
+      border: 2px solid #E4E9F0; background: #F7F8FA;
+      font-size: 18px; outline: none; transition: border .2s;
+    }
+    .input-row input:focus { border-color: var(--tools-red); }
+
+    .btn-calc {
+      width: 100%; padding: 14px; border-radius: 50px;
+      font-size: 16px; font-weight: 700; border: none;
+      background: var(--tools-red); color: #fff;
+      cursor: pointer; transition: all .2s; margin-top: 8px;
+    }
+    .btn-calc:hover { background: var(--tools-dark); transform: translateY(-1px); }
+
+    .result-card {
+      margin-top: 24px; padding: 20px; border-radius: 12px;
+      display: none; text-align: center;
+    }
+    .result-card.show { display: block; }
+    .bmi-number { font-size: 56px; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+    .bmi-category { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+    .bmi-range { font-size: 13px; color: var(--text-light); }
+
+    .bmi-scale { margin-top: 24px; }
+    .scale-bar {
+      display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin-bottom: 8px;
+    }
+    .scale-bar .seg {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 700; color: #fff;
+    }
+    .seg-uw { background: #42a5f5; }
+    .seg-nw { background: #66bb6a; }
+    .seg-ow { background: #ffa726; }
+    .seg-ob1 { background: #ef5350; }
+    .seg-ob2 { background: #b71c1c; }
+
+    .scale-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+
+    .marker { position: relative; height: 0; }
+    .marker-arrow {
+      position: relative; width: 20px; height: 20px;
+      background: var(--tools-dark); clip-path: polygon(50% 100%, 0 0, 100% 0);
+      margin: 0 auto; transition: margin-left .5s;
+    }
+
+    .info-box {
+      max-width: 480px; margin: 32px auto; padding: 24px;
+      background: var(--bg-card); border-radius: var(--radius);
+      border: 1px solid #f0e8e0;
+    }
+    .info-box h3 { font-size: 16px; color: var(--tools-dark); margin-bottom: 12px; }
+    .info-box table { width: 100%; font-size: 14px; border-collapse: collapse; }
+    .info-box th, .info-box td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #f0ece8; }
+    .info-box th { font-weight: 600; color: var(--text); }
+    .info-box td { color: var(--text-light); }
+    .info-box .note { font-size: 13px; color: var(--text-muted); margin-top: 12px; }
+
+        footer {
+      margin-top: auto; background: var(--bg-card); border-top: 1px solid #eee;
+      padding: 24px 0; text-align: center;
+    }
+    
+    footer a { color: var(--tools-red); font-weight: 600; }
+    footer .foot-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+    footer .foot-links a { font-size: 15px; color: #3D4852; font-weight: 450; }
+    footer .foot-links a:hover { color: var(--tools-dark); text-decoration: none; }
+    
+
+    @media (max-width: 640px) {
+      nav .container { flex-direction: column; gap: 8px; }
+      .nav-links { justify-content: center; flex-wrap: wrap; }
+      .hero-compact .hero-icon { font-size: 28px; }
+      .tool-card { padding: 20px; }
+      .bmi-number { font-size: 42px; }
+    }
+  
+/* round88: align top menu right edge with the 760px content card (menu was pinned to the 1140px nav container). calc() tracks container width so it stays aligned at any viewport. */
+nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
+
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+</style>
+
+<style>
+/* ToolsBase · scientific aesthetic + Inter typography (2026-11-30) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{--tools-red:#0E7C7B;--tools-dark:#0A5F5E;--tools-light:#E7F2F1;--accent:#0E7C7B;--accent-dark:#0A5F5E;--accent-2:#1D5B8C;--ink:#171717;--body:#171717;--muted:#3D4852;--faint:#6B7785;--bg:#F5F7F9;--bg-card:#FFFFFF;--surface:#FFFFFF;--text:#171717;--text-light:#3D4852;--text-muted:#6B7785;--line:#D8E0E8;--line-soft:#E8EDF2;--chip:#E7F2F1;--radius:8px;--shadow:none;--shadow-hover:none;--mono:ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;position:relative;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-weight:600}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%);z-index:200}
+* { box-shadow: none !important; }
+nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:100;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav .container{max-width:1140px}
+.hero-shell{width:100%}
+.nav-brand{font-size:16px;font-weight:650;color:var(--ink);letter-spacing:-.2px}
+.nav-brand .brand-icon,.nav-brand [class*=icon]{display:none!important}
+.nav-links{gap:24px}
+.nav-links a{font-size:14px;font-weight:500;padding:4px 0;border-radius:0;color:var(--muted);background:transparent!important}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);text-decoration:none;background:transparent!important}
+.container{max-width:1140px}
+.hero-compact{padding:28px 0 18px;text-align:left}
+.hero-compact .hero-inline{justify-content:flex-start;gap:0}
+.hero-compact .hero-icon{display:none!important}
+.hero-compact h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.6px;line-height:1.25;margin:0}
+.hero-compact .hero-desc{font-size:14px;font-weight:400;color:#333;margin-top:8px;line-height:1.6}
+.tool-section{padding:6px 0 34px;flex:1}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;max-width:760px;margin:0}
+.btn-calc,.btn-primary{border-radius:8px;font-weight:600}
+input,select,textarea,button{font-family:inherit}
+label{font-size:14px;font-weight:500;color:#171717}
+footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface)}
+footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+@media(max-width:640px){.container{padding:0 20px}.hero-compact{padding:22px 0 14px}.hero-compact h1{font-size:24px}.tool-card{padding:20px}}
+
+/* round3 typography normalization */
+.result-value,.rl-value,.bmi-number,.big-time,.ctm,.hex-preview,.secs,.tenths,.input-operator,.badge-icon,.result-number,.calc-result{font-weight:600!important}
+html,body{height:auto}
+body{min-height:100vh;display:flex;flex-direction:column}
+.tool-section{flex:1 0 auto}
+footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!important}
+</style>
+
+<style>
+/* round4 bright theme + tree nav */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+body:not(.dark){background:#FFFFFF!important}
+.clock-card{background:#FFFFFF!important}
+.clock-card.nt{background:#1a1a2e!important}
+.region-header,.group-head{background:#EAF6F4!important}
+textarea.editor-textarea,.line-gutter .ln{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+
+/* ---- tree nav ---- */
+aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+aside.tree-nav::-webkit-scrollbar{width:6px}
+aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+/* brand lives in the tree rail now: hide the duplicate in the top bar */
+body.has-tree nav .nav-brand{display:none!important}
+aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+aside.tree-nav details{border:none;margin:0}
+aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+aside.tree-nav summary::-webkit-details-marker{display:none}
+aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+body.has-tree{padding-left:230px}
+@media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+</style>
+<script>
+(function(){
+  var TREE=[
+    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+    ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+  ];
+  function build(){
+    if(document.querySelector('aside.tree-nav'))return;
+    var h='<aside class="tree-nav">';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt=""><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<a class="tn-home" href="/">All tools</a>';
+    for(var i=0;i<TREE.length;i++){
+      h+='<details open><summary>'+TREE[i][0]+'</summary>';
+      var items=TREE[i][1];
+      for(var j=0;j<items.length;j++){
+        h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>';
+      }
+      h+='</details>';
+    }
+    h+='</aside>';
+    document.body.insertAdjacentHTML('afterbegin',h);
+    document.body.classList.add('has-tree');
+    var cur=location.pathname.replace(/index\.html$/,'');
+    var home=document.querySelector('aside.tree-nav a.tn-home');
+    if(home&&(cur==='/'||cur===''))home.classList.add('active');
+    var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+    for(var k=0;k<links.length;k++){
+      var href=links[k].getAttribute('href');
+      if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+        links[k].classList.add('active');
+        var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+  else build();
+})();
+</script>
+<style>
+/* round7 unified inner scale */
+/* shared scale tokens */
+:root{--u-pad:28px;--u-label:14px;--u-result:30px;--u-result-hi:32px;--u-gap:16px}
+
+/* 1) Consistent card padding + width on the primary tool card only.
+      We do NOT force width here (pages already converge at ~693px measured);
+      only normalize padding so content rhythm matches. */
+.tool-section .container>.tool-card{padding:var(--u-pad)!important;box-sizing:border-box}
+
+/* 2) Labels: one size, one weight across every tool page. */
+.tool-card label,
+.tool-card .input-label,
+.tool-card .field-label,
+.tool-card .form-label,
+.tool-card .input-field label,
+.tool-card .input-group label{
+  font-size:var(--u-label)!important;font-weight:600!important;
+  color:#171717!important;line-height:1.45!important;margin-bottom:7px!important
+}
+
+/* 3) Headline result numbers: collapse the 26~56px spread to one scale.
+      Covers BMI / tip / percentage / loan and the generic result classes. */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-total,
+.tool-card .result-value,
+.tool-card .result-number,
+.tool-card .big-result,
+.tool-card .calc-result-value,
+.tool-card .result-item .result-value{
+  font-size:var(--u-result)!important;font-weight:600!important;line-height:1.15!important
+}
+/* the ONE hero number per page gets a slightly bigger size */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-row.highlight .result-total,
+.tool-card .result-item.highlight .result-value,
+.tool-card .result-total#totalPerPerson{
+  font-size:var(--u-result-hi)!important
+}
+
+/* 4) Result sub-labels / categories consistent. */
+.tool-card .bmi-category,
+.tool-card .result-label,
+.tool-card .rl-label{font-size:15px!important;font-weight:600!important}
+
+/* 5) BMI page: balance top vs bottom, align info-box to card width. */
+.tool-card .unit-toggle{margin-bottom:20px!important;padding:4px}
+.tool-card .unit-toggle button{min-height:40px;font-size:14px}
+.tool-card .input-row{margin-bottom:var(--u-gap)!important}
+.tool-card .result-card{margin-top:20px!important;padding-top:20px!important;border-top:1px solid var(--line-soft)}
+.tool-card .bmi-category{margin:8px 0!important}
+.tool-card .bmi-range{font-size:13px!important}
+/* info-box: same width as the card, left aligned, same padding/font scale */
+.info-box{
+  width:100%!important;max-width:760px!important;margin:18px 0 0!important;
+  padding:var(--u-pad)!important;text-align:left!important;
+  box-sizing:border-box;border:1px solid var(--line)!important;
+  border-radius:8px!important;background:var(--surface)!important
+}
+.info-box h3{font-size:16px!important;font-weight:600!important;margin:0 0 14px!important}
+.info-box table,.info-box th,.info-box td{font-size:14px!important}
+.info-box th,.info-box td{padding:9px 12px!important}
+.info-box .note{font-size:13px!important;margin-top:14px!important}
+</style>
+<style>
+/* round8 bmi result legibility */
+.tool-card .bmi-category{font-size:16px!important;font-weight:600!important}
+.tool-card .bmi-range{font-size:15px!important;font-weight:400!important;line-height:1.5!important;color:#3D4852!important}
+.tool-card .bmi-scale{margin-top:22px!important}
+.tool-card .scale-bar{height:28px!important;border-radius:8px!important;margin-bottom:10px!important}
+.tool-card .scale-bar .seg{
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;
+  font-size:14px!important;font-weight:600!important
+}
+.tool-card .scale-labels{
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;
+  font-size:14px!important;font-weight:500!important;color:#3D4852!important;
+  margin-top:2px!important
+}
+</style>
+<style>
+/* round9 bmi row highlight */
+.info-box table tr[data-cat].bmi-active td{font-weight:700!important;color:#0E7C7B!important}
+.info-box table tr[data-cat].bmi-active td:first-child{box-shadow:inset 4px 0 0 #0E7C7B}
+.info-box table tr[data-cat]{transition:background .2s}
+</style>
+<style>
+/* round10 bmi note legibility (segment dim removed per user feedback: keep full-color scale) */
+.info-box .note{font-size:15px!important;line-height:1.6!important;color:#3D4852!important;margin-top:16px!important}
+</style>
+<style>
+/* round14: crisp BMI category table + one-size-larger heavier active row */
+.info-box table{border:1px solid #D8E0E8!important;border-radius:8px!important;border-spacing:0!important;overflow:hidden!important}
+.info-box th,.info-box td{
+  border-bottom:1px solid #DDE5EA!important;color:#1F2A33!important;
+  font-size:14px!important;padding:10px 12px!important
+}
+.info-box th{
+  background:#F2F6F8!important;color:#0A5F5E!important;
+  font-weight:700!important;font-size:13px!important;letter-spacing:.02em!important
+}
+.info-box tr[data-cat] td{color:#1F2A33!important;font-weight:500!important}
+/* active row: larger + heavier + saturated category fill (overrides JS inline bg) */
+.info-box table tr.bmi-active td{
+  font-size:16px!important;font-weight:750!important;color:#FFFFFF!important;
+  line-height:1.35!important;padding-top:12px!important;padding-bottom:12px!important;
+  border-bottom-color:transparent!important
+}
+.info-box table tr.bmi-active td:first-child{box-shadow:none!important}
+.info-box table tr.bmi-active[data-cat="uw"] td{background:#2E7DD1!important}
+.info-box table tr.bmi-active[data-cat="nw"] td{background:#2E9E5B!important}
+.info-box table tr.bmi-active[data-cat="ow"] td{background:#E08A1E!important}
+.info-box table tr.bmi-active[data-cat="ob1"] td{background:#D9534F!important}
+.info-box table tr.bmi-active[data-cat="ob2"] td{background:#B71C1C!important}
+/* round15: round9's active-row color (#0E7C7B) had higher specificity and overrode the white text.
+   Match that specificity here so text stays light on every saturated category fill. */
+.info-box table tr[data-cat].bmi-active td{color:#FFFFFF!important;font-weight:750!important}
+</style>
+<style>
+/* round20: kill refresh horizontal shift - padding applied at parse time, not after JS DCL */
+html.tree-ready body{padding-left:230px}
+@media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+</style>
+<script>document.documentElement.classList.add('tree-ready');</script>
+<style>
+/* round20b: reserve scrollbar gutter to stop 15px width jump on refresh */
+html{scrollbar-gutter:stable}
+</style>
+<style>
+/* round57: sticky brand + reveal active tree item */
+aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+ </style>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta name="theme-color" content="#0E7C7B"></head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22"> ToolsBase</a>
+    <div class="nav-links">
+      <a href="/">Tools</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero-compact">
+  <div class="container">
+    <div class="hero-inline">
+      <h1>BMI Calculator</h1>
+    </div>
+    <p class="hero-desc">Check your Body Mass Index and weight category</p>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container">
+    <div class="tool-card">
+      <div class="unit-toggle">
+        <button id="unitMetric" class="active" onclick="setUnit('metric')">Metric</button>
+        <button id="unitImperial" onclick="setUnit('imperial')">Imperial</button>
+      </div>
+
+      <div id="metricInputs">
+        <div class="input-row">
+          <label>Height (cm)</label>
+          <input type="number" id="heightCm" value="170" min="50" max="300" step="0.1">
+        </div>
+        <div class="input-row">
+          <label>Weight (kg)</label>
+          <input type="number" id="weightKg" value="70" min="10" max="500" step="0.1">
+        </div>
+      </div>
+
+      <div id="imperialInputs" style="display:none">
+        <div class="input-row">
+          <label>Height (feet)</label>
+          <input type="number" id="heightFeet" value="5" min="2" max="8">
+        </div>
+        <div class="input-row">
+          <label>Height (inches)</label>
+          <input type="number" id="heightInches" value="9" min="0" max="11">
+        </div>
+        <div class="input-row">
+          <label>Weight (lbs)</label>
+          <input type="number" id="weightLbs" value="154" min="20" max="1000" step="0.1">
+        </div>
+      </div>
+
+      <button class="btn-calc" onclick="calculateBMI()">Calculate BMI</button>
+
+      <div class="result-card" id="resultCard">
+        <div class="bmi-number" id="bmiNumber">22.5</div>
+        <div class="bmi-category" id="bmiCategory">Normal Weight</div>
+        <div class="bmi-range" id="bmiRange">Healthy BMI range: 18.5 – 25</div>
+
+        <div class="bmi-scale">
+          <div class="marker" id="markerContainer">
+            <div class="marker-arrow" id="markerArrow" style="margin-left:50%"></div>
+          </div>
+          <div class="scale-bar">
+            <div class="seg seg-uw" data-cat="uw">UW</div>
+            <div class="seg seg-nw" data-cat="nw">Normal</div>
+            <div class="seg seg-ow" data-cat="ow">OW</div>
+            <div class="seg seg-ob1" data-cat="ob1">Obese</div>
+            <div class="seg seg-ob2" data-cat="ob2">S.Obese</div>
+          </div>
+          <div class="scale-labels">
+            <span>0</span>
+            <span>18.5</span>
+            <span>25</span>
+            <span>30</span>
+            <span>35</span>
+            <span>40+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h3>BMI Categories</h3>
+      <table>
+        <tr><th>Category</th><th>BMI Range</th></tr>
+        <tr data-cat="uw" data-base="#e3f2fd" style="background:#e3f2fd"><td>Underweight</td><td>&lt; 18.5</td></tr>
+        <tr data-cat="nw" data-base="#e8f5e9" style="background:#e8f5e9"><td>Normal Weight</td><td>18.5 – 24.9</td></tr>
+        <tr data-cat="ow" data-base="#fff3e0" style="background:#fff3e0"><td>Overweight</td><td>25 – 29.9</td></tr>
+        <tr data-cat="ob1" data-base="#ffebee" style="background:#ffebee"><td>Obese (Class I)</td><td>30 – 34.9</td></tr>
+        <tr data-cat="ob2" data-base="#ef9a9a;color:#fff" style="background:#ef9a9a;color:#fff"><td>Severely Obese (Class II+)</td><td>≥ 35</td></tr>
+      </table>
+      <p class="note">BMI is a screening tool, not a diagnostic. Consult a healthcare professional for a full assessment.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-links">
+      <a href="/">Tools</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <span>© 2026 ToolsBase</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+let currentUnit = 'metric';
+const STORAGE_KEY = 'bmiLastInputs_v1';
+
+function saveInputs() {
+  try {
+    const data = {
+      unit: currentUnit,
+      heightCm: document.getElementById('heightCm').value,
+      weightKg: document.getElementById('weightKg').value,
+      heightFeet: document.getElementById('heightFeet').value,
+      heightInches: document.getElementById('heightInches').value,
+      weightLbs: document.getElementById('weightLbs').value
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (e) { /* localStorage unavailable - safe to skip */ }
+}
+
+function restoreInputs() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    ['heightCm','weightKg','heightFeet','heightInches','weightLbs'].forEach(function(id){
+      if (data[id] !== undefined && data[id] !== null && data[id] !== '') {
+        document.getElementById(id).value = data[id];
+      }
+    });
+    if (data.unit === 'metric' || data.unit === 'imperial') {
+      currentUnit = data.unit;
+      document.getElementById('unitMetric').className = data.unit === 'metric' ? 'active' : '';
+      document.getElementById('unitImperial').className = data.unit === 'imperial' ? 'active' : '';
+      document.getElementById('metricInputs').style.display = data.unit === 'metric' ? '' : 'none';
+      document.getElementById('imperialInputs').style.display = data.unit === 'imperial' ? '' : 'none';
+    }
+  } catch (e) { /* corrupt or blocked storage - ignore */ }
+}
+
+function setUnit(unit) {
+  currentUnit = unit;
+  document.getElementById('unitMetric').className = unit === 'metric' ? 'active' : '';
+  document.getElementById('unitImperial').className = unit === 'imperial' ? 'active' : '';
+  document.getElementById('metricInputs').style.display = unit === 'metric' ? '' : 'none';
+  document.getElementById('imperialInputs').style.display = unit === 'imperial' ? '' : 'none';
+  calculateBMI();
+}
+
+function calculateBMI() {
+  let bmi, category, color;
+  const resultCard = document.getElementById('resultCard');
+
+  if (currentUnit === 'metric') {
+    const h = parseFloat(document.getElementById('heightCm').value) / 100;
+    const w = parseFloat(document.getElementById('weightKg').value);
+    if (!h || !w || h <= 0 || w <= 0) return;
+    bmi = w / (h * h);
+  } else {
+    const ft = parseFloat(document.getElementById('heightFeet').value) || 0;
+    const inc = parseFloat(document.getElementById('heightInches').value) || 0;
+    const lbs = parseFloat(document.getElementById('weightLbs').value);
+    const hIn = ft * 12 + inc;
+    if (!hIn || !lbs || hIn <= 0 || lbs <= 0) return;
+    bmi = (lbs / (hIn * hIn)) * 703;
+  }
+
+  bmi = Math.round(bmi * 10) / 10;
+
+  if (bmi < 18.5) { category = 'Underweight'; color = '#42a5f5'; }
+  else if (bmi < 25) { category = 'Normal Weight'; color = '#66bb6a'; }
+  else if (bmi < 30) { category = 'Overweight'; color = '#ffa726'; }
+  else if (bmi < 35) { category = 'Obese (Class I)'; color = '#ef5350'; }
+  else { category = 'Severely Obese (Class II+)'; color = '#b71c1c'; }
+
+  document.getElementById('bmiNumber').textContent = bmi;
+  document.getElementById('bmiNumber').style.color = color;
+  document.getElementById('bmiCategory').textContent = category;
+  document.getElementById('bmiCategory').style.color = color;
+  document.getElementById('resultCard').style.display = 'block';
+
+  // Move marker: scale bar has 5 EQUAL segments (0-18.5 / 18.5-25 / 25-30 / 30-35 / 35-40+),
+  // so map the bmi into its segment and place the arrow proportionally within that 20% band.
+  let pct;
+  if (bmi < 18.5) pct = (bmi / 18.5) * 20;
+  else if (bmi < 25) pct = 20 + ((bmi - 18.5) / (25 - 18.5)) * 20;
+  else if (bmi < 30) pct = 40 + ((bmi - 25) / (30 - 25)) * 20;
+  else if (bmi < 35) pct = 60 + ((bmi - 30) / (35 - 30)) * 20;
+  else pct = 80 + Math.min(1, (bmi - 35) / 5) * 20;
+  pct = Math.min(100, Math.max(0, pct));
+  document.getElementById('markerArrow').style.marginLeft = 'calc(' + pct + '% - 10px)';
+
+  // Highlight the matching BMI Categories row so number / arrow / table agree.
+  const catKey = bmi < 18.5 ? 'uw' : bmi < 25 ? 'nw' : bmi < 30 ? 'ow' : bmi < 35 ? 'ob1' : 'ob2';
+  document.querySelectorAll('.info-box table tr[data-cat]').forEach(function(tr){
+    tr.classList.remove('bmi-active');
+    tr.style.background = tr.getAttribute('data-base');
+  });
+  var activeRow = document.querySelector('.info-box table tr[data-cat="' + catKey + '"]');
+  if (activeRow) {
+    activeRow.classList.add('bmi-active');
+    var hi = {uw:'#bbdefb',nw:'#c8e6c9',ow:'#ffe0b2',ob1:'#ffcdd2',ob2:'#ef9a9a'};
+    activeRow.style.background = hi[catKey];
+  }
+  saveInputs();
+}
+
+// Restore last inputs before the first calculation, and keep saving as the user types.
+restoreInputs();
+['heightCm','weightKg','heightFeet','heightInches','weightLbs'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', saveInputs);
+});
+
+// Calculate on load
+calculateBMI();
+</script>
+<script>
+/* round57: keep active tree item visible below the sticky brand on load */
+(function(){
+  function revealActive(){
+    var nav=document.querySelector('aside.tree-nav');
+    if(!nav)return;
+    var a=nav.querySelector('a.tn-item.active')||nav.querySelector('a.tn-home.active');
+    if(!a)return;
+    var brand=nav.querySelector('.tn-brand');
+    var reserve=brand?brand.getBoundingClientRect().height+8:10;
+    var aTop=a.offsetTop, aBot=aTop+a.offsetHeight;
+    var top=nav.scrollTop, bot=top+nav.clientHeight;
+    if(aTop<top+reserve || aBot>bot-6){
+      nav.scrollTop=Math.max(0,aTop-reserve-4);
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(revealActive,60);}
+  else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+})();
+</script>
+</body>
+</html>

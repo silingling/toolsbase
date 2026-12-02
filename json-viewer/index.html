@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Viewer &amp; Formatter - Format, Validate &amp; Explore JSON Online</title>
+  <meta name="description" content="Paste, format, validate and explore JSON locally in your browser. Tree view, syntax error location, minify, copy and download. No account.">
+  <meta name="keywords" content="JSON viewer, JSON formatter, JSON validator, JSON tree, minify JSON, pretty print JSON, JSON online tool">
+  <link rel="canonical" href="https://toolsbase.uk/json-viewer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+<meta property="og:title" content="JSON Viewer &amp; Formatter - Format, Validate &amp; Explore JSON Online">
+  <meta property="og:description" content="Format, validate and explore JSON locally in your browser. Tree view, syntax error location, copy and download.">
+  <meta property="og:url" content="https://toolsbase.uk/json-viewer/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+  <style>
+    :root {
+      --tools-red: #185FA5; --tools-dark: #0C447C; --tools-light: #E6F1FB;
+      --bg: #F7F8FA; --bg-card: #FFFFFF; --text: #1e1e1e; --text-light: #5a5a5a;
+      --text-muted: #8a8a8a; --radius: 16px; --shadow: 0 2px 12px rgba(0,0,0,.07);
+      --border-light: #E4E9F0; --nav-bg: var(--bg-card); --nav-border: #eee;
+      --foot-bg: var(--bg-card); --foot-border: #eee;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: var(--tools-red); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    nav { background: var(--nav-bg); border-bottom: 1px solid var(--nav-border); padding: 14px 0; position: sticky; top: 0; z-index: 100; }
+    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 960px; }
+    .nav-brand { font-size: 20px; font-weight: 800; color: var(--tools-dark); display: flex; align-items: center; gap: 8px; }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a { padding: 6px 14px; border-radius: 8px; font-size: 15px; font-weight: 600; color: var(--text); transition: all .2s; }
+    .nav-links a:hover { background: var(--tools-light); color: var(--tools-dark); text-decoration: none; }
+    .hero-compact { padding: 24px 0 12px; text-align: center; }
+    .hero-compact h1 { font-size: 22px; font-weight: 800; color: var(--tools-dark); margin: 0; }
+    .hero-compact .hero-desc { font-size: 15px; color: var(--text-light); margin-top: 4px; }
+    main { flex: 1; padding: 24px 0; }
+    .card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border-light); }
+    footer { background: var(--foot-bg); border-top: 1px solid var(--foot-border); padding: 24px 0; margin-top: auto; }
+    footer .foot-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+    footer .foot-links a { font-size: 15px; color: #3D4852; font-weight: 450; }
+    footer .foot-links a:hover { color: var(--tools-dark); text-decoration: none; }
+    @media (max-width: 640px) { nav .container { flex-direction: column; gap: 8px; } .nav-links { justify-content: center; flex-wrap: wrap; } }
+
+/* round88: align top menu right edge with the 760px content card (menu was pinned to the 1140px nav container). calc() tracks container width so it stays aligned at any viewport. */
+nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
+
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+</style>
+
+<style>
+/* ToolsBase · scientific aesthetic + Inter typography */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{--tools-red:#0E7C7B;--tools-dark:#0A5F5E;--tools-light:#E7F2F1;--accent:#0E7C7B;--accent-dark:#0A5F5E;--accent-2:#1D5B8C;--ink:#171717;--body:#171717;--muted:#3D4852;--faint:#6B7785;--bg:#F5F7F9;--bg-card:#FFFFFF;--surface:#FFFFFF;--text:#171717;--text-light:#3D4852;--text-muted:#6B7785;--line:#D8E0E8;--line-soft:#E8EDF2;--chip:#E7F2F1;--radius:8px;--shadow:none;--shadow-hover:none;--mono:ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-weight:600}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%);z-index:200}
+* { box-shadow: none !important; }
+nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:100;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav .container{max-width:1140px}
+.nav-brand{font-size:16px;font-weight:650;color:var(--ink);letter-spacing:-.2px}
+.nav-brand .brand-icon,.nav-brand [class*=icon]{display:none!important}
+.nav-links{gap:24px}
+.nav-links a{font-size:14px;font-weight:500;padding:4px 0;border-radius:0;color:var(--muted);background:transparent!important}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);text-decoration:none;background:transparent!important}
+.container{max-width:1140px}
+.hero-compact{padding:28px 0 18px;text-align:left}
+.hero-compact .hero-inline{justify-content:flex-start;gap:0}
+.hero-compact .hero-icon{display:none!important}
+.hero-compact h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.6px;line-height:1.25;margin:0}
+.hero-compact .hero-desc{font-size:14px;font-weight:400;color:#333;margin-top:8px;line-height:1.6}
+.tool-section{padding:6px 0 34px;flex:1}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;max-width:760px;margin:0}
+input,select,textarea,button{font-family:inherit}
+label{font-size:14px;font-weight:500;color:#171717}
+footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface)}
+footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+@media(max-width:640px){.container{padding:0 20px}.hero-compact{padding:22px 0 14px}.hero-compact h1{font-size:24px}.tool-card{padding:20px}}
+html,body{height:auto}
+body{min-height:100vh;display:flex;flex-direction:column}
+.tool-section{flex:1 0 auto}
+footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!important}
+</style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "JSON Viewer & Formatter",
+    "description": "Format, validate and explore JSON locally in your browser with a collapsible tree view and syntax error location.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All"
+  }
+  </script>
+
+<style>
+/* bright theme + tree nav */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+body:not(.dark){background:#FFFFFF!important}
+
+aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+aside.tree-nav::-webkit-scrollbar{width:6px}
+aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+body.has-tree nav .nav-brand{display:none!important}
+aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+aside.tree-nav details{border:none;margin:0}
+aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+aside.tree-nav summary::-webkit-details-marker{display:none}
+aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+body.has-tree{padding-left:230px}
+@media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+</style>
+<script>
+(function(){
+  var TREE=[
+    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+    ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+  ];
+  function build(){
+    if(document.querySelector('aside.tree-nav'))return;
+    var h='<aside class="tree-nav">';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt=""><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<a class="tn-home" href="/">All tools</a>';
+    for(var i=0;i<TREE.length;i++){
+      h+='<details open><summary>'+TREE[i][0]+'</summary>';
+      var items=TREE[i][1];
+      for(var j=0;j<items.length;j++){ h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>'; }
+      h+='</details>';
+    }
+    h+='</aside>';
+    document.body.insertAdjacentHTML('afterbegin',h);
+    document.body.classList.add('has-tree');
+    var cur=location.pathname.replace(/index\.html$/,'');
+    var home=document.querySelector('aside.tree-nav a.tn-home');
+    if(home&&(cur==='/'||cur===''))home.classList.add('active');
+    var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+    for(var k=0;k<links.length;k++){
+      var href=links[k].getAttribute('href');
+      if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+        links[k].classList.add('active');
+        var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+  else build();
+})();
+</script>
+<style>
+html.tree-ready body{padding-left:230px}
+@media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+</style>
+<script>document.documentElement.classList.add('tree-ready');</script>
+<style>
+html{scrollbar-gutter:stable}
+</style>
+<style>
+aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,0,0,.03)!important}
+</style>
+
+<style>
+/* ===== JSON Viewer & Formatter layout ===== */
+main{padding-top:6px!important}
+main .container>.card{max-width:760px!important}
+.jv-card{box-shadow:none!important}
+.jv-card label,.jv-card .field-label{display:block;font-size:14px!important;font-weight:600!important;color:#171717!important;margin-bottom:7px!important}
+.jv-card .field{margin-bottom:16px}
+.jv-card textarea,.jv-card select,.jv-card input[type=text]{
+  width:100%;border:1px solid var(--line);border-radius:8px;background:#FFFFFF;
+  color:#171717;font-size:14px;padding:10px 12px;outline:none;transition:border-color .15s
+}
+.jv-card textarea:focus,.jv-card select:focus{border-color:var(--accent)}
+.jv-card textarea{font-family:var(--mono)!important;font-size:13px;line-height:1.7;resize:vertical}
+
+.jv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.jv-head .field{margin-bottom:0;flex:1;min-width:190px}
+.jv-head .indent-field{flex:0 0 auto;min-width:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--tools-light)}
+.seg button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;padding:7px 13px;cursor:pointer;transition:all .15s}
+.seg button:hover{background:#D8EFEB;color:var(--accent)}
+.seg button.active{background:var(--accent);color:#FFFFFF}
+.seg button.active:hover{background:var(--accent-dark)}
+
+.char-count{font-size:11px;color:var(--faint);margin-top:5px;text-align:right}
+.char-count.near-limit{color:#B23A2B;font-weight:600}
+
+.jv-actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+.jv-actions .btn{padding:9px 20px;border:1.5px solid var(--accent);border-radius:8px;font-size:13.5px;font-weight:600;background:transparent;color:var(--accent);cursor:pointer;transition:all .15s;white-space:nowrap}
+.jv-actions .btn:hover{background:var(--accent);color:#FFFFFF}
+.jv-actions .btn.primary{background:var(--accent);color:#FFFFFF}
+.jv-actions .btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.jv-actions .btn.ghost{border-color:var(--line);color:var(--muted)}
+.jv-actions .btn.ghost:hover{background:var(--line-soft);color:var(--ink)}
+
+.err-box{display:none;border:1px solid #E7C4BE;border-radius:8px;background:#FEF6F4;padding:12px 14px;margin-bottom:16px}
+.err-box .err-title{font-size:13px;font-weight:700;color:#B23A2B;margin-bottom:4px}
+.err-box .err-msg{font-size:12.5px;color:#8C3024;line-height:1.5;word-break:break-word}
+.err-box .err-context,.err-box .err-caret{display:flex;gap:10px;font-family:var(--mono);font-size:12px;line-height:1.6;margin-top:8px;white-space:pre;overflow-x:auto}
+.err-box .err-ln{flex:none;width:26px;text-align:right;color:#B09490;user-select:none}
+.err-box .err-context code{color:#171717}
+.err-box .err-caret code{color:#B23A2B;font-weight:700}
+
+.result-box{display:none;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:16px 18px}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.result-head .rtitle{font-size:14px;font-weight:600;color:#171717}
+.result-tabs{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--tools-light)}
+.result-tabs button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;padding:6px 12px;cursor:pointer;transition:all .15s}
+.result-tabs button:hover{background:#D8EFEB;color:var(--accent)}
+.result-tabs button.active{background:var(--accent);color:#FFFFFF}
+
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.stats .stat{flex:1;min-width:96px;background:#FFFFFF;border:1px solid var(--line-soft);border-radius:7px;padding:8px 10px}
+.stats .stat .sk{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--faint)}
+.stats .stat .sv{display:block;font-size:13px;font-weight:600;color:#171717;margin-top:2px;font-family:var(--mono);word-break:break-all}
+
+.pane{display:none}
+.pane.active{display:block}
+.out-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.out-head label{font-size:13px;font-weight:700;color:var(--muted);margin:0}
+.out-actions{display:flex;gap:8px}
+.btn-copy-sm{padding:6px 12px;border:1.5px solid var(--accent);border-radius:7px;background:#FFFFFF;color:var(--accent);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-copy-sm:hover{background:var(--accent);color:#FFFFFF}
+#formattedText{min-height:220px;max-height:420px;background:#FFFFFF!important}
+#formattedText[readonly]{background:#FBFCFC!important;color:#171717}
+
+.tree-view{border:1px solid var(--line);border-radius:8px;background:#FFFFFF;padding:10px 12px;min-height:220px;max-height:460px;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.75}
+.tree-view .tv-node{margin:0}
+.tree-view .tv-node>summary{cursor:pointer;padding:2px 0;list-style:none;user-select:none;color:var(--ink)}
+.tree-view .tv-node>summary::-webkit-details-marker{display:none}
+.tree-view .tv-node>summary:hover{color:var(--accent)}
+.tree-view .tv-children{padding-left:18px;border-left:1px solid var(--line-soft);margin-left:5px}
+.tree-view .tv-row{display:flex;align-items:baseline;gap:8px;padding:2px 0;flex-wrap:wrap}
+.tree-view .tv-key{color:#0A5F5E;font-weight:600}
+.tree-view .tv-label{color:var(--faint);font-size:11.5px}
+.tree-view .tv-path{color:#A0AAB4;font-size:10.5px;margin-left:auto}
+.tree-view .tv-val{color:#171717;word-break:break-all}
+.tree-view .tv-string{color:#1D5B8C}
+.tree-view .tv-number{color:#A0561E}
+.tree-view .tv-boolean{color:#7B3FA0;font-weight:600}
+.tree-view .tv-null{color:#6B7785;font-style:italic}
+.tree-view .tv-note{color:#6B7785}
+.tree-view .tv-type{color:#A0AAB4;font-size:10.5px}
+.tree-view .tv-copy{border:0;background:transparent;color:#A0AAB4;font-size:12px;cursor:pointer;padding:0 2px;line-height:1}
+.tree-view .tv-copy:hover{color:var(--accent)}
+
+.note{font-size:12px;color:var(--faint);line-height:1.6;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(12px);background:#0A5F5E;color:#FFFFFF;font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:all .2s;z-index:300}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+/* round89: wrap long hero copy to the same 760px width as the tool card below */
+.hero-compact .container h1,
+.hero-compact .container .hero-desc{max-width:760px!important}
+
+/* round98: two-column layout — input on the left, result on the right, side-by-side for direct comparison */
+.jv-card .jv-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.jv-card .jv-col{min-width:0}
+.jv-card .jv-col + .jv-col{border-left:1px solid var(--line-soft);padding-left:20px}
+/* left column tweaks */
+.jv-col-input .jv-head{margin-bottom:8px}
+.jv-col-input textarea{min-height:388px}
+.jv-col-input .indent-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px;flex-wrap:wrap}
+.jv-col-input .indent-row label{font-size:12px;font-weight:600;color:var(--muted);margin:0}
+.jv-col-input .jv-actions{gap:7px;margin:0 0 12px}
+.jv-col-input .jv-actions .btn{padding:8px 11px;font-size:12px}
+/* right column: empty-state placeholder — match the result box height so the two columns look balanced */
+.jv-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:530px;border:1px dashed var(--line);border-radius:8px;background:var(--bg);text-align:center;padding:24px;gap:6px}
+.jv-empty .je-icon{font-family:var(--mono);font-size:32px;font-weight:700;color:var(--line);letter-spacing:2px;line-height:1}
+.jv-empty .je-title{font-size:13px;font-weight:600;color:var(--muted);margin-top:6px}
+.jv-empty .je-sub{font-size:12px;color:var(--faint)}
+/* right column: result compact for narrow column */
+.jv-col-result .result-box{padding:14px}
+.jv-col-result .result-head{margin-bottom:10px}
+.jv-col-result .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.jv-col-result .stats .stat{min-width:0}
+.jv-col-result #formattedText,.jv-col-result .tree-view{min-height:250px;max-height:520px;font-size:12px}
+.jv-col-result .out-head label{font-size:12px}
+.jv-col-result .note{font-size:11px;margin-top:10px}
+/* stack on narrow screens */
+@media(max-width:860px){
+  .jv-card .jv-cols{grid-template-columns:1fr}
+  .jv-card .jv-col + .jv-col{border-left:0;border-top:1px solid var(--line-soft);padding-left:0;padding-top:18px;margin-top:18px}
+}
+
+/* round99: tidy up the two-column layout — buttons in a clean 2+3 grid (no orphan Clear), compact indent row, calmer spacing */
+.jv-col-input .indent-row{justify-content:flex-start!important;gap:12px!important}
+.jv-col-input .jv-actions{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:8px!important;margin:0 0 14px!important}
+.jv-col-input .jv-actions .btn{width:100%!important;padding:9px 6px!important;font-size:12px!important;white-space:nowrap!important}
+.jv-col-input .jv-actions #formatBtn{grid-column:span 3}
+.jv-col-input .jv-actions #minifyBtn{grid-column:span 3}
+.jv-col-input .jv-actions #exampleBtn{grid-column:span 2}
+.jv-col-input .jv-actions #fileBtn{grid-column:span 2}
+.jv-col-input .jv-actions #clearBtn{grid-column:span 2}
+.jv-col-input textarea{min-height:360px!important}
+
+/* round100: mark syntax errors inline on the original JSON line; compact notice above the box; Viewer-first result */
+.jv-editor{position:relative}
+.jv-editor #hlLayer{
+  position:absolute;inset:0;z-index:0;margin:0;pointer-events:none;overflow:hidden;
+  padding:10px 12px;border:1px solid transparent;border-radius:8px;
+  font-family:var(--mono)!important;font-size:13px!important;line-height:1.7!important;
+  letter-spacing:normal;white-space:pre-wrap;overflow-wrap:break-word;tab-size:8;
+  color:transparent;background:#FFFFFF;
+}
+.jv-editor #hlLayer .hl-row{min-height:1.7em;margin:0;padding:0}
+.jv-editor #hlLayer .hl-row.err{background:#FDE7E3;box-shadow:inset 3px 0 0 #C0392B;margin:0 -12px;padding:0 12px}
+.jv-editor #jsonInput{position:relative;z-index:1;background:transparent!important}
+#errorBox.err-box{display:none;margin:0 0 7px;padding:7px 10px;border:1px solid #E7C4BE;border-radius:7px;background:#FEF6F4}
+#errorBox.err-box .err-title{display:none}
+#errorBox.err-box .err-msg{font-size:12px;color:#8C3024;line-height:1.4;word-break:break-word}
+#errorBox.err-box .err-context,#errorBox.err-box .err-caret{display:none}
+
+/* round101: two aligned header rows — Indent at the input's top-right, Viewer tabs outside the box;
+   tree controls + stats below the view; whole-feature footnote spans both columns at the bottom */
+.jv-card .jv-head,.jv-card .result-head{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;margin-bottom:12px!important;min-height:34px!important;flex-wrap:nowrap!important
+}
+.jv-card .jv-head .field{margin-bottom:0!important;flex:0 0 auto!important;min-width:0!important}
+.jv-card .jv-head .indent-field{display:flex!important;align-items:center!important;gap:9px!important}
+.jv-card .jv-head label,.jv-card .result-head .rtitle{margin:0!important;line-height:1.2!important;white-space:nowrap!important}
+.jv-card .result-head{margin-bottom:12px!important}
+/* below-view blocks */
+.jv-card .tree-controls{display:none;margin-top:12px!important}
+.jv-card .tree-controls .out-head{margin-bottom:0!important;flex-wrap:wrap!important}
+.jv-card #statsWrap{margin-top:12px!important;display:none}
+.jv-card .jv-footnote{grid-column:1/-1!important;margin-top:18px!important;padding-top:14px!important;border-top:1px solid var(--line-soft)!important}
+@media(max-width:860px){.jv-card .jv-footnote{grid-column:1!important}}
+
+/* round102: caption row below the box; one-row stats; JSON display box sized to match the input box */
+/* 1) right column drops the extra 20px indent so it is exactly as wide as the left column */
+.jv-card .jv-col + .jv-col{border-left:0!important;padding-left:0!important;position:relative}
+/* keep a hairline divider centred in the column gap, without consuming any width */
+.jv-card .jv-col + .jv-col::before{content:"";position:absolute;left:-10px;top:0;bottom:0;width:1px;background:var(--line-soft)}
+/* 2) result box has no padding/border so the inner text or tree box fills the full column width */
+.jv-col-result .result-box{padding:0!important;background:transparent!important;border:0!important}
+/* 3) text pane: display box on top, caption row (Formatted JSON + Copy/Download) moved below it */
+#paneFormatted.active{display:flex!important;flex-direction:column}
+#paneFormatted .out-head{order:2!important;margin:10px 0 0!important}
+#paneFormatted #formattedText{order:1!important}
+/* 4) JSON display box (formatted text + tree view) matches the left input box: full column width x 360px high */
+.jv-col-result #formattedText,.jv-col-result .tree-view{width:100%!important;height:360px!important;min-height:360px!important;max-height:360px!important}
+/* 5) stats as one compact row of four */
+.jv-col-result #statsWrap{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+.jv-col-result #statsWrap .stat{padding:7px 8px!important;min-width:0!important}
+.jv-col-result #statsWrap .stat .sk{font-size:9.5px!important;letter-spacing:0!important;white-space:nowrap!important}
+.jv-col-result #statsWrap .stat .sv{font-size:12px!important;word-break:normal!important;overflow-wrap:anywhere}
+@media(max-width:860px){.jv-card .jv-col + .jv-col::before{display:none}}
+
+/* round103: taller twin boxes; hint captions match the char-count styling (11px / faint / normal) */
+/* 1) both boxes grow from 360px to 440px, staying equal width & height */
+.jv-col-input textarea{min-height:440px!important}
+.jv-col-result #formattedText,.jv-col-result .tree-view{height:440px!important;min-height:440px!important;max-height:440px!important}
+/* 2) 'Collapsible tree...' and 'Formatted JSON' captions use the same font size/color/weight as '177 / 200,000 characters' */
+.jv-card .tree-controls .out-head label,
+.jv-card #paneFormatted .out-head label{font-size:11px!important;color:var(--faint)!important;font-weight:450!important}
+
+/* round104: classic compact JSON tree (jsonviewer.stack.hu style) — square toggle, {}/[] icon, bold key, quoted value, no guide lines, collapsed by default */
+.tree-view{font-size:12.5px!important;line-height:1.5!important}
+.tree-view .tv-node{margin:0!important}
+.tree-view .tv-node>summary{cursor:pointer;padding:1px 0!important;list-style:none;user-select:none;display:flex!important;align-items:baseline;gap:6px;color:var(--ink)}
+.tree-view .tv-node>summary::-webkit-details-marker{display:none!important}
+.tree-view .tv-node>summary:hover .tv-key{color:var(--accent)}
+/* square collapse toggle: ⊞ collapsed / ⊟ open */
+.tree-view .tv-toggle{display:inline-block;width:11px;flex:none;text-align:center;color:#5A6B78;font-size:12px;line-height:1}
+.tree-view .tv-toggle::before{content:"⊞"}
+.tree-view .tv-node[open]>summary .tv-toggle::before{content:"⊟"}
+/* type icon */
+.tree-view .tv-icon{color:#0A5F5E;font-weight:700;flex:none;font-family:var(--mono)}
+.tree-view .tv-count{color:var(--faint);font-size:10.5px;font-weight:400;margin-left:2px}
+/* bold black key */
+.tree-view .tv-key{color:#171717!important;font-weight:700!important}
+/* pure indentation, no vertical guide line */
+.tree-view .tv-children{padding-left:18px!important;border-left:0!important;margin-left:0!important}
+/* leaf row: ■ + bold key + ": value" */
+.tree-view .tv-row{display:flex!important;align-items:baseline;gap:6px;padding:1px 0!important;flex-wrap:wrap}
+.tree-view .tv-bullet{color:var(--accent);font-size:10px;flex:none;line-height:1}
+.tree-view .tv-sep{color:#171717;font-weight:400}
+/* value: plain black, click-to-copy (hint on hover), types unified like the reference */
+.tree-view .tv-val{color:#171717!important;word-break:break-all;cursor:pointer;font-family:var(--mono)}
+.tree-view .tv-val:hover{color:var(--accent);text-decoration:underline dotted}
+.tree-view .tv-val.tv-string,.tree-view .tv-val.tv-number,.tree-view .tv-val.tv-boolean,.tree-view .tv-val.tv-null{color:#171717!important}
+.tree-view .tv-val.tv-null{font-style:italic}
+.tree-view .tv-val.tv-note{color:#6B7785!important}
+/* old extras removed from markup — hide defensively */
+.tree-view .tv-type,.tree-view .tv-path,.tree-view .tv-label,.tree-view .tv-copy{display:none!important}
+/* round105: preferred code font across all code/data display areas (Operator Mono, graceful fallbacks for visitors without it) */
+:root{--mono:'Operator Mono','Fira Code',ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace}
+.jv-card .stats .stat .sk{font-family:var(--mono)!important}
+
+/* round106: use the page's main font (Inter, same as the hero copy) in all data areas, at a comfortable size */
+:root{--mono:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+/* input textarea and its highlight layer must stay pixel-identical (font/size/line-height/padding) */
+.jv-card textarea{font-size:14px!important;line-height:1.7!important}
+.jv-editor #hlLayer{font-size:14px!important;line-height:1.7!important}
+/* tree view + stats: easier to read, not too small */
+.tree-view{font-size:14px!important;line-height:1.6!important}
+.jv-col-result #statsWrap .stat .sk{font-size:10.5px!important}
+.jv-col-result #statsWrap .stat .sv{font-size:13px!important}
+
+/* round107: right-side action buttons (Expand/Collapse in tree, Copy/Download in text) match the left Format/Minify buttons */
+.jv-card #paneFormatted .out-head{flex-wrap:wrap!important}
+.jv-card .out-actions{width:100%!important;gap:7px!important}
+.jv-card .out-actions .btn-copy-sm{
+  padding:9px 6px!important;
+  min-height:35px!important;
+  border:1px solid var(--accent)!important;
+  border-radius:8px!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  line-height:1.2!important;
+  flex:1 1 0!important;
+  text-align:center!important;
+}
+.jv-card .out-actions .btn-copy-sm:hover{background:var(--accent)!important;color:#FFFFFF!important}
+
+/* round108: put the right-column action row (Expand/Collapse, Copy/Download) on the exact same
+   horizontal line as the left Format/Minify row. The left hint->buttons gap is 16px; the right
+   out-head wraps its label and .out-actions with a 12px row-gap producing a 19px gap, so tighten
+   it to 9px. Text mode's out-head also sits 2px higher than tree's, so push it down by 2px. */
+.jv-card .tree-controls .out-head{row-gap:9px!important}
+.jv-card #paneFormatted .out-head{row-gap:9px!important;margin-top:12px!important}
+</style>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta name="theme-color" content="#0E7C7B"></head>
+<body>
+  <nav>
+    <div class="container">
+        <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22"> ToolsBase</a>
+        <div class="nav-links">
+            <a href="/">Tools</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </div>
+  </nav>
+
+  <div class="hero-compact">
+    <div class="container">
+      <h1>JSON Viewer &amp; Formatter</h1>
+      <p class="hero-desc">Paste, format, validate and explore JSON locally in your browser. Tree view, syntax error location, minify, copy and download — nothing leaves your browser.</p>
+    </div>
+  </div>
+
+  <main class="tool-section">
+    <div class="container">
+      <div class="card jv-card">
+        <div class="jv-cols">
+
+          <!-- LEFT: input -->
+          <div class="jv-col jv-col-input">
+            <div class="jv-head">
+              <div class="field">
+                <label for="jsonInput">input</label>
+              </div>
+              <div class="field indent-field">
+                <label>Indent</label>
+                <div class="seg" id="indentSeg">
+                  <button type="button" data-indent="2" class="active">2 spaces</button>
+                  <button type="button" data-indent="4">4 spaces</button>
+                  <button type="button" data-indent="tab">Tab</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="err-box" id="errorBox"></div>
+              <div class="jv-editor" id="editorWrap">
+                <div class="jv-hl" id="hlLayer" aria-hidden="true"></div>
+                <textarea id="jsonInput" placeholder='Paste JSON here: {"key": "value", ...}' spellcheck="false" maxlength="200000"></textarea>
+              </div>
+              <div class="char-count" id="charCount">0 / 200,000 characters</div>
+            </div>
+
+            <div class="jv-actions">
+              <button type="button" class="btn primary" id="formatBtn">Format</button>
+              <button type="button" class="btn" id="minifyBtn">Minify</button>
+              <button type="button" class="btn" id="exampleBtn">Load example</button>
+              <button type="button" class="btn ghost" id="fileBtn">Load file</button>
+              <button type="button" class="btn ghost" id="clearBtn">Clear</button>
+              <input type="file" id="fileInput" accept=".json,application/json,text/plain" style="display:none">
+            </div>
+          </div>
+
+          <!-- RIGHT: result -->
+          <div class="jv-col jv-col-result">
+            <!-- Viewer header moves OUTSIDE the box, aligned with "JSON input" on the left -->
+            <div class="result-head">
+              <div class="rtitle">Viewer</div>
+              <div class="result-tabs" id="resultTabs">
+                <button type="button" data-pane="tree" class="active">Tree view</button>
+                <button type="button" data-pane="formatted">Text</button>
+              </div>
+            </div>
+
+            <div class="jv-empty" id="resultEmpty">
+              <div class="je-icon">{ }</div>
+              <div class="je-title">Your JSON viewer will appear here</div>
+              <div class="je-sub">Paste JSON on the left and click Format</div>
+            </div>
+
+            <div class="result-box" id="resultBox">
+              <div class="pane" id="paneFormatted">
+                <div class="out-head">
+                  <label>Formatted JSON</label>
+                  <div class="out-actions">
+                    <button type="button" class="btn-copy-sm" id="copyBtn">Copy</button>
+                    <button type="button" class="btn-copy-sm" id="downloadBtn">Download</button>
+                  </div>
+                </div>
+                <textarea id="formattedText" readonly spellcheck="false"></textarea>
+              </div>
+
+              <div class="pane active" id="paneTree">
+                <div class="tree-view" id="treeView"></div>
+              </div>
+            </div><!-- /result-box -->
+
+            <!-- tree controls (were above the tree) now sit BELOW it -->
+            <div class="tree-controls" id="treeControls">
+              <div class="out-head">
+                <label>Collapsible tree — click a value to copy it</label>
+                <div class="out-actions">
+                  <button type="button" class="btn-copy-sm" id="expandBtn">Expand all</button>
+                  <button type="button" class="btn-copy-sm" id="collapseBtn">Collapse all</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- stats move below the view as well -->
+            <div class="stats" id="statsWrap">
+              <div class="stat"><span class="sk">Root type</span><span class="sv" id="statType">—</span></div>
+              <div class="stat"><span class="sk">Nodes</span><span class="sv" id="statNodes">—</span></div>
+              <div class="stat"><span class="sk">Max depth</span><span class="sv" id="statDepth">—</span></div>
+              <div class="stat"><span class="sk">Output size</span><span class="sv" id="statSize">—</span></div>
+            </div>
+          </div><!-- /jv-col-result -->
+        </div><!-- /jv-cols -->
+
+        <!-- whole-feature note spans both columns at the very bottom -->
+        <div class="note jv-footnote">Everything runs locally in your browser — your JSON is never uploaded. Very large or deeply nested documents may slow the tree view; the formatted text and copy/download always work.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+        <div class="foot-links">
+            <a href="/">Tools</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+            <span>© 2026 ToolsBase</span>
+        </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+  (function(){
+    'use strict';
+    var $ = function(id){ return document.getElementById(id); };
+    var MAX = 200000;
+    var indentMode = '2';
+    var formatted = '';
+    var treeValues = [];
+
+    /* round109: remember input / indent / view across refreshes — stored only in this browser */
+    var STORE_KEY = 'jvh_state_v1';
+    var prettyMode = true;
+    function saveState(){
+      try {
+        var txt = $('jsonInput').value;
+        if (!txt){ try { localStorage.removeItem(STORE_KEY); } catch (e){} return; }
+        var tabBtn = $('resultTabs').querySelector('button.active');
+        var pane = tabBtn ? tabBtn.getAttribute('data-pane') : 'tree';
+        localStorage.setItem(STORE_KEY, JSON.stringify({ text: txt, indent: indentMode, pane: pane, pretty: prettyMode }));
+      } catch (e){}
+    }
+    function applyPane(pane){
+      if (pane !== 'tree' && pane !== 'formatted') pane = 'tree';
+      [].forEach.call($('resultTabs').querySelectorAll('button'), function(x){ x.classList.toggle('active', x.getAttribute('data-pane') === pane); });
+      $('paneFormatted').classList.toggle('active', pane === 'formatted');
+      $('paneTree').classList.toggle('active', pane === 'tree');
+    }
+    function loadState(){
+      var s = null;
+      try { s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e){}
+      if (!s || typeof s.text !== 'string' || !s.text) return false;
+      if (s.indent === '2' || s.indent === '4' || s.indent === 'tab'){
+        indentMode = s.indent;
+        [].forEach.call($('indentSeg').querySelectorAll('button'), function(x){ x.classList.toggle('active', x.getAttribute('data-indent') === indentMode); });
+      }
+      applyPane(s.pane);
+      $('jsonInput').value = s.text.slice(0, MAX);
+      prettyMode = s.pretty !== false;
+      updateCount();
+      formatJSON(prettyMode);
+      syncTreeControls($('resultBox').style.display !== 'none');
+      return true;
+    }
+
+    var EXAMPLE = '{\n  "name": "ToolsBase",\n  "free": true,\n  "toolCount": 25,\n  "tags": ["utility", "local", "fast"],\n  "meta": {\n    "version": "1.0",\n    "ads": false,\n    "account": null\n  }\n}';
+
+    function esc(s){
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function updateCount(){
+      var n = $('jsonInput').value.length;
+      $('charCount').textContent = n.toLocaleString() + ' / ' + MAX.toLocaleString() + ' characters';
+      $('charCount').className = 'char-count' + (n >= MAX ? ' near-limit' : '');
+    }
+
+    function toast(msg){
+      var t = $('toast');
+      t.textContent = msg;
+      t.className = 'toast show';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(function(){ t.className = 'toast'; }, 1500);
+    }
+
+    function hideError(){
+      $('errorBox').style.display = 'none';
+      $('errorBox').innerHTML = '';
+      var hl = $('hlLayer');
+      if (hl){ hl.innerHTML = ''; hl.scrollTop = 0; }
+      $('jsonInput').classList.remove('has-error');
+    }
+
+    /* round100: paint the reported error line inside the original textarea.
+       The highlight layer sits behind a transparent textarea with identical
+       font metrics, so a red band lands exactly on the offending line. */
+    function paintError(text, info){
+      var hl = $('hlLayer');
+      if (!hl) return;
+      if (!text || !(info && info.line > 0)){ hl.innerHTML = ''; return; }
+      var lines = text.split('\n');
+      var html = '';
+      for (var i = 0; i < lines.length; i++){
+        var cls = (i === info.line - 1) ? 'hl-row err' : 'hl-row';
+        html += '<div class="' + cls + '">' + (esc(lines[i]).replace(/\t/g, '    ') || '&nbsp;') + '</div>';
+      }
+      hl.innerHTML = html;
+      hl.scrollTop = $('jsonInput').scrollTop;
+      $('jsonInput').classList.add('has-error');
+    }
+
+    /* round101: result-head is outside the box now; stats + tree controls follow the result */
+    function syncTreeControls(show){
+      var c = $('treeControls');
+      if (!c) return;
+      var treeBtn = $('resultTabs').querySelector('[data-pane="tree"]');
+      var treeActive = treeBtn && treeBtn.classList.contains('active');
+      c.style.display = (show && treeActive) ? 'block' : 'none';
+    }
+    function showResult(show){
+      $('resultBox').style.display = show ? 'block' : 'none';
+      $('resultEmpty').style.display = show ? 'none' : 'flex';
+      $('statsWrap').style.display = show ? 'grid' : 'none';
+      syncTreeControls(show);
+    }
+
+    /* Lightweight JSON scanner: returns the exact character index of the first
+       syntax error, or -1 if the text is structurally valid. Needed because modern
+       V8 error messages no longer carry "position N" / "line N column N". */
+    function findJsonError(text){
+      var i = 0, n = text.length;
+      function ws(){ while (i < n && (text[i] === ' ' || text[i] === '\t' || text[i] === '\n' || text[i] === '\r')) i++; }
+      function isDigit(c){ return c >= '0' && c <= '9'; }
+      function parseString(){
+        i++; // opening quote
+        while (i < n){
+          var c = text[i];
+          if (c === '"'){ i++; return true; }
+          if (c === '\\'){ i++; if (i >= n) return false; i++; continue; }
+          if (c.charCodeAt(0) < 0x20) return false;
+          i++;
+        }
+        return false;
+      }
+      function parseNumber(){
+        if (text[i] === '-') i++;
+        if (i >= n || !isDigit(text[i])) return false;
+        while (i < n && isDigit(text[i])) i++;
+        if (text[i] === '.'){ i++; if (i >= n || !isDigit(text[i])) return false; while (i < n && isDigit(text[i])) i++; }
+        if (text[i] === 'e' || text[i] === 'E'){
+          i++;
+          if (text[i] === '+' || text[i] === '-') i++;
+          if (i >= n || !isDigit(text[i])) return false;
+          while (i < n && isDigit(text[i])) i++;
+        }
+        return true;
+      }
+      function parseValue(){
+        ws();
+        if (i >= n) return false;
+        var c = text[i];
+        if (c === '"') return parseString();
+        if (c === '{') return parseObject();
+        if (c === '[') return parseArray();
+        if (c === 't'){ if (text.slice(i, i + 4) === 'true'){ i += 4; return true; } return false; }
+        if (c === 'f'){ if (text.slice(i, i + 5) === 'false'){ i += 5; return true; } return false; }
+        if (c === 'n'){ if (text.slice(i, i + 4) === 'null'){ i += 4; return true; } return false; }
+        if (c === '-' || isDigit(c)) return parseNumber();
+        return false;
+      }
+      function parseObject(){
+        i++; ws();
+        if (text[i] === '}'){ i++; return true; }
+        while (i < n){
+          ws();
+          if (text[i] !== '"') return false;
+          if (!parseString()) return false;
+          ws();
+          if (text[i] !== ':') return false;
+          i++;
+          if (!parseValue()) return false;
+          ws();
+          if (text[i] === '}'){ i++; return true; }
+          if (text[i] !== ',') return false;
+          i++;
+        }
+        return false;
+      }
+      function parseArray(){
+        i++; ws();
+        if (text[i] === ']'){ i++; return true; }
+        while (i < n){
+          if (!parseValue()) return false;
+          ws();
+          if (text[i] === ']'){ i++; return true; }
+          if (text[i] !== ',') return false;
+          i++;
+        }
+        return false;
+      }
+      if (!parseValue()) return i;
+      ws();
+      return i < n ? i : -1;
+    }
+
+    function parseError(text, err){
+      var msg = (err && err.message) ? err.message : String(err);
+      var pos = findJsonError(text);
+      var line = -1, col = -1;
+      if (pos < 0){
+        var m = msg.match(/position\s+(\d+)/i);
+        if (m) pos = parseInt(m[1], 10);
+      }
+      var lm = msg.match(/line\s+(\d+)\s+column\s+(\d+)/i);
+      if (lm){ line = parseInt(lm[1], 10); col = parseInt(lm[2], 10); }
+      if (pos >= 0 && line < 0){
+        var lines = text.slice(0, pos).split('\n');
+        line = lines.length;
+        col = lines[lines.length - 1].length + 1;
+      }
+      msg = msg.replace(/\s+in JSON at position \d+.*$/i, '').replace(/\s*\(line \d+ column \d+\).*$/i, '');
+      if (msg.length > 110) msg = msg.slice(0, 110) + '…';
+      return { msg: msg, line: line, col: col, pos: pos };
+    }
+
+    function showError(text, info){
+      var s = '<div class="err-msg">Invalid JSON — ' + esc(info.msg) + (info.line > 0 ? ' (line ' + info.line + ', column ' + info.col + ')' : '') + '</div>';
+      $('errorBox').innerHTML = s;
+      $('errorBox').style.display = 'block';
+      paintError(text, info);
+    }
+
+    function getIndent(){
+      return indentMode === 'tab' ? '\t' : (indentMode === '4' ? '    ' : '  ');
+    }
+
+    function countNodes(v){
+      if (v === null || typeof v !== 'object') return 1;
+      var n = 1, ks = Object.keys(v);
+      for (var i = 0; i < ks.length; i++) n += countNodes(v[ks[i]]);
+      return n;
+    }
+
+    function maxDepth(v, d){
+      d = d || 0;
+      if (v === null || typeof v !== 'object') return d;
+      var ks = Object.keys(v), m = d;
+      for (var i = 0; i < ks.length; i++){
+        var t = maxDepth(v[ks[i]], d + 1);
+        if (t > m) m = t;
+      }
+      return m;
+    }
+
+    function formatBytes(n){
+      if (n < 1024) return n + ' B';
+      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+      return (n / 1024 / 1024).toFixed(1) + ' MB';
+    }
+
+    function renderStats(obj, out){
+      var t = Array.isArray(obj) ? 'Array' : (obj === null ? 'null' : typeof obj);
+      $('statType').textContent = t.charAt(0).toUpperCase() + t.slice(1);
+      $('statNodes').textContent = countNodes(obj).toLocaleString() + ' nodes';
+      $('statDepth').textContent = maxDepth(obj) + ' levels';
+      $('statSize').textContent = formatBytes(new Blob([out]).size);
+    }
+
+    /* round104: classic compact tree — square toggle + {}/[] icon + bold key + quoted value; details stay collapsed by default */
+    function nodeHtml(v, key, path, depth){
+      if (depth > 24){
+        return '<div class="tv-row"><span class="tv-bullet"></span><span class="tv-key">' + esc(key) + '</span><span class="tv-sep">: </span><span class="tv-val tv-note">… deeper nodes omitted</span></div>';
+      }
+      if (v === null || typeof v !== 'object'){
+        var t = v === null ? 'null' : typeof v;
+        var disp = t === 'string' ? '"' + String(v) + '"' : String(v);
+        var idx = treeValues.length;
+        treeValues.push(t === 'string' ? String(v) : disp);
+        /* whole value is click-to-copy (no visible copy icon), key bold, quoted string */
+        return '<div class="tv-row"><span class="tv-bullet">■</span><span class="tv-key">' + esc(key) + '</span><span class="tv-sep">: </span><span class="tv-val tv-' + t + '" data-idx="' + idx + '" title="Click to copy value">' + esc(disp) + '</span></div>';
+      }
+      var arr = Array.isArray(v);
+      var ks = Object.keys(v);
+      var icon = arr ? '[ ]' : '{ }';
+      /* root open, children collapsed by default */
+      var s = '<details class="tv-node"' + (depth === 0 ? ' open' : '') + '><summary><span class="tv-toggle"></span><span class="tv-icon">' + icon + '</span><span class="tv-key">' + esc(key) + '</span></summary><div class="tv-children">';
+      for (var i = 0; i < ks.length; i++){
+        var k = ks[i];
+        var childPath = arr ? path + '[' + k + ']' : path + '.' + k;
+        s += nodeHtml(v[k], k, childPath, depth + 1);
+      }
+      return s + '</div></details>';
+    }
+
+    function renderTree(root){
+      treeValues = [];
+      $('treeView').innerHTML = nodeHtml(root, 'JSON', '$', 0);
+    }
+
+    function formatJSON(pretty){
+      prettyMode = !!pretty;
+      var text = $('jsonInput').value.trim();
+      hideError();
+      if (!text){
+        showError('', { msg: 'Paste or load some JSON first.', line: -1, col: -1 });
+        return;
+      }
+      var obj;
+      try {
+        obj = JSON.parse(text);
+      } catch (e){
+        formatted = '';
+        showResult(false);
+        showError(text, parseError(text, e));
+        return;
+      }
+      formatted = pretty ? JSON.stringify(obj, null, getIndent()) : JSON.stringify(obj);
+      $('formattedText').value = formatted;
+      showResult(true);
+      renderStats(obj, formatted);
+      renderTree(obj);
+    }
+
+    function copyText(t){
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){ toast('Copied'); }, function(){ fallbackCopy(t); });
+      } else {
+        fallbackCopy(t);
+      }
+    }
+
+    function fallbackCopy(t){
+      var ta = document.createElement('textarea');
+      ta.value = t;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast('Copied'); }
+      catch (e){ toast('Copy failed'); }
+      document.body.removeChild(ta);
+    }
+
+    $('jsonInput').addEventListener('input', function(){
+      updateCount();
+      var hl = $('hlLayer'); if (hl && hl.innerHTML){ hl.innerHTML = ''; }
+      $('jsonInput').classList.remove('has-error');
+      saveState();
+    });
+    $('jsonInput').addEventListener('scroll', function(){
+      var hl = $('hlLayer'); if (hl) hl.scrollTop = this.scrollTop;
+    });
+
+    $('indentSeg').addEventListener('click', function(e){
+      var b = e.target.closest('button');
+      if (!b) return;
+      indentMode = b.getAttribute('data-indent');
+      [].forEach.call(this.querySelectorAll('button'), function(x){ x.classList.toggle('active', x === b); });
+      if (formatted) formatJSON(true);
+      saveState();
+    });
+
+    $('formatBtn').addEventListener('click', function(){ formatJSON(true); saveState(); });
+    $('minifyBtn').addEventListener('click', function(){ formatJSON(false); saveState(); });
+
+    $('exampleBtn').addEventListener('click', function(){
+      $('jsonInput').value = EXAMPLE;
+      updateCount();
+      formatJSON(true);
+      saveState();
+    });
+
+    $('clearBtn').addEventListener('click', function(){
+      $('jsonInput').value = '';
+      $('formattedText').value = '';
+      formatted = '';
+      treeValues = [];
+      $('treeView').innerHTML = '';
+      showResult(false);
+      hideError();
+      updateCount();
+      $('fileInput').value = '';
+      saveState();
+    });
+
+    $('fileBtn').addEventListener('click', function(){ $('fileInput').click(); });
+
+    $('fileInput').addEventListener('change', function(e){
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      if (f.size > MAX){
+        showError('', { msg: 'File is too large (' + formatBytes(f.size) + '). The limit is ' + formatBytes(MAX) + ' to keep the browser responsive.', line: -1, col: -1 });
+        return;
+      }
+      var r = new FileReader();
+      r.onload = function(){
+        $('jsonInput').value = r.result;
+        updateCount();
+        formatJSON(true);
+        saveState();
+      };
+      r.onerror = function(){ showError('', { msg: 'Could not read the file.', line: -1, col: -1 }); };
+      r.readAsText(f, 'UTF-8');
+    });
+
+    $('resultTabs').addEventListener('click', function(e){
+      var b = e.target.closest('button');
+      if (!b) return;
+      var pane = b.getAttribute('data-pane');
+      [].forEach.call(this.querySelectorAll('button'), function(x){ x.classList.toggle('active', x === b); });
+      $('paneFormatted').classList.toggle('active', pane === 'formatted');
+      $('paneTree').classList.toggle('active', pane === 'tree');
+      syncTreeControls($('resultBox').style.display !== 'none');
+      saveState();
+    });
+
+    $('copyBtn').addEventListener('click', function(){
+      if (formatted) copyText(formatted);
+      else toast('Nothing to copy');
+    });
+
+    $('downloadBtn').addEventListener('click', function(){
+      if (!formatted){ toast('Nothing to download'); return; }
+      var blob = new Blob([formatted], { type: 'application/json;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'formatted.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+      toast('Downloaded');
+    });
+
+    /* round104: click anywhere on a value (leaf) to copy; summary clicks still toggle the node */
+    $('treeView').addEventListener('click', function(e){
+      var v = e.target.closest('.tv-val[data-idx]');
+      if (!v) return;
+      var idx = parseInt(v.getAttribute('data-idx'), 10);
+      if (!isNaN(idx) && treeValues[idx] !== undefined) copyText(treeValues[idx]);
+    });
+
+    $('expandBtn').addEventListener('click', function(){
+      [].forEach.call($('treeView').querySelectorAll('details.tv-node'), function(d){ d.open = true; });
+    });
+
+    $('collapseBtn').addEventListener('click', function(){
+      [].forEach.call($('treeView').querySelectorAll('details.tv-node'), function(d){ d.open = false; });
+    });
+
+    /* round101: set explicit inline hidden state on first load so DOM state matches CSS */
+    $('statsWrap').style.display='none';
+    $('treeControls').style.display='none';
+    /* round109: restore last session (input / indent / view / format) if one was saved */
+    if (!loadState()) updateCount();
+  })();
+
+  /* round76: keep active tree item visible below the sticky brand on load (matches other tool pages) */
+  function revealActive(){
+    var nav=document.querySelector('aside.tree-nav');
+    var active=nav&&nav.querySelector('a.tn-item.active');
+    if(!nav||!active)return;
+    var brand=nav.querySelector('.tn-brand');
+    var brandH=brand?brand.getBoundingClientRect().height:0;
+    var r=active.getBoundingClientRect(), nr=nav.getBoundingClientRect();
+    if(r.top<nr.top+brandH+8||r.bottom>nr.bottom-8){
+      nav.scrollTop += (r.top-nr.top) - brandH - 12;
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(revealActive,60);}
+  else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+  </script>
+</body>
+</html>

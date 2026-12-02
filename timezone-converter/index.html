@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Clock - Free Time Zone Converter</title>
+  <meta name="description" content="See what time it is anywhere in the world. Free World Clock with 30 cities.">
+  <link rel="canonical" href="https://toolsbase.uk/timezone-converter/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+<meta property="og:title" content="World Clock - Time Zone Converter">
+  <meta property="og:description" content="See what time it is anywhere in the world.">
+  <meta property="og:url" content="https://toolsbase.uk/timezone-converter/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"World Clock","description":"See time in cities worldwide","applicationCategory":"Utility","operatingSystem":"All"}</script>
+  <style>
+    :root { --tools-red: #185FA5; --tools-dark: #0C447C; --tools-light: #E6F1FB; --bg: #F7F8FA; --bg-card: #fff; --text: #2c2c2c; --text-light: #666; --text-muted: #999; --radius: 16px; --shadow: 0 4px 20px rgba(0,0,0,.06); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: var(--tools-red); text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    nav { background: var(--bg-card); border-bottom: 1px solid #eee; padding: 14px 0; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-brand .brand-icon { font-size: 28px; }
+    .nav-brand { font-size: 20px; font-weight: 800; color: var(--tools-dark); display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a { padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text); transition: all .2s; }
+    .nav-links a:hover { background: var(--tools-light); color: var(--tools-dark); text-decoration: none; }
+        .hero-compact { padding: 24px 0 12px; text-align: center; }
+    .hero-compact .hero-inline { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .hero-compact .hero-icon { font-size: 32px; display: inline; }
+    .hero-compact h1 { font-size: 22px; font-weight: 800; color: var(--tools-dark); margin: 0; }
+    .hero-compact .hero-desc { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+    .tool-section { padding: 12px 0 36px; }
+    .tool-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+
+    /* MASTER CLOCK */
+    .master-clock { margin-bottom: 18px; background: linear-gradient(135deg, var(--tools-light), #FFFFFF); border-radius: 18px; padding: 18px; border: 2px solid var(--tools-red); }
+    .master-clock .label { text-align: center; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--tools-red); margin-bottom: 6px; }
+    .master-body { display: flex; align-items: center; gap: 20px; justify-content: center; }
+    .master-badge { flex-shrink: 0; width: 150px; text-align: center; background: rgba(255,255,255,.5); border-radius: 18px; padding: 16px 14px; border: 1px solid rgba(24,95,165,.2); }
+    .master-badge .badge-icon { font-size: 22px; font-weight: 700; letter-spacing: .5px; line-height: 1; margin-bottom: 8px; color: var(--tools-dark); }
+    .master-badge .badge-city { font-size: 16px; font-weight: 800; color: var(--tools-dark); }
+    .master-badge .badge-country { font-size: 12px; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: .8px; }
+    .master-info { text-align: left; }
+    .master-clock .big-time { font-size: 54px; font-weight: 800; color: var(--tools-dark); line-height: 1; letter-spacing: -1px; }
+    .master-clock .big-date { font-size: 15px; color: var(--text); margin-top: 2px; }
+    .master-clock .big-tz { font-size: 14px; font-weight: 600; color: var(--text-light); margin-top: 4px; padding: 3px 14px; background: rgba(255,255,255,.6); border-radius: 50px; display: inline-block; }
+    .master-controls { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+    .master-controls select { padding: 8px 14px; border-radius: 10px; border: 2px solid var(--line); font-size: 14px; background: var(--bg-card); outline: none; cursor: pointer; }
+    .master-controls input { padding: 8px 12px; border-radius: 10px; border: 2px solid var(--line); font-size: 14px; background: var(--bg-card); outline: none; }
+    .master-controls input:focus { border-color: var(--tools-red); }
+    .master-controls .now-btn { padding: 8px 20px; border-radius: 10px; border: none; background: var(--tools-red); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .master-controls .now-btn:hover { background: var(--tools-dark); }
+
+    /* TOOLBAR */
+    .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .toolbar h3 { font-size: 16px; font-weight: 700; color: var(--tools-dark); }
+    .toolbar .count { font-size: 14px; color: var(--text-muted); font-weight: 400; margin-right: auto; }
+    .search-input { padding: 7px 12px; border-radius: 10px; border: 2px solid var(--line); font-size: 14px; background: var(--bg); outline: none; width: 170px; }
+    .search-input:focus { border-color: var(--tools-red); }
+    .theme-toggle { display: flex; gap: 2px; background: var(--bg); border-radius: 10px; padding: 2px; border: 1px solid var(--line); }
+    .theme-btn { padding: 5px 12px; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; background: transparent; color: var(--text-light); font-weight: 600; transition: all .15s; }
+    .theme-btn.active { background: var(--bg-card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+
+    /* CITY CARDS */
+    .region-header { font-size: 16px; font-weight: 700; color: var(--tools-dark); margin: 16px 0 10px; padding: 8px 16px; background: var(--tools-light); border-radius: 8px; display: flex; align-items: center; gap: 8px; }
+    .clock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .clock-card {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 18px; border-radius: 16px;
+      background: var(--bg); border: 1px solid var(--line);
+      transition: all .25s; box-shadow: 0 1px 4px rgba(0,0,0,.03);
+    }
+    .clock-card:hover { border-color: var(--tools-red); background: var(--tools-light); box-shadow: 0 4px 14px rgba(14,124,123,.08); }
+    .clock-card .ci { font-size: 13px; font-weight: 700; flex-shrink: 0; width: 52px; text-align: center; letter-spacing: .3px; color: var(--tools-dark); line-height: 1.2; }
+    .clock-card .cb { flex: 1; min-width: 0; }
+    .clock-card .ct { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .clock-card .ct .cn { font-size: 13px; font-weight: 700; color: var(--text-light); }
+    .clock-card .ct .ctm { font-size: 24px; font-weight: 800; color: var(--tools-dark); letter-spacing: .3px; }
+    .clock-card .cbtm { display: flex; align-items: center; gap: 8px; margin-top: 1px; flex-wrap: wrap; }
+    .clock-card .cbtm .cd { font-size: 11px; color: var(--text-muted); }
+    .clock-card .cbtm .co { font-size: 11px; color: var(--text-muted); }
+    .clock-card .cbtm .df { font-size: 10px; font-weight: 700; padding: 1px 10px; border-radius: 50px; }
+    .df.s { background: #e8f5e9; color: #2e7d32; }
+    .df.a { background: #fff8e1; color: #e65100; border: 1px solid #ffe082; }
+    .df.b { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+
+    /* NIGHT MODE */
+    .clock-card.nt { background: #1a1a2e; border-color: #2a2a4e; }
+    .clock-card.nt:hover { background: #222244; }
+    .clock-card.nt .cn { color: #b8b8e0; }
+    .clock-card.nt .ctm { color: #ffffff; }
+    .clock-card.nt .cd { color: #aaaadd; }
+    .clock-card.nt .co { color: #aaaadd; }
+    .clock-card.nt .ci { color: #b8b8e0; background: rgba(255,255,255,.12); border-radius: 10px; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.18); }
+    .clock-card.hidden { display: none; }
+
+        footer {
+      margin-top: auto; background: var(--bg-card); border-top: 1px solid #eee;
+      padding: 24px 0; text-align: center;
+    }
+    
+    footer a { color: var(--tools-red); font-weight: 600; }
+    footer .foot-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+    footer .foot-links a { font-size: 15px; color: #3D4852; font-weight: 450; }
+    footer .foot-links a:hover { color: var(--tools-dark); text-decoration: none; }
+    
+    @media (max-width: 640px) {
+      nav .container { flex-direction: column; gap: 8px; }
+      .nav-links { justify-content: center; flex-wrap: wrap; }
+      .hero-compact .hero-icon { font-size: 28px; }
+      .tool-card { padding: 14px; }
+      .master-clock .big-time { font-size: 40px; }
+      .master-body { flex-direction: column; gap: 12px; }
+      .master-info { text-align: center; }
+      .clock-grid { grid-template-columns: repeat(2, 1fr); }
+      .master-controls { flex-direction: column; }
+      .toolbar { gap: 6px; }
+      .search-input { width: 120px; }
+    }
+  
+/* round88: align top menu right edge with the 760px content card (menu was pinned to the 1140px nav container). calc() tracks container width so it stays aligned at any viewport. */
+nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
+
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+</style>
+
+<style>
+/* ToolsBase · scientific aesthetic + Inter typography (2026-11-30) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{--tools-red:#0E7C7B;--tools-dark:#0A5F5E;--tools-light:#E7F2F1;--accent:#0E7C7B;--accent-dark:#0A5F5E;--accent-2:#1D5B8C;--ink:#171717;--body:#171717;--muted:#3D4852;--faint:#6B7785;--bg:#F5F7F9;--bg-card:#FFFFFF;--surface:#FFFFFF;--text:#171717;--text-light:#3D4852;--text-muted:#6B7785;--line:#D8E0E8;--line-soft:#E8EDF2;--chip:#E7F2F1;--radius:8px;--shadow:none;--shadow-hover:none;--mono:ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;position:relative;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-weight:600}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%);z-index:200}
+* { box-shadow: none !important; }
+nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:100;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav .container{max-width:1140px}
+.hero-shell{width:100%}
+.nav-brand{font-size:16px;font-weight:650;color:var(--ink);letter-spacing:-.2px}
+.nav-brand .brand-icon,.nav-brand [class*=icon]{display:none!important}
+.nav-links{gap:24px}
+.nav-links a{font-size:14px;font-weight:500;padding:4px 0;border-radius:0;color:var(--muted);background:transparent!important}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);text-decoration:none;background:transparent!important}
+.container{max-width:1140px}
+.hero-compact{padding:28px 0 18px;text-align:left}
+.hero-compact .hero-inline{justify-content:flex-start;gap:0}
+.hero-compact .hero-icon{display:none!important}
+.hero-compact h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.6px;line-height:1.25;margin:0}
+.hero-compact .hero-desc{font-size:14px;font-weight:400;color:#333;margin-top:8px;line-height:1.6}
+.tool-section{padding:6px 0 34px;flex:1}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;max-width:760px;margin:0}
+.btn-calc,.btn-primary{border-radius:8px;font-weight:600}
+input,select,textarea,button{font-family:inherit}
+label{font-size:14px;font-weight:500;color:#171717}
+footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface)}
+footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+@media(max-width:640px){.container{padding:0 20px}.hero-compact{padding:22px 0 14px}.hero-compact h1{font-size:24px}.tool-card{padding:20px}}
+
+/* round3 city imagery + compact cards */
+.clock-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.clock-card{padding:10px 12px;gap:10px;border-radius:10px}
+.clock-card .ci{width:56px;height:56px;border-radius:9px;overflow:hidden;flex-shrink:0;line-height:0}
+.clock-card .ci img{width:100%;height:100%;object-fit:cover;display:block}
+.clock-card .ctm{font-size:22px}
+.master-badge .badge-icon{width:96px;height:96px;margin:0 auto 8px;border-radius:12px;overflow:hidden;line-height:0;font-size:0}
+.master-badge .badge-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.clock-card.nt .ci{background:transparent;border:none;width:56px;height:56px;border-radius:9px;padding:0}
+/* round3 typography normalization */
+.result-value,.rl-value,.bmi-number,.big-time,.ctm,.hex-preview,.secs,.tenths,.input-operator,.badge-icon,.result-number,.calc-result{font-weight:600!important}
+html,body{height:auto}
+body{min-height:100vh;display:flex;flex-direction:column}
+.tool-section{flex:1 0 auto}
+footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!important}
+</style>
+
+<style>
+/* round4 bright theme + tree nav */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+body:not(.dark){background:#FFFFFF!important}
+.clock-card{background:#FFFFFF!important}
+.clock-card.nt{background:#1a1a2e!important}
+.region-header,.group-head{background:#EAF6F4!important}
+textarea.editor-textarea,.line-gutter .ln{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+
+/* ---- tree nav ---- */
+aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+aside.tree-nav::-webkit-scrollbar{width:6px}
+aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+/* brand lives in the tree rail now: hide the duplicate in the top bar */
+body.has-tree nav .nav-brand{display:none!important}
+aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+aside.tree-nav details{border:none;margin:0}
+aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+aside.tree-nav summary::-webkit-details-marker{display:none}
+aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+body.has-tree{padding-left:230px}
+@media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+</style>
+<script>
+(function(){
+  var TREE=[
+    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+    ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+  ];
+  function build(){
+    if(document.querySelector('aside.tree-nav'))return;
+    var h='<aside class="tree-nav">';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt=""><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<a class="tn-home" href="/">All tools</a>';
+    for(var i=0;i<TREE.length;i++){
+      h+='<details open><summary>'+TREE[i][0]+'</summary>';
+      var items=TREE[i][1];
+      for(var j=0;j<items.length;j++){
+        h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>';
+      }
+      h+='</details>';
+    }
+    h+='</aside>';
+    document.body.insertAdjacentHTML('afterbegin',h);
+    document.body.classList.add('has-tree');
+    var cur=location.pathname.replace(/index\.html$/,'');
+    var home=document.querySelector('aside.tree-nav a.tn-home');
+    if(home&&(cur==='/'||cur===''))home.classList.add('active');
+    var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+    for(var k=0;k<links.length;k++){
+      var href=links[k].getAttribute('href');
+      if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+        links[k].classList.add('active');
+        var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+  else build();
+})();
+</script>
+<style>
+/* round7 unified inner scale */
+/* shared scale tokens */
+:root{--u-pad:28px;--u-label:14px;--u-result:30px;--u-result-hi:32px;--u-gap:16px}
+
+/* 1) Consistent card padding + width on the primary tool card only.
+      We do NOT force width here (pages already converge at ~693px measured);
+      only normalize padding so content rhythm matches. */
+.tool-section .container>.tool-card{padding:var(--u-pad)!important;box-sizing:border-box}
+
+/* 2) Labels: one size, one weight across every tool page. */
+.tool-card label,
+.tool-card .input-label,
+.tool-card .field-label,
+.tool-card .form-label,
+.tool-card .input-field label,
+.tool-card .input-group label{
+  font-size:var(--u-label)!important;font-weight:600!important;
+  color:#171717!important;line-height:1.45!important;margin-bottom:7px!important
+}
+
+/* 3) Headline result numbers: collapse the 26~56px spread to one scale.
+      Covers BMI / tip / percentage / loan and the generic result classes. */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-total,
+.tool-card .result-value,
+.tool-card .result-number,
+.tool-card .big-result,
+.tool-card .calc-result-value,
+.tool-card .result-item .result-value{
+  font-size:var(--u-result)!important;font-weight:600!important;line-height:1.15!important
+}
+/* the ONE hero number per page gets a slightly bigger size */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-row.highlight .result-total,
+.tool-card .result-item.highlight .result-value,
+.tool-card .result-total#totalPerPerson{
+  font-size:var(--u-result-hi)!important
+}
+
+/* 4) Result sub-labels / categories consistent. */
+.tool-card .bmi-category,
+.tool-card .result-label,
+.tool-card .rl-label{font-size:15px!important;font-weight:600!important}
+
+/* 5) BMI page: balance top vs bottom, align info-box to card width. */
+.tool-card .unit-toggle{margin-bottom:20px!important;padding:4px}
+.tool-card .unit-toggle button{min-height:40px;font-size:14px}
+.tool-card .input-row{margin-bottom:var(--u-gap)!important}
+.tool-card .result-card{margin-top:20px!important;padding-top:20px!important;border-top:1px solid var(--line-soft)}
+.tool-card .bmi-category{margin:8px 0!important}
+.tool-card .bmi-range{font-size:13px!important}
+/* info-box: same width as the card, left aligned, same padding/font scale */
+.info-box{
+  width:100%!important;max-width:760px!important;margin:18px 0 0!important;
+  padding:var(--u-pad)!important;text-align:left!important;
+  box-sizing:border-box;border:1px solid var(--line)!important;
+  border-radius:8px!important;background:var(--surface)!important
+}
+.info-box h3{font-size:16px!important;font-weight:600!important;margin:0 0 14px!important}
+.info-box table,.info-box th,.info-box td{font-size:14px!important}
+.info-box th,.info-box td{padding:9px 12px!important}
+.info-box .note{font-size:13px!important;margin-top:14px!important}
+</style>
+<style>
+/* round20: kill refresh horizontal shift - padding applied at parse time, not after JS DCL */
+html.tree-ready body{padding-left:230px}
+@media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+</style>
+<script>document.documentElement.classList.add('tree-ready');</script>
+<style>
+/* round20b: reserve scrollbar gutter to stop 15px width jump on refresh */
+html{scrollbar-gutter:stable}
+</style>
+
+<style>
+/* round32 theme button active state */
+.theme-toggle .theme-btn{color:#5A6672!important}
+.theme-toggle .theme-btn:hover{color:#0E7C7B!important;background:#EAF6F4!important}
+.theme-toggle .theme-btn.active{
+  background:#0E7C7B!important;
+  color:#FFFFFF!important;
+  box-shadow:0 2px 7px rgba(14,124,123,.30)!important;
+  font-weight:700!important;
+}
+.theme-toggle .theme-btn.active:hover{background:#0A6A69!important;color:#FFFFFF!important}
+@media(prefers-color-scheme:dark){}
+</style>
+<style>
+/* round57: sticky brand + reveal active tree item */
+aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+ </style>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta name="theme-color" content="#0E7C7B"></head>
+<body>
+<nav>
+  <div class="container">
+    <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22"> ToolsBase</a>
+    <div class="nav-links">
+      <a href="/">Tools</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </div>
+  </div>
+</nav>
+<section class="hero-compact">
+  <div class="container">
+    <div class="hero-inline">
+      <h1>World Clock</h1>
+    </div>
+    <p class="hero-desc">Your time, everywhere</p>
+  </div>
+</section>
+<section class="tool-section">
+  <div class="container">
+    <div class="tool-card">
+      <div class="master-clock">
+        <div class="label">YOUR TIME</div>
+        <div class="master-body">
+          <div class="master-badge" id="masterBadge">
+            <div class="badge-icon" id="masterIcon">SHA</div>
+            <div class="badge-city" id="masterCity">Shanghai</div>
+            <div class="badge-country" id="masterCountry">China</div>
+          </div>
+          <div class="master-info">
+            <div class="big-time" id="masterTime">16:20</div>
+            <div class="big-date" id="masterDate">Sat, Jun 13, 2026</div>
+            <div class="big-tz" id="masterTzLabel">UTC+8</div>
+          </div>
+        </div>
+        <div class="master-controls">
+          <select id="masterTz"></select>
+          <input type="date" id="masterDateInput">
+          <input type="time" id="masterTimeInput">
+          <button class="now-btn" onclick="resetNow()">Now</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <h3>World Cities</h3>
+        <span class="count" id="cityCount">30 cities</span>
+        <input class="search-input" id="searchInput" type="text" placeholder="Search city..." oninput="filterCities()">
+        <div class="theme-toggle">
+          <button class="theme-btn active" onclick="setTheme('auto')" id="themeAuto">Auto</button>
+          <button class="theme-btn" onclick="setTheme('light')" id="themeLight">Light</button>
+          <button class="theme-btn" onclick="setTheme('dark')" id="themeDark">Dark</button>
+        </div>
+      </div>
+      <div id="clockGrid"></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="foot-links">
+      <a href="/">Tools</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <span>© 2026 ToolsBase</span>
+    </div>
+  </div>
+</footer>
+<script>
+const REGIONS = {
+  americas: { label: 'Americas', order: 0 },
+  europe: { label: 'Europe', order: 1 },
+  asia: { label: 'Asia & Middle East', order: 2 },
+  pacific: { label: 'Pacific & Oceania', order: 3 },
+  africa: { label: 'Africa', order: 4 },
+};
+
+const TIMEZONES = [
+  { name: 'UTC', code: 'UTC', city: 'UTC', offset: 0, country: 'International', region: 'europe', img: 'europe' },
+  { name: 'US Eastern', code: 'America/New_York', city: 'New York', offset: -5, country: 'United States', region: 'americas', img: 'metro' },
+  { name: 'US Central', code: 'America/Chicago', city: 'Chicago', offset: -6, country: 'United States', region: 'americas', img: 'metro' },
+  { name: 'US Mountain', code: 'America/Denver', city: 'Denver', offset: -7, country: 'United States', region: 'americas', img: 'mountain' },
+  { name: 'US Pacific', code: 'America/Los_Angeles', city: 'Los Angeles', offset: -8, country: 'United States', region: 'americas', img: 'coastal' },
+  { name: 'Alaska', code: 'America/Anchorage', city: 'Anchorage', offset: -9, country: 'United States', region: 'americas', img: 'arctic' },
+  { name: 'Hawaii', code: 'Pacific/Honolulu', city: 'Honolulu', offset: -10, country: 'United States', region: 'americas', img: 'tropical' },
+  { name: 'Canada Atlantic', code: 'America/Halifax', city: 'Halifax', offset: -4, country: 'Canada', region: 'americas', img: 'coastal' },
+  { name: 'Brazil', code: 'America/Sao_Paulo', city: 'São Paulo', offset: -3, country: 'Brazil', region: 'americas', img: 'metro' },
+  { name: 'Argentina', code: 'America/Argentina/Buenos_Aires', city: 'Buenos Aires', offset: -3, country: 'Argentina', region: 'americas', img: 'europe' },
+  { name: 'UK/Ireland', code: 'Europe/London', city: 'London', offset: 0, country: 'United Kingdom', region: 'europe', img: 'europe' },
+  { name: 'Central Europe', code: 'Europe/Berlin', city: 'Berlin', offset: 1, country: 'Germany', region: 'europe', img: 'europe' },
+  { name: 'Eastern Europe', code: 'Europe/Helsinki', city: 'Helsinki', offset: 2, country: 'Finland', region: 'europe', img: 'arctic' },
+  { name: 'Moscow', code: 'Europe/Moscow', city: 'Moscow', offset: 3, country: 'Russia', region: 'europe', img: 'europe' },
+  { name: 'Dubai', code: 'Asia/Dubai', city: 'Dubai', offset: 4, country: 'UAE', region: 'asia', img: 'desert' },
+  { name: 'India', code: 'Asia/Kolkata', city: 'Kolkata', offset: 5.5, country: 'India', region: 'asia', img: 'tropical' },
+  { name: 'Bangladesh', code: 'Asia/Dhaka', city: 'Dhaka', offset: 6, country: 'Bangladesh', region: 'asia', img: 'tropical' },
+  { name: 'Thailand', code: 'Asia/Bangkok', city: 'Bangkok', offset: 7, country: 'Thailand', region: 'asia', img: 'tropical' },
+  { name: 'China', code: 'Asia/Shanghai', city: 'Shanghai', offset: 8, country: 'China', region: 'asia', img: 'metro' },
+  { name: 'Singapore', code: 'Asia/Singapore', city: 'Singapore', offset: 8, country: 'Singapore', region: 'asia', img: 'metro' },
+  { name: 'Japan', code: 'Asia/Tokyo', city: 'Tokyo', offset: 9, country: 'Japan', region: 'asia', img: 'metro' },
+  { name: 'Korea', code: 'Asia/Seoul', city: 'Seoul', offset: 9, country: 'South Korea', region: 'asia', img: 'metro' },
+  { name: 'Australia AEST', code: 'Australia/Sydney', city: 'Sydney', offset: 10, country: 'Australia', region: 'pacific', img: 'coastal' },
+  { name: 'Australia ACDT', code: 'Australia/Adelaide', city: 'Adelaide', offset: 10.5, country: 'Australia', region: 'pacific', img: 'coastal' },
+  { name: 'Australia AWST', code: 'Australia/Perth', city: 'Perth', offset: 8, country: 'Australia', region: 'pacific', img: 'desert' },
+  { name: 'New Zealand', code: 'Pacific/Auckland', city: 'Auckland', offset: 12, country: 'New Zealand', region: 'pacific', img: 'mountain' },
+  { name: 'Fiji', code: 'Pacific/Fiji', city: 'Suva', offset: 12, country: 'Fiji', region: 'pacific', img: 'tropical' },
+  { name: 'South Africa', code: 'Africa/Johannesburg', city: 'Johannesburg', offset: 2, country: 'South Africa', region: 'africa', img: 'savanna' },
+  { name: 'Nigeria', code: 'Africa/Lagos', city: 'Lagos', offset: 1, country: 'Nigeria', region: 'africa', img: 'coastal' },
+  { name: 'Kenya', code: 'Africa/Nairobi', city: 'Nairobi', offset: 3, country: 'Kenya', region: 'africa', img: 'savanna' },
+];
+
+function getTzOffset(tzCode, date) {
+  try {
+    const opts = { timeZone: tzCode, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+    const parts = new Intl.DateTimeFormat('en-CA', opts).formatToParts(date);
+    const get = type => { const p = parts.find(x => x.type === type); return p ? parseInt(p.value, 10) : 0; };
+    const local = new Date(Date.UTC(get('year'), get('month')-1, get('day'), get('hour'), get('minute'), get('second')));
+    return Math.round((local - date) / 60000);
+  } catch(e) {
+    const tz = TIMEZONES.find(t => t.code === tzCode);
+    return tz ? Math.round(tz.offset * 60) : 0;
+  }
+}
+
+function fmtTime(date, tzCode) {
+  try { return new Intl.DateTimeFormat('en-US', { timeZone: tzCode, hour: '2-digit', minute: '2-digit', hour12: false }).format(date); }
+  catch { return '--:--'; }
+}
+
+function fmtDate(date, tzCode) {
+  try { return new Intl.DateTimeFormat('en-US', { timeZone: tzCode, weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }).format(date); }
+  catch { return '---'; }
+}
+
+function fmtShortDate(date, tzCode) {
+  try { return new Intl.DateTimeFormat('en-US', { timeZone: tzCode, weekday: 'short', month: 'short', day: 'numeric' }).format(date); }
+  catch { return '---'; }
+}
+
+function fmtOffset(tzCode, date) {
+  const min = getTzOffset(tzCode, date);
+  const abs = Math.abs(min);
+  const h = Math.floor(abs / 60);
+  const m = Math.round(abs % 60);
+  const sign = min >= 0 ? '+' : '-';
+  return 'UTC' + sign + h + (m ? ':' + String(m).padStart(2,'0') : '');
+}
+
+function getHour(tzCode, date) {
+  try { return parseInt(new Intl.DateTimeFormat('en-US', { timeZone: tzCode, hour: '2-digit', hour12: false }).format(date), 10); }
+  catch { return 12; }
+}
+
+let masterDate = new Date();
+// round33: remember theme choice across refresh
+let currentTheme = 'auto'; // auto, light, dark (round34: default to Auto)
+try { var _savedTheme = localStorage.getItem('worldClockThemeV2'); if (_savedTheme === 'auto' || _savedTheme === 'light' || _savedTheme === 'dark') currentTheme = _savedTheme; } catch (e) {}
+
+function populateSelect() {
+  const sel = document.getElementById('masterTz');
+  TIMEZONES.forEach((tz, i) => {
+    sel.innerHTML += '<option value="' + i + '">' + tz.name + '</option>';
+  });
+  const browserTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const idx = TIMEZONES.findIndex(t => t.code === browserTz);
+  sel.value = idx >= 0 ? idx : TIMEZONES.findIndex(t => t.code === 'Asia/Shanghai');
+}
+
+function getMasterTzCode() { return TIMEZONES[parseInt(document.getElementById('masterTz').value)].code; }
+function getMasterTz() { return TIMEZONES[parseInt(document.getElementById('masterTz').value)]; }
+
+function updateMasterDisplay() {
+  const tz = getMasterTz();
+  const mi = document.getElementById('masterIcon');
+  mi.innerHTML = '<img src="/assets/city/' + (tz.img || 'coastal') + '.webp" alt="' + tz.city + '">';
+  document.getElementById('masterCity').textContent = tz.city;
+  document.getElementById('masterCountry').textContent = tz.country || '';
+  const tzCode = getMasterTzCode();
+  document.getElementById('masterTime').textContent = fmtTime(masterDate, tzCode);
+  document.getElementById('masterDate').textContent = fmtDate(masterDate, tzCode);
+  document.getElementById('masterTzLabel').textContent = fmtOffset(tzCode, masterDate);
+}
+
+function renderClockCard(tz, srcOffset) {
+  const t = fmtTime(masterDate, tz.code);
+  const d = fmtShortDate(masterDate, tz.code);
+  const off = fmtOffset(tz.code, masterDate);
+  const e = (tz.city || tz.name || '').toUpperCase().slice(0,3);
+  const img = '/assets/city/' + (tz.img || 'coastal') + '.webp';
+  const h = getHour(tz.code, masterDate);
+
+  let isNight;
+  if (currentTheme === 'light') isNight = false;
+  else if (currentTheme === 'dark') isNight = true;
+  else isNight = h < 6 || h >= 20;
+
+  const tzOff = getTzOffset(tz.code, masterDate);
+  const diffMin = tzOff - srcOffset;
+  let diffLabel = '', diffClass = 's';
+  if (diffMin === 0) { diffLabel = 'same'; }
+  else if (diffMin > 0) { const hh = Math.floor(diffMin / 60); diffLabel = '+' + hh + 'h'; diffClass = 'a'; const rm = Math.abs(diffMin) % 60; if(rm) diffLabel += String(rm); }
+  else { const hh = Math.floor(-diffMin / 60); diffLabel = '-' + hh + 'h'; diffClass = 'b'; const rm = Math.abs(diffMin) % 60; if(rm) diffLabel += String(rm); }
+
+  return '<div class="clock-card' + (isNight ? ' nt' : '') + '" data-city="' + tz.city.toLowerCase() + '" data-country="' + (tz.country||'').toLowerCase() + '" data-region="' + tz.region + '">' +
+    '<div class="ci"><img src="' + img + '" alt="' + tz.city + '" loading="lazy"></div>' +
+    '<div class="cb">' +
+    '<div class="ct"><span class="cn">' + tz.city + '</span><span class="ctm">' + t + '</span></div>' +
+    '<div class="cbtm"><span class="cd">' + d + '</span><span class="co">' + off + '</span><span class="df ' + diffClass + '">' + diffLabel + '</span></div>' +
+    '</div></div>';
+}
+
+function updateAllClocks() {
+  const srcTz = getMasterTzCode();
+  const srcOffset = getTzOffset(srcTz, masterDate);
+  const container = document.getElementById('clockGrid');
+
+  // Group by region
+  const groups = {};
+  TIMEZONES.forEach(tz => {
+    const r = tz.region || 'americas';
+    if (!groups[r]) groups[r] = [];
+    groups[r].push(tz);
+  });
+
+  let html = '';
+  const regions = ['americas', 'europe', 'asia', 'pacific', 'africa'];
+  let total = 0;
+  regions.forEach(rid => {
+    const r = REGIONS[rid];
+    if (groups[rid] && groups[rid].length > 0) {
+      html += '<div class="region-header">' + (r.emoji || '') + ' ' + r.label + '</div>';
+      html += '<div class="clock-grid">';
+      groups[rid].forEach(tz => {
+        html += renderClockCard(tz, srcOffset);
+        total++;
+      });
+      html += '</div>';
+    }
+  });
+
+  container.innerHTML = html;
+  document.getElementById('cityCount').textContent = total + ' cities';
+  filterCities();
+}
+
+function filterCities() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  document.querySelectorAll('.clock-card').forEach(el => {
+    if (!q) { el.classList.remove('hidden'); return; }
+    const city = el.dataset.city || '';
+    const country = el.dataset.country || '';
+    if (city.includes(q) || country.includes(q)) el.classList.remove('hidden');
+    else el.classList.add('hidden');
+  });
+  // Hide region headers with no visible children
+  document.querySelectorAll('.region-header').forEach(h => {
+    const grid = h.nextElementSibling;
+    if (grid && grid.classList.contains('clock-grid')) {
+      const visible = grid.querySelectorAll('.clock-card:not(.hidden)').length;
+      h.style.display = visible === 0 ? 'none' : '';
+    }
+  });
+}
+
+function setTheme(mode) {
+  currentTheme = mode;
+  try { localStorage.setItem('worldClockThemeV2', mode); } catch (e) {}
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('theme' + mode.charAt(0).toUpperCase() + mode.slice(1)).classList.add('active');
+  updateAllClocks();
+}
+
+function refresh() { updateMasterDisplay(); updateAllClocks(); }
+
+function convertFromInput() {
+  const dateStr = document.getElementById('masterDateInput').value;
+  const timeStr = document.getElementById('masterTimeInput').value;
+  if (!dateStr || !timeStr) return;
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const [h, min] = timeStr.split(':').map(Number);
+  const inputDate = new Date(Date.UTC(y, m-1, d, h, min));
+  const offset = getTzOffset(getMasterTzCode(), inputDate);
+  masterDate = new Date(inputDate.getTime() - offset * 60000);
+  refresh();
+}
+
+function resetNow() {
+  masterDate = new Date();
+  const tzCode = getMasterTzCode();
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: tzCode, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(masterDate);
+  const pd = parts.split(', ');
+  document.getElementById('masterDateInput').value = pd[0];
+  document.getElementById('masterTimeInput').value = pd[1].slice(0,5);
+  refresh();
+}
+
+function initInputs() {
+  const tzCode = getMasterTzCode();
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: tzCode, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(masterDate);
+  const pd = parts.split(', ');
+  document.getElementById('masterDateInput').value = pd[0];
+  document.getElementById('masterTimeInput').value = pd[1].slice(0,5);
+  refresh();
+}
+
+populateSelect();
+initInputs();
+setTheme(currentTheme); // round33: restore saved theme (button active + card night state)
+document.getElementById('masterTz').addEventListener('change', convertFromInput);
+document.getElementById('masterDateInput').addEventListener('input', convertFromInput);
+document.getElementById('masterTimeInput').addEventListener('input', convertFromInput);
+setInterval(() => {
+  const now = new Date();
+  if (Math.abs(masterDate.getTime() - now.getTime()) < 5000) {
+    masterDate = new Date();
+    initInputs();
+  }
+}, 60000);
+</script>
+<script>
+/* round57: keep active tree item visible below the sticky brand on load */
+(function(){
+  function revealActive(){
+    var nav=document.querySelector('aside.tree-nav');
+    if(!nav)return;
+    var a=nav.querySelector('a.tn-item.active')||nav.querySelector('a.tn-home.active');
+    if(!a)return;
+    var brand=nav.querySelector('.tn-brand');
+    var reserve=brand?brand.getBoundingClientRect().height+8:10;
+    var aTop=a.offsetTop, aBot=aTop+a.offsetHeight;
+    var top=nav.scrollTop, bot=top+nav.clientHeight;
+    if(aTop<top+reserve || aBot>bot-6){
+      nav.scrollTop=Math.max(0,aTop-reserve-4);
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(revealActive,60);}
+  else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+})();
+</script>
+</body>
+</html>

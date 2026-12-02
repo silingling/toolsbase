@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Picker - HEX, RGB, HSL Converter</title>
+  <meta name="description" content="Free online color picker. Pick colors, copy HEX, RGB, HSL values. Color palette explorer.">
+  <meta name="keywords" content="color picker, hex color, rgb, hsl, color converter, color palette">
+  <link rel="canonical" href="https://toolsbase.uk/color-picker/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+<meta property="og:title" content="Color Picker">
+  <meta property="og:description" content="Pick colors, copy HEX, RGB, HSL values.">
+  <meta property="og:url" content="https://toolsbase.uk/color-picker/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Color Picker","description":"Pick colors and copy HEX, RGB, HSL values","applicationCategory":"Utility","operatingSystem":"All"}</script>
+  <style>
+    :root{--tools-red:#185FA5;--tools-dark:#0C447C;--tools-light:#E6F1FB;--gold:#185FA5;--bg:#F7F8FA;--bg-card:#fff;--text:#2c2c2c;--text-light:#666;--text-muted:#999;--radius:16px;--shadow:0 4px 20px rgba(0,0,0,.06);--border-light:#eee;--nav-bg:var(--bg-card);--nav-border:#eee;--foot-bg:var(--bg-card);--foot-border:#eee}
+    body.dark{--tools-light:#182B45;--bg:#0d0d18;--bg-card:#16162a;--text:#dddef0;--text-light:#adadc8;--text-muted:#7a7a9a;--shadow:0 4px 20px rgba(0,0,0,.4);--border-light:#2a2a48;--nav-bg:#111124;--nav-border:#282848;--foot-bg:#111124;--foot-border:#282848}
+    body.dark .harmony-swatch, body.dark .palette-swatch { border-color: #2a2a48; }
+    body.dark .palette-clear { border-color: #2a2a48; }
+    body.dark .harmony-group { border-color: #2a2a48; background: #12122a; }
+    body.dark .harmony-label { color: #dddef0; }
+    body.dark .section-divider { background: #282848; }
+    body.dark .value-card { border-top-color: #a01830; }
+    body.dark .value-card .label { background: #182B45; color: #dddef0; }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;transition:background .3s,color .3s}
+    body,input,select,button{font-family:inherit}
+    a{color:var(--tools-red);text-decoration:none}
+    .container{max-width:860px;margin:0 auto;padding:0 24px}
+    nav{background:var(--nav-bg);border-bottom:1px solid var(--nav-border);padding:14px 0;position:sticky;top:0;z-index:100;backdrop-filter:blur(8px);transition:background .3s}
+    nav .container{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .nav-brand .brand-icon{font-size:28px}
+    .nav-brand{font-size:20px;font-weight:800;color:var(--tools-dark);display:flex;align-items:center;gap:8px}
+    .nav-links{display:flex;gap:4px;flex-wrap:wrap}
+    .nav-links a{padding:6px 14px;border-radius:8px;font-size:14px;font-weight:600;color:var(--text);transition:all .2s}
+    .nav-links a:hover{background:var(--tools-light);color:var(--tools-dark);text-decoration:none}
+        .hero-compact { padding: 24px 0 12px; text-align: center; }
+    .hero-compact .hero-inline { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .hero-compact .hero-icon { font-size: 32px; display: inline; }
+    .hero-compact h1 { font-size: 22px; font-weight: 800; color: var(--tools-dark); margin: 0; }
+    .hero-compact .hero-desc { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+    .tool-section { padding: 12px 0 36px; }
+    .tool-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+
+    .picker-row { display: flex; gap: 24px; align-items: stretch; flex-wrap: wrap; margin-bottom: 16px; }
+    .color-display { flex: 0 0 360px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; min-height: 280px; position: relative; transition: background .2s; border: 2px solid var(--line); }
+    .color-display .hex-preview { font-family: "Inter", system-ui, sans-serif; font-size: 36px; font-weight: 800; text-shadow: 0 1px 8px rgba(0,0,0,.3); letter-spacing: 1px; }
+    .color-display .rgb-preview { font-size: 16px; opacity: .9; margin-top: 4px; text-shadow: 0 1px 4px rgba(0,0,0,.15); }
+    .color-display.light-text .hex-preview,
+    .color-display.light-text .rgb-preview { color: #fff; }
+    .color-display.dark-text .hex-preview,
+    .color-display.dark-text .rgb-preview { color: #1e1e1e; }
+    .color-input-group { flex: 1; min-width: 260px; display: flex; flex-direction: column; }
+    .color-input-group .section-card { flex: 1; }
+    .section-card { background: var(--bg); border: 1px solid #E4E9F0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
+    .section-card-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--text); margin-bottom: 12px; }
+    .section-divider { height: 1px; background: #e0d8d0; margin: 10px 0; }
+    .section-part { }
+    .section-part:last-child { margin-bottom: 0; }
+    .bottom-row .section-card + .section-card { margin-top: 0; }
+    .picker-inline { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .picker-inline label { font-size: 13px; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
+    .native-picker-wrap { width: 64px; height: 44px; border-radius: 10px; overflow: hidden; border: 2px solid var(--line); flex-shrink: 0; }
+    .native-picker-wrap input[type="color"] { width: 100%; height: 44px; padding: 0; border: none; cursor: pointer; background: none; }
+    .native-picker-wrap input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    .native-picker-wrap input[type="color"]::-webkit-color-swatch { border: none; border-radius: 8px; }
+    .slider-group { display: flex; flex-direction: column; gap: 12px; }
+    .slider-row { display: flex; align-items: center; gap: 10px; }
+    .slider-row label { width: 18px; font-size: 12px; font-weight: 800; font-family: "Inter", system-ui, sans-serif; color: var(--text); }
+    .slider-row input[type="range"] { flex: 1; height: 12px; -webkit-appearance: none; appearance: none; border-radius: 6px; outline: none; background: #d8d0c8; border: none; }
+    .slider-row input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--bg-card); border: 2px solid var(--tools-red); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+    .slider-row input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--bg-card); border: 2px solid var(--tools-red); cursor: pointer; }
+    #rSlider { background: linear-gradient(to right, #e53333, #f5b3b3); }
+    #gSlider { background: linear-gradient(to right, #33cc33, #a3e8a3); }
+    #bSlider { background: linear-gradient(to right, #3344cc, #a3b3f0); }
+    .slider-row .val { width: 32px; font-size: 12px; font-weight: 700; font-family: "Inter", system-ui, sans-serif; text-align: right; color: var(--text); }
+
+    .random-btn { padding: 10px 32px; border-radius: 10px; border: none; background: var(--tools-red); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s; margin-bottom: 6px; }
+    .random-btn:hover { background: var(--tools-dark); }
+
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+    .value-card { padding: 14px 16px; border-radius: 12px; background: var(--bg-card); border: 2px solid var(--line); box-shadow: 0 1px 4px rgba(0,0,0,.04); }
+    .value-card .label { display: inline-block; padding: 2px 10px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+    .value-card.hex-card { border-color: #185FA5; }
+    .value-card.hex-card .label { background: #E6F1FB; color: #0C447C; }
+    .value-card.rgb-card { border-color: #2e7d32; }
+    .value-card.rgb-card .label { background: #e8f5e9; color: #1b5e20; }
+    .value-card.hsl-card { border-color: #1565c0; }
+    .value-card.hsl-card .label { background: #e3f2fd; color: #0d47a1; }
+    body.dark .value-card.hex-card .label { background: #182B45; color: #8AB4F8; }
+    body.dark .value-card.rgb-card .label { background: #1a3a1a; color: #81c784; }
+    body.dark .value-card.hsl-card .label { background: #1a2a3a; color: #90caf9; }
+    body.dark .value-card { border-color: #2a2a48; }
+    .value-card .value { font-size: 17px; font-weight: 700; color: var(--text); font-family: "Inter", system-ui, sans-serif; word-break: break-all; }
+    .value-card .copy-btn { margin-top: 8px; padding: 5px 14px; border-radius: 6px; border: 1px solid #e0d8d0; background: var(--bg-card); font-size: 12px; font-weight: 600; cursor: pointer; color: var(--text-light); transition: all .2s; }
+    .value-card .copy-btn:hover { background: var(--tools-light); border-color: var(--tools-red); color: var(--tools-dark); }
+    .value-card .copy-btn.copied { background: #e8f5e9; border-color: #2e7d32; color: #2e7d32; }
+
+    .bottom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .bottom-row > * { min-width: 0; display: flex; flex-direction: column; }
+    .bottom-row .harmony-row { flex: 1; }
+    .harmony-row { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 8px; flex: 1; }
+    .harmony-group { background: var(--bg); border-radius: 8px; padding: 10px 12px; border: 1px solid var(--line); display: flex; flex-direction: column; }
+    .harmony-label { font-size: 11px; font-weight: 700; color: var(--text); margin-bottom: 8px; letter-spacing: .3px; }
+    .harmony-swatches { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; align-items: flex-end; }
+    .harmony-swatch { width: 36px; height: 36px; border-radius: 8px; border: 2px solid #eee8e0; cursor: pointer; transition: all .15s; position: relative; }
+    .harmony-swatch:hover { transform: scale(1.12); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+    .palette-row { display: flex; gap: 6px; flex-wrap: wrap; min-height: 44px; align-content: center; }
+    .palette-swatch { width: 40px; height: 40px; border-radius: 10px; border: 2px solid #eee8e0; cursor: pointer; transition: all .15s; position: relative; display: inline-block; }
+    .palette-swatch:hover { transform: scale(1.1); }
+    .palette-clear { padding: 8px 14px; border-radius: 8px; border: 1px solid #e0d8d0; background: var(--bg-card); font-size: 12px; font-weight: 600; cursor: pointer; color: var(--text-muted); }
+    .palette-clear:hover { border-color: var(--tools-red); color: var(--tools-dark); }
+    .history-content { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; }
+
+        footer {
+      margin-top: auto; background: var(--foot-bg); border-top: 1px solid var(--foot-border);
+      padding: 24px 0; transition: background .3s;
+    }
+    
+    footer a { color: var(--tools-red); font-weight: 600; }
+    footer .foot-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+    footer .foot-links a { font-size: 15px; color: #3D4852; font-weight: 450; }
+    footer .foot-links a:hover { color: var(--tools-dark); text-decoration: none; }
+    
+
+    @media (max-width: 640px) {
+      nav .container { flex-direction: column; gap: 8px; }
+      .nav-links { justify-content: center; flex-wrap: wrap; }
+      .hero-compact .hero-icon { font-size: 28px; }
+      .tool-card { padding: 16px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .picker-row { flex-direction: column; }
+      .color-display { flex: 1; min-height: 160px; }
+      .bottom-row { grid-template-columns: 1fr; }
+      .bottom-row .section-card { min-height: 160px; }
+    }
+  
+/* round88: align top menu right edge with the 760px content card (menu was pinned to the 1140px nav container). calc() tracks container width so it stays aligned at any viewport. */
+nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
+
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+</style>
+
+<style>
+/* ToolsBase · scientific aesthetic + Inter typography (2026-11-30) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{--tools-red:#0E7C7B;--tools-dark:#0A5F5E;--tools-light:#E7F2F1;--accent:#0E7C7B;--accent-dark:#0A5F5E;--accent-2:#1D5B8C;--ink:#171717;--body:#171717;--muted:#3D4852;--faint:#6B7785;--bg:#F5F7F9;--bg-card:#FFFFFF;--surface:#FFFFFF;--text:#171717;--text-light:#3D4852;--text-muted:#6B7785;--line:#D8E0E8;--line-soft:#E8EDF2;--chip:#E7F2F1;--radius:8px;--shadow:none;--shadow-hover:none;--mono:ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;position:relative;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-weight:600}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%);z-index:200}
+* { box-shadow: none !important; }
+nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:100;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav .container{max-width:1140px}
+.hero-shell{width:100%}
+.nav-brand{font-size:16px;font-weight:650;color:var(--ink);letter-spacing:-.2px}
+.nav-brand .brand-icon,.nav-brand [class*=icon]{display:none!important}
+.nav-links{gap:24px}
+.nav-links a{font-size:14px;font-weight:500;padding:4px 0;border-radius:0;color:var(--muted);background:transparent!important}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);text-decoration:none;background:transparent!important}
+.container{max-width:1140px}
+.hero-compact{padding:28px 0 18px;text-align:left}
+.hero-compact .hero-inline{justify-content:flex-start;gap:0}
+.hero-compact .hero-icon{display:none!important}
+.hero-compact h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.6px;line-height:1.25;margin:0}
+.hero-compact .hero-desc{font-size:14px;font-weight:400;color:#333;margin-top:8px;line-height:1.6}
+.tool-section{padding:6px 0 34px;flex:1}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;max-width:760px;margin:0}
+.btn-calc,.btn-primary{border-radius:8px;font-weight:600}
+input,select,textarea,button{font-family:inherit}
+label{font-size:14px;font-weight:500;color:#171717}
+footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface)}
+footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+@media(max-width:640px){.container{padding:0 20px}.hero-compact{padding:22px 0 14px}.hero-compact h1{font-size:24px}.tool-card{padding:20px}}
+
+/* round3 typography normalization */
+.color-display .hex-preview{font-size:30px!important;letter-spacing:0}
+.result-value,.rl-value,.bmi-number,.big-time,.ctm,.hex-preview,.secs,.tenths,.input-operator,.badge-icon,.result-number,.calc-result{font-weight:600!important}
+html,body{height:auto}
+body{min-height:100vh;display:flex;flex-direction:column}
+.tool-section{flex:1 0 auto}
+footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!important}
+</style>
+
+<style>
+/* round4 bright theme + tree nav */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+body:not(.dark){background:#FFFFFF!important}
+.clock-card{background:#FFFFFF!important}
+.clock-card.nt{background:#1a1a2e!important}
+.region-header,.group-head{background:#EAF6F4!important}
+textarea.editor-textarea,.line-gutter .ln{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+
+/* ---- tree nav ---- */
+aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+aside.tree-nav::-webkit-scrollbar{width:6px}
+aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+/* brand lives in the tree rail now: hide the duplicate in the top bar */
+body.has-tree nav .nav-brand{display:none!important}
+aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+aside.tree-nav details{border:none;margin:0}
+aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+aside.tree-nav summary::-webkit-details-marker{display:none}
+aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+body.has-tree{padding-left:230px}
+@media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+</style>
+<script>
+(function(){
+  var TREE=[
+    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+    ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+  ];
+  function build(){
+    if(document.querySelector('aside.tree-nav'))return;
+    var h='<aside class="tree-nav">';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt=""><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<a class="tn-home" href="/">All tools</a>';
+    for(var i=0;i<TREE.length;i++){
+      h+='<details open><summary>'+TREE[i][0]+'</summary>';
+      var items=TREE[i][1];
+      for(var j=0;j<items.length;j++){
+        h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>';
+      }
+      h+='</details>';
+    }
+    h+='</aside>';
+    document.body.insertAdjacentHTML('afterbegin',h);
+    document.body.classList.add('has-tree');
+    var cur=location.pathname.replace(/index\.html$/,'');
+    var home=document.querySelector('aside.tree-nav a.tn-home');
+    if(home&&(cur==='/'||cur===''))home.classList.add('active');
+    var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+    for(var k=0;k<links.length;k++){
+      var href=links[k].getAttribute('href');
+      if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+        links[k].classList.add('active');
+        var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+  else build();
+})();
+</script>
+<style>
+/* round7 unified inner scale */
+/* shared scale tokens */
+:root{--u-pad:28px;--u-label:14px;--u-result:30px;--u-result-hi:32px;--u-gap:16px}
+
+/* 1) Consistent card padding + width on the primary tool card only.
+      We do NOT force width here (pages already converge at ~693px measured);
+      only normalize padding so content rhythm matches. */
+.tool-section .container>.tool-card{padding:var(--u-pad)!important;box-sizing:border-box}
+
+/* 2) Labels: one size, one weight across every tool page. */
+.tool-card label,
+.tool-card .input-label,
+.tool-card .field-label,
+.tool-card .form-label,
+.tool-card .input-field label,
+.tool-card .input-group label{
+  font-size:var(--u-label)!important;font-weight:600!important;
+  color:#171717!important;line-height:1.45!important;margin-bottom:7px!important
+}
+
+/* 3) Headline result numbers: collapse the 26~56px spread to one scale.
+      Covers BMI / tip / percentage / loan and the generic result classes. */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-total,
+.tool-card .result-value,
+.tool-card .result-number,
+.tool-card .big-result,
+.tool-card .calc-result-value,
+.tool-card .result-item .result-value{
+  font-size:var(--u-result)!important;font-weight:600!important;line-height:1.15!important
+}
+/* the ONE hero number per page gets a slightly bigger size */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-row.highlight .result-total,
+.tool-card .result-item.highlight .result-value,
+.tool-card .result-total#totalPerPerson{
+  font-size:var(--u-result-hi)!important
+}
+
+/* 4) Result sub-labels / categories consistent. */
+.tool-card .bmi-category,
+.tool-card .result-label,
+.tool-card .rl-label{font-size:15px!important;font-weight:600!important}
+
+/* 5) BMI page: balance top vs bottom, align info-box to card width. */
+.tool-card .unit-toggle{margin-bottom:20px!important;padding:4px}
+.tool-card .unit-toggle button{min-height:40px;font-size:14px}
+.tool-card .input-row{margin-bottom:var(--u-gap)!important}
+.tool-card .result-card{margin-top:20px!important;padding-top:20px!important;border-top:1px solid var(--line-soft)}
+.tool-card .bmi-category{margin:8px 0!important}
+.tool-card .bmi-range{font-size:13px!important}
+/* info-box: same width as the card, left aligned, same padding/font scale */
+.info-box{
+  width:100%!important;max-width:760px!important;margin:18px 0 0!important;
+  padding:var(--u-pad)!important;text-align:left!important;
+  box-sizing:border-box;border:1px solid var(--line)!important;
+  border-radius:8px!important;background:var(--surface)!important
+}
+.info-box h3{font-size:16px!important;font-weight:600!important;margin:0 0 14px!important}
+.info-box table,.info-box th,.info-box td{font-size:14px!important}
+.info-box th,.info-box td{padding:9px 12px!important}
+.info-box .note{font-size:13px!important;margin-top:14px!important}
+</style>
+<style>
+/* round20: kill refresh horizontal shift - padding applied at parse time, not after JS DCL */
+html.tree-ready body{padding-left:230px}
+@media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+</style>
+<script>document.documentElement.classList.add('tree-ready');</script>
+<style>
+/* round20b: reserve scrollbar gutter to stop 15px width jump on refresh */
+html{scrollbar-gutter:stable}
+</style>
+
+<style>
+/* round31: color-picker font consistency
+   round7 unified-scale layer missed these color-picker-only classes,
+   leaving 10-12px/700-800 micro-text mixed with the site's 14px/600 Inter baseline. */
+.tool-card .section-card-title{font-size:13px!important;font-weight:600!important;letter-spacing:.4px!important}
+.tool-card .slider-row .val{font-size:14px!important;font-weight:600!important}
+.tool-card .random-btn{font-size:14px!important;font-weight:600!important}
+.tool-card .value-card .label{font-size:12px!important;font-weight:600!important;letter-spacing:.4px!important}
+.tool-card .value-card .value{font-size:19px!important;font-weight:600!important;line-height:1.3!important}
+.tool-card .value-card .copy-btn{font-size:13px!important;font-weight:600!important}
+.tool-card .harmony-label{font-size:13px!important;font-weight:600!important;letter-spacing:.2px!important}
+.tool-card .palette-clear{font-size:13px!important;font-weight:600!important}
+</style>
+<style>
+/* round57: sticky brand + reveal active tree item */
+aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+ </style>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta name="theme-color" content="#0E7C7B"></head>
+<body>
+<nav>
+  <div class="container">
+    <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22"> ToolsBase</a>
+    <div class="nav-links">
+      <a href="/">Tools</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </div>
+  </div>
+</nav>
+<section class="hero-compact">
+  <div class="container">
+    <div class="hero-inline">
+      <h1>Color Picker</h1>
+    </div>
+    <p class="hero-desc">Pick, convert & copy colors — HEX, RGB, HSL</p>
+  </div>
+</section>
+<section class="tool-section">
+  <div class="container">
+    <div class="tool-card">
+      <div class="picker-row">
+        <div class="color-display" id="colorDisplay">
+          <div class="hex-preview" id="previewHex">#185FA5</div>
+          <div class="rgb-preview" id="previewRgb">24, 95, 165</div>
+        </div>
+        <div class="color-input-group">
+          <div class="section-card">
+            <div class="section-card-title">Pick a color</div>
+            <div class="section-part">
+              <div class="picker-inline">
+                <label>Pick a color</label>
+                <div class="native-picker-wrap">
+                  <input type="color" id="nativePicker" value="#185FA5">
+                </div>
+              </div>
+            </div>
+            <div class="section-divider"></div>
+            <div class="section-part">
+              <div class="slider-group" id="sliders">
+                <div class="slider-row">
+                  <label>R</label>
+                  <input type="range" id="rSlider" min="0" max="255" value="24">
+                  <span class="val" id="rVal">24</span>
+                </div>
+                <div class="slider-row">
+                  <label>G</label>
+                  <input type="range" id="gSlider" min="0" max="255" value="95">
+                  <span class="val" id="gVal">95</span>
+                </div>
+                <div class="slider-row">
+                  <label>B</label>
+                  <input type="range" id="bSlider" min="0" max="255" value="165">
+                  <span class="val" id="bVal">165</span>
+                </div>
+              </div>
+            </div>
+            <div class="section-divider"></div>
+            <div class="section-part">
+              <button class="random-btn" onclick="randomColor()">Random</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card hex-card">
+          <div class="label">HEX</div>
+          <div class="value" id="hexVal">#185FA5</div>
+          <button class="copy-btn" onclick="copyText('hexVal')">Copy</button>
+        </div>
+        <div class="value-card rgb-card">
+          <div class="label">RGB</div>
+          <div class="value" id="rgbVal">rgb(24, 95, 165)</div>
+          <button class="copy-btn" onclick="copyText('rgbVal')">Copy</button>
+        </div>
+        <div class="value-card hsl-card">
+          <div class="label">HSL</div>
+          <div class="value" id="hslVal">hsl(350, 73%, 44%)</div>
+          <button class="copy-btn" onclick="copyText('hslVal')">Copy</button>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="section-card">
+          <div class="section-card-title">Color Harmonies</div>
+          <div class="harmony-row" id="harmonies"></div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-title">History</div>
+          <div class="history-content">
+            <div class="palette-row" id="palette">
+              <div id="paletteSwatches"></div>
+              <button class="palette-clear" onclick="clearPalette()">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="foot-links">
+      <a href="/">Tools</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <span>© 2026 ToolsBase</span>
+    </div>
+  </div>
+</footer>
+<script>
+const PALETTE_KEY = 'color_picker_palette';
+let palette = JSON.parse(localStorage.getItem(PALETTE_KEY) || '[]');
+let updating = false;
+
+function rgbToHex(r, g, b) {
+  return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+function rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h, s, l = (max + min) / 2;
+  if (max === min) { h = s = 0; }
+  else {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+      case g: h = ((b - r) / d + 2) / 6; break;
+      case b: h = ((r - g) / d + 4) / 6; break;
+    }
+  }
+  return [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+}
+
+function hexToRgb(hex) {
+  const v = parseInt(hex.replace('#', ''), 16);
+  return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+}
+
+function isLight(r, g, b) {
+  return (r * 299 + g * 587 + b * 114) / 1000 > 128;
+}
+
+function updateColor(r, g, b, save) {
+  if (updating) return;
+  updating = true;
+
+  const hex = rgbToHex(r, g, b);
+  const [h, s, l] = rgbToHsl(r, g, b);
+
+  // Display
+  const display = document.getElementById('colorDisplay');
+  display.style.background = hex;
+  const light = isLight(r, g, b);
+  display.className = 'color-display ' + (light ? 'dark-text' : 'light-text');
+  document.getElementById('previewHex').textContent = hex;
+  document.getElementById('previewRgb').textContent = r + ', ' + g + ', ' + b;
+
+  // Values
+  document.getElementById('hexVal').textContent = hex;
+  document.getElementById('rgbVal').textContent = 'rgb(' + r + ', ' + g + ', ' + b + ')';
+  document.getElementById('hslVal').textContent = 'hsl(' + h + ', ' + s + '%, ' + l + '%)';
+
+  // Sliders
+  document.getElementById('rSlider').value = r;
+  document.getElementById('gSlider').value = g;
+  document.getElementById('bSlider').value = b;
+  document.getElementById('rVal').textContent = r;
+  document.getElementById('gVal').textContent = g;
+  document.getElementById('bVal').textContent = b;
+
+  // Native picker
+  document.getElementById('nativePicker').value = hex;
+
+  // Harmonies
+  renderHarmonies(hex);
+
+  // Save to palette
+  if (save !== false) addToPalette(hex);
+
+  updating = false;
+}
+
+function handleSlider() {
+  const r = parseInt(document.getElementById('rSlider').value);
+  const g = parseInt(document.getElementById('gSlider').value);
+  const b = parseInt(document.getElementById('bSlider').value);
+  updateColor(r, g, b);
+}
+
+function handleNativePicker() {
+  const hex = document.getElementById('nativePicker').value;
+  const [r, g, b] = hexToRgb(hex);
+  updateColor(r, g, b);
+}
+
+function randomColor() {
+  const r = Math.floor(Math.random() * 256);
+  const g = Math.floor(Math.random() * 256);
+  const b = Math.floor(Math.random() * 256);
+  updateColor(r, g, b);
+}
+
+function copyText(id) {
+  const btn = event.target;
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
+  });
+}
+
+function addToPalette(hex) {
+  palette = palette.filter(c => c !== hex);
+  palette.unshift(hex);
+  if (palette.length > 20) palette = palette.slice(0, 20);
+  localStorage.setItem(PALETTE_KEY, JSON.stringify(palette));
+  renderPalette();
+}
+
+function renderPalette() {
+  const el = document.getElementById('paletteSwatches');
+  el.innerHTML = palette.map(c => '<div class="palette-swatch" style="background:' + c + '" onclick="pickPalette(\'' + c + '\')" title="' + c + '"></div>').join('');
+}
+
+function pickPalette(hex) {
+  const [r, g, b] = hexToRgb(hex);
+  updateColor(r, g, b, false);
+}
+
+function clearPalette() {
+  palette = [];
+  localStorage.setItem(PALETTE_KEY, '[]');
+  renderPalette();
+}
+
+function hslToRgb(h, s, l) {
+  s /= 100; l /= 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  const m = l - c / 2;
+  let r, g, b;
+  if (h < 60) [r,g,b] = [c,x,0];
+  else if (h < 120) [r,g,b] = [x,c,0];
+  else if (h < 180) [r,g,b] = [0,c,x];
+  else if (h < 240) [r,g,b] = [0,x,c];
+  else if (h < 300) [r,g,b] = [x,0,c];
+  else [r,g,b] = [c,0,x];
+  return [Math.round((r+m)*255), Math.round((g+m)*255), Math.round((b+m)*255)];
+}
+
+function renderHarmonies(hex) {
+  const [r, g, b] = hexToRgb(hex);
+  const [h, s, l] = rgbToHsl(r, g, b);
+  const el = document.getElementById('harmonies');
+
+  const harmonies = [
+    { name: 'Complementary', colors: [(h + 180) % 360] },
+    { name: 'Triadic', colors: [(h + 120) % 360, (h + 240) % 360] },
+    { name: 'Analogous', colors: [(h + 30) % 360, (h - 30 + 360) % 360] },
+    { name: 'Split Comp', colors: [(h + 150) % 360, (h + 210) % 360] },
+  ];
+
+  let html = '';
+  harmonies.forEach(harm => {
+    html += '<div class="harmony-group">';
+    html += '<div class="harmony-label">' + harm.name + '</div>';
+    html += '<div class="harmony-swatches">';
+    html += harm.colors.map(ch => {
+      const [cr, cg, cb] = hslToRgb(ch, s, l);
+      const chex = rgbToHex(cr, cg, cb);
+      return '<div class="harmony-swatch" style="background:' + chex + '" onclick="pickHarmony(\'' + chex + '\')" title="' + chex + '"></div>';
+    }).join('');
+    html += '</div></div>';
+  });
+  el.innerHTML = html;
+}
+
+function pickHarmony(hex) {
+  const [r, g, b] = hexToRgb(hex);
+  updateColor(r, g, b);
+}
+
+// Init
+document.getElementById('rSlider').addEventListener('input', handleSlider);
+document.getElementById('gSlider').addEventListener('input', handleSlider);
+document.getElementById('bSlider').addEventListener('input', handleSlider);
+document.getElementById('nativePicker').addEventListener('input', handleNativePicker);
+renderPalette();
+updateColor(24, 95, 165);
+
+var darkModeKey = 'regex-dark-mode';
+if (localStorage.getItem(darkModeKey) === '1' ||
+    (localStorage.getItem(darkModeKey) === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  document.body.classList.add('dark');
+}
+</script>
+<script>
+/* round57: keep active tree item visible below the sticky brand on load */
+(function(){
+  function revealActive(){
+    var nav=document.querySelector('aside.tree-nav');
+    if(!nav)return;
+    var a=nav.querySelector('a.tn-item.active')||nav.querySelector('a.tn-home.active');
+    if(!a)return;
+    var brand=nav.querySelector('.tn-brand');
+    var reserve=brand?brand.getBoundingClientRect().height+8:10;
+    var aTop=a.offsetTop, aBot=aTop+a.offsetHeight;
+    var top=nav.scrollTop, bot=top+nav.clientHeight;
+    if(aTop<top+reserve || aBot>bot-6){
+      nav.scrollTop=Math.max(0,aTop-reserve-4);
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(revealActive,60);}
+  else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+})();
+</script>
+</body>
+</html>

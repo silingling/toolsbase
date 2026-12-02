@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator - Strong Random Password Creator</title>
+  <meta name="description" content="Generate strong, secure random passwords instantly. Customize length, symbols, numbers, and more. Free online password generator.">
+  <meta name="keywords" content="password generator, random password, strong password, secure password, password creator">
+  <link rel="canonical" href="https://toolsbase.uk/password-generator/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+<meta property="og:title" content="Password Generator - Strong Random Password Creator">
+  <meta property="og:description" content="Generate strong, secure random passwords instantly. Free and private — everything runs in your browser.">
+  <meta property="og:url" content="https://toolsbase.uk/password-generator/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Password Generator",
+    "description": "Generate strong random passwords with customizable options",
+    "applicationCategory": "Utility",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript"
+  }
+  </script>
+
+  <style>
+    :root {
+      --tools-red: #185FA5;
+      --tools-dark: #0C447C;
+      --tools-light: #E6F1FB;
+      --bg: #F7F8FA;
+      --bg-card: #fff;
+      --text: #2c2c2c;
+      --text-light: #666;
+      --text-muted: #999;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(0,0,0,.06);
+      --shadow-hover: 0 8px 30px rgba(0,0,0,.12);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text); background: var(--bg); line-height: 1.6;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    a { color: var(--tools-red); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      background: var(--bg-card); border-bottom: 1px solid #eee;
+      padding: 14px 0; position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-brand .brand-icon { font-size: 28px; }
+    .nav-brand { font-size: 20px; font-weight: 800; color: var(--tools-dark); display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a { padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text); transition: all .2s; }
+    .nav-links a:hover { background: var(--tools-light); color: var(--tools-dark); text-decoration: none; }
+    .nav-links a.active { background: var(--tools-red); color: #fff; }
+
+        .hero-compact { padding: 24px 0 12px; text-align: center; }
+    .hero-compact .hero-inline { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .hero-compact .hero-icon { font-size: 32px; display: inline; }
+    .hero-compact h1 { font-size: 22px; font-weight: 800; color: var(--tools-dark); margin: 0; }
+    .hero-compact .hero-desc { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+    .tool-section { padding: 32px 0; }
+    .tool-card {
+      background: var(--bg-card); border-radius: var(--radius);
+      padding: 32px; box-shadow: var(--shadow); border: 1px solid #f0e8e0;
+      max-width: 600px; margin: 0 auto;
+    }
+
+    .password-display {
+      background: #F7F8FA; border-radius: 12px;
+      padding: 20px; margin-bottom: 24px;
+      display: flex; align-items: center; gap: 12px;
+      border: 2px solid #E4E9F0;
+    }
+    .password-display input {
+      flex: 1; border: none; background: none;
+      font-size: 20px; font-family: 'Courier New', monospace;
+      font-weight: 700; color: var(--text); outline: none;
+      letter-spacing: 1px;
+    }
+    .password-display .btn-icon {
+      background: var(--tools-red); color: #fff; border: none;
+      width: 40px; height: 40px; border-radius: 10px;
+      font-size: 18px; cursor: pointer; transition: all .2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .password-display .btn-icon:hover { background: var(--tools-dark); transform: scale(1.05); }
+    .password-display .btn-icon.copied { background: #2e7d32; }
+
+    .strength-bar {
+      height: 6px; background: #E4E9F0; border-radius: 3px;
+      margin-bottom: 24px; overflow: hidden;
+    }
+    .strength-bar .fill {
+      height: 100%; border-radius: 3px; transition: all .3s;
+      width: 0%;
+    }
+    .strength-label {
+      font-size: 13px; font-weight: 600; margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .options { display: grid; gap: 16px; margin-bottom: 24px; }
+
+    .option-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 0; border-bottom: 1px solid #f0ece8;
+    }
+    .option-row:last-child { border-bottom: none; }
+    .option-label { font-size: 15px; font-weight: 500; color: var(--text); }
+    .option-label small { font-weight: 400; color: var(--text-muted); font-size: 12px; }
+
+    .option-row input[type="checkbox"] {
+      width: 20px; height: 20px; accent-color: var(--tools-red); cursor: pointer;
+    }
+    .option-row input[type="range"] {
+      width: 140px; accent-color: var(--tools-red); cursor: pointer;
+    }
+    .len-display { font-size: 18px; font-weight: 700; color: var(--tools-dark); min-width: 32px; text-align: center; }
+
+    .btn-gen {
+      width: 100%; padding: 14px; border-radius: 50px;
+      font-size: 16px; font-weight: 700; border: none;
+      background: var(--tools-red); color: #fff;
+      cursor: pointer; transition: all .2s;
+    }
+    .btn-gen:hover { background: var(--tools-dark); transform: translateY(-1px); }
+
+    .toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+      background: #2e7d32; color: #fff; padding: 12px 24px;
+      border-radius: 50px; font-size: 14px; font-weight: 600;
+      opacity: 0; transition: opacity .3s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+
+    .tips {
+      max-width: 600px; margin: 32px auto; padding: 24px;
+      background: var(--bg-card); border-radius: var(--radius);
+      border: 1px solid #f0e8e0;
+    }
+    .tips h3 { font-size: 16px; color: var(--tools-dark); margin-bottom: 12px; }
+    .tips ul { padding-left: 20px; }
+    .tips li { font-size: 14px; color: var(--text-light); margin-bottom: 6px; }
+
+        footer {
+      margin-top: auto; background: var(--bg-card); border-top: 1px solid #eee;
+      padding: 24px 0; text-align: center;
+    }
+    
+    footer a { color: var(--tools-red); font-weight: 600; }
+    footer .foot-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+    footer .foot-links a { font-size: 15px; color: #3D4852; font-weight: 450; }
+    footer .foot-links a:hover { color: var(--tools-dark); text-decoration: none; }
+    
+
+    @media (max-width: 640px) {
+      .hero-compact .hero-icon { font-size: 28px; }
+      .hero-icon { font-size: 48px; }
+      .tool-card { padding: 20px; }
+      .password-display input { font-size: 16px; }
+      nav .container { flex-direction: column; gap: 10px; }
+      .nav-links { justify-content: center; }
+      .option-row input[type="range"] { width: 100px; }
+    }
+  
+/* round88: align top menu right edge with the 760px content card (menu was pinned to the 1140px nav container). calc() tracks container width so it stays aligned at any viewport. */
+nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
+
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+</style>
+
+<style>
+/* ToolsBase · scientific aesthetic + Inter typography (2026-11-30) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{--tools-red:#0E7C7B;--tools-dark:#0A5F5E;--tools-light:#E7F2F1;--accent:#0E7C7B;--accent-dark:#0A5F5E;--accent-2:#1D5B8C;--ink:#171717;--body:#171717;--muted:#3D4852;--faint:#6B7785;--bg:#F5F7F9;--bg-card:#FFFFFF;--surface:#FFFFFF;--text:#171717;--text-light:#3D4852;--text-muted:#6B7785;--line:#D8E0E8;--line-soft:#E8EDF2;--chip:#E7F2F1;--radius:8px;--shadow:none;--shadow-hover:none;--mono:ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;position:relative;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-weight:600}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%);z-index:200}
+* { box-shadow: none !important; }
+nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:100;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav .container{max-width:1140px}
+.hero-shell{width:100%}
+.nav-brand{font-size:16px;font-weight:650;color:var(--ink);letter-spacing:-.2px}
+.nav-brand .brand-icon,.nav-brand [class*=icon]{display:none!important}
+.nav-links{gap:24px}
+.nav-links a{font-size:14px;font-weight:500;padding:4px 0;border-radius:0;color:var(--muted);background:transparent!important}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);text-decoration:none;background:transparent!important}
+.container{max-width:1140px}
+.hero-compact{padding:28px 0 18px;text-align:left}
+.hero-compact .hero-inline{justify-content:flex-start;gap:0}
+.hero-compact .hero-icon{display:none!important}
+.hero-compact h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.6px;line-height:1.25;margin:0}
+.hero-compact .hero-desc{font-size:14px;font-weight:400;color:#333;margin-top:8px;line-height:1.6}
+.tool-section{padding:6px 0 34px;flex:1}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;max-width:760px;margin:0}
+.btn-calc,.btn-primary{border-radius:8px;font-weight:600}
+input,select,textarea,button{font-family:inherit}
+label{font-size:14px;font-weight:500;color:#171717}
+footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface)}
+footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+@media(max-width:640px){.container{padding:0 20px}.hero-compact{padding:22px 0 14px}.hero-compact h1{font-size:24px}.tool-card{padding:20px}}
+
+/* round3 typography normalization */
+.result-value,.rl-value,.bmi-number,.big-time,.ctm,.hex-preview,.secs,.tenths,.input-operator,.badge-icon,.result-number,.calc-result{font-weight:600!important}
+html,body{height:auto}
+body{min-height:100vh;display:flex;flex-direction:column}
+.tool-section{flex:1 0 auto}
+footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!important}
+</style>
+
+<style>
+/* round4 bright theme + tree nav */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+body:not(.dark){background:#FFFFFF!important}
+.clock-card{background:#FFFFFF!important}
+.clock-card.nt{background:#1a1a2e!important}
+.region-header,.group-head{background:#EAF6F4!important}
+textarea.editor-textarea,.line-gutter .ln{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+
+/* ---- tree nav ---- */
+aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+aside.tree-nav::-webkit-scrollbar{width:6px}
+aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+/* brand lives in the tree rail now: hide the duplicate in the top bar */
+body.has-tree nav .nav-brand{display:none!important}
+aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+aside.tree-nav details{border:none;margin:0}
+aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+aside.tree-nav summary::-webkit-details-marker{display:none}
+aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+body.has-tree{padding-left:230px}
+@media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+</style>
+<script>
+(function(){
+  var TREE=[
+    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+    ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+  ];
+  function build(){
+    if(document.querySelector('aside.tree-nav'))return;
+    var h='<aside class="tree-nav">';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt=""><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<a class="tn-home" href="/">All tools</a>';
+    for(var i=0;i<TREE.length;i++){
+      h+='<details open><summary>'+TREE[i][0]+'</summary>';
+      var items=TREE[i][1];
+      for(var j=0;j<items.length;j++){
+        h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>';
+      }
+      h+='</details>';
+    }
+    h+='</aside>';
+    document.body.insertAdjacentHTML('afterbegin',h);
+    document.body.classList.add('has-tree');
+    var cur=location.pathname.replace(/index\.html$/,'');
+    var home=document.querySelector('aside.tree-nav a.tn-home');
+    if(home&&(cur==='/'||cur===''))home.classList.add('active');
+    var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+    for(var k=0;k<links.length;k++){
+      var href=links[k].getAttribute('href');
+      if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+        links[k].classList.add('active');
+        var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+  else build();
+})();
+</script>
+<style>
+/* round7 unified inner scale */
+/* shared scale tokens */
+:root{--u-pad:28px;--u-label:14px;--u-result:30px;--u-result-hi:32px;--u-gap:16px}
+
+/* 1) Consistent card padding + width on the primary tool card only.
+      We do NOT force width here (pages already converge at ~693px measured);
+      only normalize padding so content rhythm matches. */
+.tool-section .container>.tool-card{padding:var(--u-pad)!important;box-sizing:border-box}
+
+/* 2) Labels: one size, one weight across every tool page. */
+.tool-card label,
+.tool-card .input-label,
+.tool-card .field-label,
+.tool-card .form-label,
+.tool-card .input-field label,
+.tool-card .input-group label{
+  font-size:var(--u-label)!important;font-weight:600!important;
+  color:#171717!important;line-height:1.45!important;margin-bottom:7px!important
+}
+
+/* 3) Headline result numbers: collapse the 26~56px spread to one scale.
+      Covers BMI / tip / percentage / loan and the generic result classes. */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-total,
+.tool-card .result-value,
+.tool-card .result-number,
+.tool-card .big-result,
+.tool-card .calc-result-value,
+.tool-card .result-item .result-value{
+  font-size:var(--u-result)!important;font-weight:600!important;line-height:1.15!important
+}
+/* the ONE hero number per page gets a slightly bigger size */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-row.highlight .result-total,
+.tool-card .result-item.highlight .result-value,
+.tool-card .result-total#totalPerPerson{
+  font-size:var(--u-result-hi)!important
+}
+
+/* 4) Result sub-labels / categories consistent. */
+.tool-card .bmi-category,
+.tool-card .result-label,
+.tool-card .rl-label{font-size:15px!important;font-weight:600!important}
+
+/* 5) BMI page: balance top vs bottom, align info-box to card width. */
+.tool-card .unit-toggle{margin-bottom:20px!important;padding:4px}
+.tool-card .unit-toggle button{min-height:40px;font-size:14px}
+.tool-card .input-row{margin-bottom:var(--u-gap)!important}
+.tool-card .result-card{margin-top:20px!important;padding-top:20px!important;border-top:1px solid var(--line-soft)}
+.tool-card .bmi-category{margin:8px 0!important}
+.tool-card .bmi-range{font-size:13px!important}
+/* info-box: same width as the card, left aligned, same padding/font scale */
+.info-box{
+  width:100%!important;max-width:760px!important;margin:18px 0 0!important;
+  padding:var(--u-pad)!important;text-align:left!important;
+  box-sizing:border-box;border:1px solid var(--line)!important;
+  border-radius:8px!important;background:var(--surface)!important
+}
+.info-box h3{font-size:16px!important;font-weight:600!important;margin:0 0 14px!important}
+.info-box table,.info-box th,.info-box td{font-size:14px!important}
+.info-box th,.info-box td{padding:9px 12px!important}
+.info-box .note{font-size:13px!important;margin-top:14px!important}
+</style>
+<style>
+/* round20: kill refresh horizontal shift - padding applied at parse time, not after JS DCL */
+html.tree-ready body{padding-left:230px}
+@media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+</style>
+<script>document.documentElement.classList.add('tree-ready');</script>
+<style>
+/* round20b: reserve scrollbar gutter to stop 15px width jump on refresh */
+html{scrollbar-gutter:stable}
+</style>
+
+<style>
+/* round33 password layout tighten */
+/* 1) Larger icon buttons so "Copy" fits without clipping */
+.tool-card .password-display .btn-icon{
+  width:auto!important;min-width:56px;height:44px!important;
+  padding:0 16px!important;font-size:15px!important;font-weight:600!important;
+  border-radius:10px!important;flex:none
+}
+.tool-card .password-display{gap:10px!important;padding:16px 18px!important;margin-bottom:16px!important}
+/* 2) Tighter vertical rhythm, matching site scale (was 20-24px gaps) */
+.tool-card .strength-bar{margin-bottom:12px!important}
+.tool-card .strength-label{margin-bottom:14px!important}
+.tool-card .options{gap:8px!important;margin-bottom:16px!important}
+.tool-card .option-row{padding:6px 0!important}
+.tool-card .btn-gen{padding:12px!important}
+/* 3) Password Tips aligned to the card (left, same width as .tool-card) */
+.tool-section .container>.tips{
+  width:100%!important;max-width:760px!important;
+  margin:16px 0 0!important;padding:24px!important;
+  text-align:left!important;box-sizing:border-box;
+  border:1px solid var(--line)!important;border-radius:8px!important;background:var(--surface)!important
+}
+</style>
+<style>
+/* round57: sticky brand + reveal active tree item */
+aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+ </style>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta name="theme-color" content="#0E7C7B"></head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22"> ToolsBase</a>
+    <div class="nav-links">
+      <a href="/">Tools</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero-compact">
+  <div class="container">
+    <div class="hero-inline">
+      <h1>Password Generator</h1>
+    </div>
+    <p class="hero-desc">Generate strong, secure random passwords instantly</p>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container">
+    <div class="tool-card">
+      <div class="password-display">
+        <input type="text" id="passwordOutput" readonly value="P@ssW0rd!Secure">
+        <button class="btn-icon" id="copyBtn" onclick="copyPassword()" title="Copy to clipboard">Copy</button>
+        <button class="btn-icon" onclick="generatePassword()" title="Generate new" style="background:#555">↻</button>
+      </div>
+
+      <div class="strength-bar">
+        <div class="fill" id="strengthFill"></div>
+      </div>
+      <div class="strength-label" id="strengthLabel">Strong</div>
+
+      <div class="options">
+        <div class="option-row">
+          <span class="option-label">Password Length</span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <input type="range" id="lengthSlider" min="4" max="64" value="16" oninput="updateLength()">
+            <span class="len-display" id="lengthDisplay">16</span>
+          </div>
+        </div>
+        <div class="option-row">
+          <span class="option-label">Uppercase (A-Z)</span>
+          <input type="checkbox" id="uppercase" checked>
+        </div>
+        <div class="option-row">
+          <span class="option-label">Lowercase (a-z)</span>
+          <input type="checkbox" id="lowercase" checked>
+        </div>
+        <div class="option-row">
+          <span class="option-label">Numbers (0-9)</span>
+          <input type="checkbox" id="numbers" checked>
+        </div>
+        <div class="option-row">
+          <span class="option-label">Symbols (!@#$%^&amp;*)</span>
+          <input type="checkbox" id="symbols" checked>
+        </div>
+        <div class="option-row">
+          <span class="option-label">Exclude Similar <small>(il1Lo0O)</small></span>
+          <input type="checkbox" id="excludeSimilar">
+        </div>
+      </div>
+
+      <button class="btn-gen" onclick="generatePassword()">Generate Password</button>
+    </div>
+
+    <div class="tips">
+      <h3>Password Tips</h3>
+      <ul>
+        <li>Use at least <strong>12 characters</strong> for a secure password</li>
+        <li>Include a mix of uppercase, lowercase, numbers, and symbols</li>
+        <li>Use a different password for every account</li>
+        <li>Consider using a <strong>password manager</strong> to store passwords securely</li>
+        <li>This generator runs entirely in your browser — nothing is sent to any server</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-links">
+      <a href="/">Tools</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <span>© 2026 ToolsBase</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+function generatePassword() {
+  const len = parseInt(document.getElementById('lengthSlider').value);
+  const upper = document.getElementById('uppercase').checked;
+  const lower = document.getElementById('lowercase').checked;
+  const nums = document.getElementById('numbers').checked;
+  const syms = document.getElementById('symbols').checked;
+  const exclude = document.getElementById('excludeSimilar').checked;
+
+  let chars = '';
+  if (upper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if (lower) chars += 'abcdefghijklmnopqrstuvwxyz';
+  if (nums) chars += '0123456789';
+  if (syms) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+  if (exclude) {
+    chars = chars.replace(/[il1Lo0O]/g, '');
+  }
+
+  if (chars.length === 0) {
+    document.getElementById('passwordOutput').value = 'Select at least one option!';
+    return;
+  }
+
+  // 拒绝采样取随机整数，消除 % 取模带来的分布偏差
+  function randInt(n) {
+    if (n <= 1) return 0;
+    const limit = Math.floor(4294967296 / n) * n; // 4294967296 = 2^32
+    const buf = new Uint32Array(1);
+    let v;
+    do { crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
+    return v % n;
+  }
+
+  // 先为每个被勾选的字符类别各取一个，保证每类至少出现一次；
+  // 剩余位从全集补足，最后整体洗牌以免类别位置可预测。
+  const poolDefs = [];
+  if (upper) poolDefs.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+  if (lower) poolDefs.push('abcdefghijklmnopqrstuvwxyz');
+  if (nums) poolDefs.push('0123456789');
+  if (syms) poolDefs.push('!@#$%^&*()_+-=[]{}|;:,.<>?');
+  const pools = poolDefs
+    .map(function (s) { return exclude ? s.replace(/[il1Lo0O]/g, '') : s; })
+    .filter(function (s) { return s.length > 0; });
+
+  const parts = pools.map(function (s) { return s[randInt(s.length)]; });
+  while (parts.length < len) parts.push(chars[randInt(chars.length)]);
+  for (let i = parts.length - 1; i > 0; i--) {
+    const j = randInt(i + 1);
+    const tmp = parts[i]; parts[i] = parts[j]; parts[j] = tmp;
+  }
+  const password = parts.slice(0, len).join('');
+
+  document.getElementById('passwordOutput').value = password;
+  updateStrength(password, len, upper, lower, nums, syms);
+}
+
+function updateStrength(pwd, len, upper, lower, nums, syms) {
+  const fill = document.getElementById('strengthFill');
+  const label = document.getElementById('strengthLabel');
+  let score = 0;
+
+  // Length scoring
+  if (len >= 8) score += 20;
+  if (len >= 12) score += 10;
+  if (len >= 16) score += 10;
+
+  // Character variety
+  let types = 0;
+  if (upper) types++;
+  if (lower) types++;
+  if (nums) types++;
+  if (syms) types++;
+  score += types * 8;
+
+  // Check actual content for variety
+  if (/[A-Z]/.test(pwd)) score += 5;
+  if (/[a-z]/.test(pwd)) score += 5;
+  if (/[0-9]/.test(pwd)) score += 5;
+  if (/[^A-Za-z0-9]/.test(pwd)) score += 10;
+
+  // Bonus for very long
+  if (len >= 20) score += 10;
+  if (len >= 30) score += 10;
+
+  // Cap and display
+  score = Math.min(100, score);
+
+  fill.style.width = score + '%';
+  if (score < 30) {
+    fill.style.background = '#e53935';
+    label.textContent = 'Weak';
+    label.style.color = '#e53935';
+  } else if (score < 60) {
+    fill.style.background = '#fb8c00';
+    label.textContent = 'Fair';
+    label.style.color = '#fb8c00';
+  } else if (score < 80) {
+    fill.style.background = '#43a047';
+    label.textContent = 'Good';
+    label.style.color = '#43a047';
+  } else {
+    fill.style.background = '#1b5e20';
+    label.textContent = 'Very Strong';
+    label.style.color = '#1b5e20';
+  }
+}
+
+function updateLength() {
+  const val = document.getElementById('lengthSlider').value;
+  document.getElementById('lengthDisplay').textContent = val;
+  generatePassword();
+}
+
+function copyPassword() {
+  const input = document.getElementById('passwordOutput');
+  const btn = document.getElementById('copyBtn');
+
+  if (!input.value || input.value === 'Select at least one option!') return;
+
+  navigator.clipboard.writeText(input.value).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+      toast.classList.remove('show');
+    }, 2000);
+  }).catch(() => {
+    // Fallback
+    input.select();
+    document.execCommand('copy');
+  });
+}
+
+// Generate on load
+generatePassword();
+</script>
+<script>
+/* round57: keep active tree item visible below the sticky brand on load */
+(function(){
+  function revealActive(){
+    var nav=document.querySelector('aside.tree-nav');
+    if(!nav)return;
+    var a=nav.querySelector('a.tn-item.active')||nav.querySelector('a.tn-home.active');
+    if(!a)return;
+    var brand=nav.querySelector('.tn-brand');
+    var reserve=brand?brand.getBoundingClientRect().height+8:10;
+    var aTop=a.offsetTop, aBot=aTop+a.offsetHeight;
+    var top=nav.scrollTop, bot=top+nav.clientHeight;
+    if(aTop<top+reserve || aBot>bot-6){
+      nav.scrollTop=Math.max(0,aTop-reserve-4);
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(revealActive,60);}
+  else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+})();
+</script>
+</body>
+</html>

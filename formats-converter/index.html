@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formats Converter - camelCase / snake_case / kebab-case / PascalCase</title>
+  <meta name="description" content="Convert naming conventions in real-time. Supports camelCase, PascalCase, snake_case, kebab-case and more.">
+  <meta name="keywords" content="camelcase, snakecase, pascalcase, kebabcase, case converter, naming convention">
+  <link rel="canonical" href="https://toolsbase.uk/formats-converter/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+<meta property="og:title" content="Formats Converter - Naming Convention Converter">
+  <meta property="og:description" content="Convert between camelCase, snake_case, PascalCase, kebab-case and more in real-time.">
+  <meta property="og:url" content="https://toolsbase.uk/formats-converter/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+  <style>
+    :root {
+      --tools-red: #185FA5;
+      --tools-dark: #0C447C;
+      --tools-light: #E6F1FB;
+      --bg: #F7F8FA;
+      --bg-card: #FFFFFF;
+      --text: #1e1e1e;
+      --text-light: #5a5a5a;
+      --text-muted: #8a8a8a;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(0,0,0,.07);
+      --shadow-hover: 0 6px 24px rgba(0,0,0,.11);
+      --border-light: #E4E9F0;
+      --nav-bg: var(--bg-card);
+      --nav-border: #eee;
+      --foot-bg: var(--bg-card);
+      --foot-border: #eee;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text); background: var(--bg); line-height: 1.6;
+      min-height: 100vh; display: flex; flex-direction: column;
+      transition: background .3s, color .3s;
+    }
+    a { color: var(--tools-red); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      background: var(--nav-bg); border-bottom: 1px solid var(--nav-border);
+      padding: 14px 0; position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(8px); transition: background .3s;
+    }
+    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-brand { font-size: 20px; font-weight: 800; color: var(--tools-dark); display: flex; align-items: center; gap: 8px; }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a { padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text); transition: all .2s; }
+    .nav-links a:hover { background: var(--tools-light); color: var(--tools-dark); text-decoration: none; }
+    .nav-links a.active { background: var(--tools-red); color: #fff; }
+
+    .hero-compact { padding: 24px 0 12px; text-align: center; }
+    .hero-compact .hero-icon { font-size: 32px; display: inline; }
+    .hero-compact h1 { font-size: 22px; font-weight: 800; color: var(--tools-dark); margin: 0; }
+    .hero-compact .hero-desc { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+    .tool-section { flex: 1; padding: 24px 0; }
+    .tool-card {
+      background: var(--bg-card); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border-light);
+      transition: background .3s, box-shadow .3s;
+    }
+
+    /* Input area */
+    .input-area { margin-bottom: 20px; }
+    .input-area label {
+      font-size: 12px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: .5px; display: block; margin-bottom: 6px;
+    }
+    .input-area textarea {
+      width: 100%; min-height: 120px; resize: vertical;
+      padding: 14px; border: 2px solid var(--border-light); border-radius: 12px;
+      font-size: 15px; font-family: "Inter", system-ui, sans-serif;
+      color: var(--text); background: var(--bg); outline: none;
+      transition: border-color .2s, background .3s;
+    }
+    .input-area textarea:focus { border-color: var(--tools-red); }
+    .input-area textarea::placeholder { color: var(--text-muted); }
+    .input-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 6px; gap: 8px;
+    }
+    .input-footer .info { font-size: 12px; color: var(--text-muted); }
+
+    .btn {
+      border: 1px solid var(--border-light); background: transparent;
+      padding: 5px 14px; border-radius: 8px;
+      font-size: 12px; font-weight: 600; color: var(--text-light);
+      cursor: pointer; transition: all .15s;
+      font-family: inherit;
+    }
+    .btn:hover { background: var(--border-light); color: var(--text); }
+    .btn-group { display: flex; gap: 6px; }
+
+    /* Detected format badge */
+    .detected-badge {
+      display: inline-block;
+      padding: 2px 10px; border-radius: 20px;
+      font-size: 11px; font-weight: 600;
+      background: var(--tools-light); color: var(--tools-dark);
+    }
+
+    /* Format grid */
+    .format-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .format-card {
+      border: 1px solid var(--border-light); border-radius: 12px;
+      padding: 14px; background: var(--bg);
+      transition: background .3s;
+    }
+    .format-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .format-name {
+      font-size: 11px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: .5px;
+    }
+    .format-name .fmt-hint { font-weight: 400; text-transform: none; letter-spacing: 0; }
+    .format-value {
+      font-size: 14px; font-family: "Inter", system-ui, sans-serif;
+      color: var(--text); word-break: break-word;
+      line-height: 1.5; min-height: 1.5em;
+    }
+    .format-value.empty { color: var(--text-muted); font-style: italic; font-family: inherit; font-size: 13px; }
+    .format-copy-btn {
+      background: transparent; border: none;
+      font-size: 15px; color: var(--text-muted);
+      cursor: pointer; padding: 4px 8px; border-radius: 4px;
+      transition: all .15s; line-height: 1;
+    }
+    .format-copy-btn:hover { background: var(--border-light); color: var(--text); }
+
+    /* Copy toast */
+    .copy-toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%);
+      background: #333; color: #fff;
+      padding: 8px 20px; border-radius: 20px;
+      font-size: 13px; z-index: 999;
+      opacity: 0; transition: opacity .3s;
+      pointer-events: none;
+    }
+    .copy-toast.show { opacity: 1; }
+
+    footer {
+      background: var(--foot-bg); border-top: 1px solid var(--foot-border);
+      padding: 24px 0; margin-top: auto; transition: background .3s;
+    }
+    footer .foot-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+    footer .foot-links a { font-size: 15px; color: #3D4852; font-weight: 450; }
+    footer .foot-links a:hover { color: var(--tools-dark); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .format-grid { grid-template-columns: 1fr; }
+      .input-area textarea { min-height: 90px; }
+    }
+      @media (max-width: 640px) {
+      nav .container { flex-direction: column; gap: 8px; }
+      .nav-links { justify-content: center; flex-wrap: wrap; }
+    }
+  
+/* round88: align top menu right edge with the 760px content card (menu was pinned to the 1140px nav container). calc() tracks container width so it stays aligned at any viewport. */
+nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
+
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+</style>
+
+<style>
+/* ToolsBase · scientific aesthetic + Inter typography (2026-11-30) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{--tools-red:#0E7C7B;--tools-dark:#0A5F5E;--tools-light:#E7F2F1;--accent:#0E7C7B;--accent-dark:#0A5F5E;--accent-2:#1D5B8C;--ink:#171717;--body:#171717;--muted:#3D4852;--faint:#6B7785;--bg:#F5F7F9;--bg-card:#FFFFFF;--surface:#FFFFFF;--text:#171717;--text-light:#3D4852;--text-muted:#6B7785;--line:#D8E0E8;--line-soft:#E8EDF2;--chip:#E7F2F1;--radius:8px;--shadow:none;--shadow-hover:none;--mono:ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;position:relative;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-weight:600}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%);z-index:200}
+* { box-shadow: none !important; }
+nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:100;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav .container{max-width:1140px}
+.hero-shell{width:100%}
+.nav-brand{font-size:16px;font-weight:650;color:var(--ink);letter-spacing:-.2px}
+.nav-brand .brand-icon,.nav-brand [class*=icon]{display:none!important}
+.nav-links{gap:24px}
+.nav-links a{font-size:14px;font-weight:500;padding:4px 0;border-radius:0;color:var(--muted);background:transparent!important}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);text-decoration:none;background:transparent!important}
+.container{max-width:1140px}
+.hero-compact{padding:28px 0 18px;text-align:left}
+.hero-compact .hero-inline{justify-content:flex-start;gap:0}
+.hero-compact .hero-icon{display:none!important}
+.hero-compact h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.6px;line-height:1.25;margin:0}
+.hero-compact .hero-desc{font-size:14px;font-weight:400;color:#333;margin-top:8px;line-height:1.6}
+.tool-section{padding:6px 0 34px;flex:1}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;max-width:760px;margin:0}
+.btn-calc,.btn-primary{border-radius:8px;font-weight:600}
+input,select,textarea,button{font-family:inherit}
+label{font-size:14px;font-weight:500;color:#171717}
+footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface)}
+footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+@media(max-width:640px){.container{padding:0 20px}.hero-compact{padding:22px 0 14px}.hero-compact h1{font-size:24px}.tool-card{padding:20px}}
+
+/* round3 typography normalization */
+.result-value,.rl-value,.bmi-number,.big-time,.ctm,.hex-preview,.secs,.tenths,.input-operator,.badge-icon,.result-number,.calc-result{font-weight:600!important}
+html,body{height:auto}
+body{min-height:100vh;display:flex;flex-direction:column}
+.tool-section{flex:1 0 auto}
+footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!important}
+</style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Formats Converter",
+    "description": "Convert between camelCase, snake_case, PascalCase, kebab-case and more in real-time.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All"
+  }
+  </script>
+
+<style>
+/* round4 bright theme + tree nav */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+body{background:#FFFFFF!important}
+.clock-card{background:#FFFFFF!important}
+.clock-card.nt{background:#1a1a2e!important}
+.region-header,.group-head{background:#EAF6F4!important}
+textarea.editor-textarea,.line-gutter .ln{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+
+/* ---- tree nav ---- */
+aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+aside.tree-nav::-webkit-scrollbar{width:6px}
+aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+/* brand lives in the tree rail now: hide the duplicate in the top bar */
+body.has-tree nav .nav-brand{display:none!important}
+aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+aside.tree-nav details{border:none;margin:0}
+aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+aside.tree-nav summary::-webkit-details-marker{display:none}
+aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+body.has-tree{padding-left:230px}
+@media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+</style>
+<script>
+(function(){
+  var TREE=[
+    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+    ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+  ];
+  function build(){
+    if(document.querySelector('aside.tree-nav'))return;
+    var h='<aside class="tree-nav">';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt=""><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<a class="tn-home" href="/">All tools</a>';
+    for(var i=0;i<TREE.length;i++){
+      h+='<details open><summary>'+TREE[i][0]+'</summary>';
+      var items=TREE[i][1];
+      for(var j=0;j<items.length;j++){
+        h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>';
+      }
+      h+='</details>';
+    }
+    h+='</aside>';
+    document.body.insertAdjacentHTML('afterbegin',h);
+    document.body.classList.add('has-tree');
+    var cur=location.pathname.replace(/index\.html$/,'');
+    var home=document.querySelector('aside.tree-nav a.tn-home');
+    if(home&&(cur==='/'||cur===''))home.classList.add('active');
+    var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+    for(var k=0;k<links.length;k++){
+      var href=links[k].getAttribute('href');
+      if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+        links[k].classList.add('active');
+        var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+  else build();
+})();
+</script>
+<style>
+/* round7 unified inner scale */
+/* shared scale tokens */
+:root{--u-pad:28px;--u-label:14px;--u-result:30px;--u-result-hi:32px;--u-gap:16px}
+
+/* 1) Consistent card padding + width on the primary tool card only.
+      We do NOT force width here (pages already converge at ~693px measured);
+      only normalize padding so content rhythm matches. */
+.tool-section .container>.tool-card{padding:var(--u-pad)!important;box-sizing:border-box}
+
+/* 2) Labels: one size, one weight across every tool page. */
+.tool-card label,
+.tool-card .input-label,
+.tool-card .field-label,
+.tool-card .form-label,
+.tool-card .input-field label,
+.tool-card .input-group label{
+  font-size:var(--u-label)!important;font-weight:600!important;
+  color:#171717!important;line-height:1.45!important;margin-bottom:7px!important
+}
+
+/* 3) Headline result numbers: collapse the 26~56px spread to one scale.
+      Covers BMI / tip / percentage / loan and the generic result classes. */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-total,
+.tool-card .result-value,
+.tool-card .result-number,
+.tool-card .big-result,
+.tool-card .calc-result-value,
+.tool-card .result-item .result-value{
+  font-size:var(--u-result)!important;font-weight:600!important;line-height:1.15!important
+}
+/* the ONE hero number per page gets a slightly bigger size */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-row.highlight .result-total,
+.tool-card .result-item.highlight .result-value,
+.tool-card .result-total#totalPerPerson{
+  font-size:var(--u-result-hi)!important
+}
+
+/* 4) Result sub-labels / categories consistent. */
+.tool-card .bmi-category,
+.tool-card .result-label,
+.tool-card .rl-label{font-size:15px!important;font-weight:600!important}
+
+/* 5) BMI page: balance top vs bottom, align info-box to card width. */
+.tool-card .unit-toggle{margin-bottom:20px!important;padding:4px}
+.tool-card .unit-toggle button{min-height:40px;font-size:14px}
+.tool-card .input-row{margin-bottom:var(--u-gap)!important}
+.tool-card .result-card{margin-top:20px!important;padding-top:20px!important;border-top:1px solid var(--line-soft)}
+.tool-card .bmi-category{margin:8px 0!important}
+.tool-card .bmi-range{font-size:13px!important}
+/* info-box: same width as the card, left aligned, same padding/font scale */
+.info-box{
+  width:100%!important;max-width:760px!important;margin:18px 0 0!important;
+  padding:var(--u-pad)!important;text-align:left!important;
+  box-sizing:border-box;border:1px solid var(--line)!important;
+  border-radius:8px!important;background:var(--surface)!important
+}
+.info-box h3{font-size:16px!important;font-weight:600!important;margin:0 0 14px!important}
+.info-box table,.info-box th,.info-box td{font-size:14px!important}
+.info-box th,.info-box td{padding:9px 12px!important}
+.info-box .note{font-size:13px!important;margin-top:14px!important}
+</style>
+<style>
+/* round20: kill refresh horizontal shift - padding applied at parse time, not after JS DCL */
+html.tree-ready body{padding-left:230px}
+@media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+</style>
+<script>document.documentElement.classList.add('tree-ready');</script>
+<style>
+/* round20b: reserve scrollbar gutter to stop 15px width jump on refresh */
+html{scrollbar-gutter:stable}
+</style>
+
+<style>
+/* round22: pin footer to viewport bottom - immune to reflow + no fade flicker */
+footer,.site-footer{position:fixed!important;right:0;bottom:0;margin:0!important;z-index:80;opacity:1!important;left:0}
+html.tree-ready footer{left:230px}
+@media(max-width:980px){html.tree-ready footer{left:0!important}}
+body{padding-bottom:84px!important}
+</style>
+<style>
+/* round53: formats converter type + mono */
+/* 1) format values are code identifiers -> monospace (exclude .empty placeholder text) */
+.tool-card .format-value:not(.empty){font-family:var(--mono)!important;font-size:14px!important;letter-spacing:.1px!important}
+/* 2) type scale: names / hints / badge / count / buttons */
+.tool-card .format-name{font-size:12.5px!important;font-weight:600!important}
+.tool-card .format-name .fmt-hint{font-size:12px!important;font-weight:450!important}
+.tool-card .detected-badge{font-size:12px!important;font-weight:600!important}
+.tool-card .input-footer .info{font-size:13.5px!important}
+.tool-card .btn{font-size:13.5px!important;font-weight:600!important}
+/* round54: copy button hover -> theme teal solid + white text */
+.tool-card .format-copy-btn:hover{background:var(--tools-red)!important;color:#fff!important}
+/* round55: clear button hover -> same theme teal solid + white text */
+.tool-card .btn:hover{background:var(--tools-red)!important;color:#fff!important;border-color:var(--tools-red)!important}
+/* round56: format names -> theme teal; keep the hint muted as secondary text */
+.tool-card .format-name{color:var(--tools-red)!important}
+.tool-card .format-name .fmt-hint{color:var(--text-muted)!important}
+</style>
+<style>
+/* round57: sticky brand + reveal active tree item */
+aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+ </style>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta name="theme-color" content="#0E7C7B"></head>
+<body>
+  <nav>
+    <div class="container">
+        <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22"> ToolsBase</a>
+        <div class="nav-links">
+            <a href="/">Tools</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </div>
+</nav>
+
+  <div class="hero-compact">
+    <div class="container">
+      <h1>Formats Converter</h1>
+      <p class="hero-desc">Convert naming conventions in real-time — camelCase, PascalCase, snake_case, kebab-case & more.</p>
+    </div>
+  </div>
+
+  <div class="tool-section">
+    <div class="container">
+      <div class="tool-card">
+        <div class="input-area">
+          <label for="inputText">Input</label>
+          <textarea id="inputText" placeholder="Type a word or phrase, e.g. hello world or myVariableName..." spellcheck="false"></textarea>
+          <div class="input-footer">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="detected-badge" id="detectedBadge" style="display:none"></span>
+              <span class="info" id="inputInfo">0 chars</span>
+            </div>
+            <div class="btn-group">
+              <button class="btn" id="clearBtn">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="format-grid" id="formatGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="copyToast" class="copy-toast"> Copied!</div>
+
+  <footer>
+    <div class="container">
+        <div class="foot-links">
+            <a href="/">Tools</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+            <span>© 2026 ToolsBase</span>
+        </div>
+    </div>
+</footer>
+
+  <script>
+    // ── Format definitions ──
+    var FORMATS = [
+      { id: 'camelCase',     label: 'camelCase',       hint: 'first word lowercase' },
+      { id: 'PascalCase',    label: 'PascalCase',      hint: 'every word capitalized' },
+      { id: 'snake_case',    label: 'snake_case',      hint: 'underscore separated' },
+      { id: 'SCREAMING_SNAKE', label: 'SCREAMING_SNAKE', hint: 'all caps underscored' },
+      { id: 'kebab-case',    label: 'kebab-case',      hint: 'hyphen separated' },
+      { id: 'Train-Case',    label: 'Train-Case',      hint: 'capitalized + hyphen' },
+      { id: 'dot.case',      label: 'dot.case',        hint: 'dot separated' },
+      { id: 'no case',       label: 'no case',         hint: 'plain lowercase' },
+    ];
+
+    // ── Core: split any input into words ──
+    function splitWords(str) {
+      if (!str || !str.trim()) return [];
+      var s = str.trim();
+      // Replace separators: -, _, ., /, \, space, tab, comma
+      s = s.replace(/[-_.\/\\,\t]+/g, ' ');
+      // Split on case boundaries: camelCase & PascalCase
+      s = s.replace(/([a-z])([A-Z])/g, '$1 $2');
+      s = s.replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');
+      return s.split(/\s+/).filter(function(w) { return w.length > 0; }).map(function(w) {
+        return w.toLowerCase();
+      });
+    }
+
+    // ── Detect input format ──
+    function detectFormat(str) {
+      if (!str || !str.trim()) return null;
+      if (/^[a-z][a-zA-Z0-9]*$/.test(str) && /[A-Z]/.test(str)) return 'camelCase';
+      if (/^[A-Z][a-zA-Z0-9]*$/.test(str) && /[a-z]/.test(str)) return 'PascalCase';
+      if (/^[a-z][a-z0-9]*(_[a-z0-9]+)+$/.test(str)) return 'snake_case';
+      if (/^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$/.test(str)) return 'SCREAMING_SNAKE';
+      if (/^[a-z][a-z0-9]*(-[a-z0-9]+)+$/.test(str)) return 'kebab-case';
+      if (/^[A-Z][a-z0-9]*(-[A-Z][a-z0-9]*)+$/.test(str)) return 'Train-Case';
+      if (/^[a-z][a-z0-9]*(\.[a-z0-9]+)+$/.test(str)) return 'dot.case';
+      if (/^[a-zA-Z0-9]+$/.test(str)) return 'single word';
+      return null;
+    }
+
+    // ── Format converters ──
+    function toCamelCase(words) {
+      if (!words || !words.length) return '';
+      var r = words[0];
+      for (var i = 1; i < words.length; i++) {
+        r += words[i].charAt(0).toUpperCase() + words[i].substring(1);
+      }
+      return r;
+    }
+
+    function toPascalCase(words) {
+      if (!words || !words.length) return '';
+      var r = '';
+      for (var i = 0; i < words.length; i++) {
+        r += words[i].charAt(0).toUpperCase() + words[i].substring(1);
+      }
+      return r;
+    }
+
+    function toSnakeCase(words) {
+      if (!words || !words.length) return '';
+      return words.join('_');
+    }
+
+    function toScreamingSnake(words) {
+      if (!words || !words.length) return '';
+      return words.map(function(w) { return w.toUpperCase(); }).join('_');
+    }
+
+    function toKebabCase(words) {
+      if (!words || !words.length) return '';
+      return words.join('-');
+    }
+
+    function toTrainCase(words) {
+      if (!words || !words.length) return '';
+      return words.map(function(w) { return w.charAt(0).toUpperCase() + w.substring(1); }).join('-');
+    }
+
+    function toDotCase(words) {
+      if (!words || !words.length) return '';
+      return words.join('.');
+    }
+
+    function toNoCase(words) {
+      if (!words || !words.length) return '';
+      return words.join(' ');
+    }
+
+    var CONVERTERS = {
+      'camelCase': toCamelCase,
+      'PascalCase': toPascalCase,
+      'snake_case': toSnakeCase,
+      'SCREAMING_SNAKE': toScreamingSnake,
+      'kebab-case': toKebabCase,
+      'Train-Case': toTrainCase,
+      'dot.case': toDotCase,
+      'no case': toNoCase,
+    };
+
+    // ── DOM refs ──
+    var inputText = document.getElementById('inputText');
+    var formatGrid = document.getElementById('formatGrid');
+    var inputInfo = document.getElementById('inputInfo');
+    var detectedBadge = document.getElementById('detectedBadge');
+    var clearBtn = document.getElementById('clearBtn');
+    var copyToast = document.getElementById('copyToast');
+
+    // ── Build format cards ──
+    var cardEls = {};
+    function buildGrid() {
+      formatGrid.innerHTML = '';
+      FORMATS.forEach(function(fmt) {
+        var card = document.createElement('div');
+        card.className = 'format-card';
+        card.innerHTML =
+          '<div class="format-header">' +
+            '<span class="format-name">' + fmt.label + ' <span class="fmt-hint">· ' + fmt.hint + '</span></span>' +
+            '<button class="format-copy-btn" data-format="' + fmt.id + '" title="Copy ' + fmt.label + '">Copy</button>' +
+          '</div>' +
+          '<div class="format-value empty" data-value-for="' + fmt.id + '">' +
+            'Type something to convert' +
+          '</div>';
+        formatGrid.appendChild(card);
+      });
+    }
+    buildGrid();
+
+    // ── Convert ──
+    function convert() {
+      var val = inputText.value;
+      inputInfo.textContent = val.length + ' chars';
+
+      if (!val) {
+        var els = formatGrid.querySelectorAll('.format-value');
+        for (var i = 0; i < els.length; i++) {
+          els[i].textContent = 'Type something to convert';
+          els[i].className = 'format-value empty';
+        }
+        detectedBadge.style.display = 'none';
+        return;
+      }
+
+      var words = splitWords(val);
+      var detected = detectFormat(val);
+
+      // Show detected badge
+      if (detected) {
+        detectedBadge.textContent = detected;
+        detectedBadge.style.display = 'inline';
+      } else {
+        detectedBadge.style.display = 'none';
+      }
+
+      // Convert to each format
+      FORMATS.forEach(function(fmt) {
+        var el = formatGrid.querySelector('[data-value-for="' + fmt.id + '"]');
+        if (words.length > 0) {
+          var result = CONVERTERS[fmt.id](words);
+          el.textContent = result;
+          el.className = 'format-value';
+        } else {
+          el.textContent = '—';
+          el.className = 'format-value empty';
+        }
+      });
+    }
+
+    // ── Events ──
+    inputText.addEventListener('input', convert);
+
+    clearBtn.addEventListener('click', function() {
+      inputText.value = '';
+      inputText.focus();
+      convert();
+    });
+
+    // Copy via event delegation
+    formatGrid.addEventListener('click', function(e) {
+      var btn = e.target.closest('.format-copy-btn');
+      if (!btn) return;
+      var fmtId = btn.getAttribute('data-format');
+      var valEl = formatGrid.querySelector('[data-value-for="' + fmtId + '"]');
+      if (!valEl || valEl.classList.contains('empty')) {
+        showToast('Nothing to copy');
+        return;
+      }
+      var text = valEl.textContent;
+      navigator.clipboard.writeText(text).then(function() {
+        showToast('Copied ' + fmtId + '!');
+      }).catch(function() {
+        showToast('Copy failed');
+      });
+    });
+
+    // ── Toast ──
+    function showToast(text) {
+      copyToast.textContent = text;
+      copyToast.classList.add('show');
+      clearTimeout(copyToast._hide);
+      copyToast._hide = setTimeout(function() { copyToast.classList.remove('show'); }, 1500);
+    }
+
+  </script>
+<script>
+/* round57: keep active tree item visible below the sticky brand on load */
+(function(){
+  function revealActive(){
+    var nav=document.querySelector('aside.tree-nav');
+    if(!nav)return;
+    var a=nav.querySelector('a.tn-item.active')||nav.querySelector('a.tn-home.active');
+    if(!a)return;
+    var brand=nav.querySelector('.tn-brand');
+    var reserve=brand?brand.getBoundingClientRect().height+8:10;
+    var aTop=a.offsetTop, aBot=aTop+a.offsetHeight;
+    var top=nav.scrollTop, bot=top+nav.clientHeight;
+    if(aTop<top+reserve || aBot>bot-6){
+      nav.scrollTop=Math.max(0,aTop-reserve-4);
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(revealActive,60);}
+  else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+})();
+</script>
+</body>
+</html>

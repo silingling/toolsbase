@@ -1,0 +1,11 @@
+# Redirect scan paths to root (410 handled by middleware)
+/.env*  /  404
+/wp-admin*  /  404
+/xmlrpc*  /  404
+/.git*  /  404
+/backup*  /  404
+/sql*  /  404
+/admin*  /  404
+/manager*  /  404
+/cgi-bin*  /  404
+/vendor*  /  404

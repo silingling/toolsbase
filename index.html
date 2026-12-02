@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>ToolsBase — Free Online Tools &amp; Calculators</title>
+<meta name="description" content="25 free online tools: calculators, converters, color picker, QR code generator, regex tester, text diff and more. All tools run locally in your browser — no sign-up required.">
+<link rel="canonical" href="https://toolsbase.uk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolsBase">
+<meta property="og:title" content="ToolsBase — Free Online Tools &amp; Calculators">
+<meta property="og:description" content="25 free online tools that run right in your browser — calculators, converters, developer tools and more.">
+<meta property="og:url" content="https://toolsbase.uk/">
+<meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ToolsBase — Free Online Tools &amp; Calculators">
+<meta name="twitter:description" content="25 free online tools that run right in your browser — calculators, converters, developer tools and more.">
+
+<style>
+/* ToolsBase · scientific aesthetic (2026-11-30) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{
+  --ink:#171717; --body:#171717; --muted:#3D4852; --faint:#6B7785;
+  --accent:#0E7C7B; --accent-dark:#0A5F5E; --accent-2:#1D5B8C;
+  --bg:#F5F7F9; --surface:#FFFFFF; --line:#D8E0E8; --line-soft:#E8EDF2;
+  --chip:#E7F2F1; --mono:ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace;
+  --g-calc:#0E7C7B; --g-conv:#1D5B8C; --g-creative:#7B5492; --g-text:#A56A17; --g-dev:#2F6B5B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-weight:600}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:none;color:var(--accent-dark)}
+.container{max-width:1140px;margin:0 auto;padding:0 32px}
+
+/* top accent rule */
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%)}
+
+nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0}
+nav .container{display:flex;align-items:center;gap:14px}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-.2px}
+.nav-brand:hover{color:var(--ink)}
+.logo{width:26px;height:26px;border-radius:6px;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;letter-spacing:0}
+.nav-links{display:flex;gap:24px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{font-size:15px;font-weight:500;color:var(--muted)}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+
+.hero{padding:30px 0 20px}
+.hero h1{font-size:32px;font-weight:700;color:var(--ink);letter-spacing:-1px;line-height:1.2;margin-bottom:10px}
+.hero p{font-size:16px;color:#3D4852;max-width:820px;line-height:1.6}
+.hero .assure{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:14px}
+.hero .assure span{font-size:14px;color:#3D4852;display:inline-flex;align-items:center;gap:7px}
+.hero .assure span b{font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--accent);width:17px;height:17px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+#toolSearch{width:100%;max-width:560px;margin-top:18px;padding:11px 15px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font-size:15px;font-family:inherit}
+#toolSearch::placeholder{color:var(--faint)}
+#toolSearch:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,124,123,.12)}
+
+main{flex:1;width:100%;padding-bottom:28px}
+.group{margin-top:18px;--gc:var(--accent);background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gc);border-radius:8px;padding:14px 20px 10px}
+.group[data-group="calc"]{--gc:var(--g-calc)}
+.group[data-group="conv"]{--gc:var(--g-conv)}
+.group[data-group="creative"]{--gc:var(--g-creative)}
+.group[data-group="text"]{--gc:var(--g-text)}
+.group[data-group="dev"]{--gc:var(--g-dev)}
+.group-head{display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line-soft);padding:0 0 8px;margin-bottom:6px}
+.group-head .num{font-size:16px;font-weight:700;color:#fff;background:var(--gc);padding:4px 11px;border-radius:5px;letter-spacing:.2px;font-variant-numeric:tabular-nums}
+.group-head h2{font-size:18px;font-weight:600;color:var(--ink);letter-spacing:-.2px}
+.group-head .count{margin-left:auto;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:.2px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:38px}
+.tool-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 2px;border-bottom:1px solid var(--line-soft)}
+.tool-row:last-child{border-bottom:none}
+.tool-row .name{font-size:16px;font-weight:600;color:#171717}
+.tool-row .name:hover{color:var(--gc)}
+.tool-row .desc{font-size:15px;font-weight:400;color:#333;text-align:right;white-space:nowrap}
+.empty{padding:24px 0;font-size:14px;color:var(--muted)}
+
+.secondary{padding:20px 0;border-top:1px solid var(--line)}
+.secondary h2{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:12px;letter-spacing:-.2px}
+.pop-list{display:flex;flex-wrap:wrap;gap:8px 20px}
+.pop-list a{font-size:15px;color:#3D4852}
+.pop-list a:hover{color:var(--accent)}
+.use-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.use-card h3{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.use-card p{font-size:15px;color:#3D4852;line-height:1.6}
+.faq details{padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.faq summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--ink)}
+.faq details p{margin-top:7px;font-size:15px;color:#3D4852;line-height:1.6}
+
+footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface)}
+.foot-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 22px}
+.foot-links a,.foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+.foot-links a:hover{color:var(--accent)}
+
+@media(max-width:760px){.grid{grid-template-columns:1fr;column-gap:0}.use-grid{grid-template-columns:1fr;gap:16px}}
+@media(max-width:640px){nav .container{flex-wrap:wrap}.nav-links{margin-left:0;gap:16px}.hero{padding:24px 0 16px}.hero h1{font-size:28px;letter-spacing:-.9px}.hero .assure{gap:6px 16px}.container{padding:0 20px}.group{padding:13px 16px 9px}.tool-row .desc{white-space:normal}}
+
+
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://toolsbase.uk/#organization",
+      "name": "ToolsBase",
+      "url": "https://toolsbase.uk",
+      "email": "hello@toolsbase.uk",
+      "slogan": "Simple Tools. Everyday Solutions.",
+      "description": "Free online tools for everyone."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://toolsbase.uk/#website",
+      "url": "https://toolsbase.uk/",
+      "name": "ToolsBase",
+      "description": "25 free online tools across calculators, converters, creative, text and developer tools.",
+      "publisher": { "@id": "https://toolsbase.uk/#organization" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ItemList",
+      "name": "Free Online Tools",
+      "numberOfItems": 25,
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"item":{"@type":"WebApplication","name":"BMI Calculator","url":"https://toolsbase.uk/bmi-calculator/"}},
+        {"@type":"ListItem","position":2,"item":{"@type":"WebApplication","name":"Tip Calculator","url":"https://toolsbase.uk/tip-calculator/"}},
+        {"@type":"ListItem","position":3,"item":{"@type":"WebApplication","name":"Percentage Calculator","url":"https://toolsbase.uk/percentage-calculator/"}},
+        {"@type":"ListItem","position":4,"item":{"@type":"WebApplication","name":"Loan Calculator","url":"https://toolsbase.uk/loan-calculator/"}},
+        {"@type":"ListItem","position":5,"item":{"@type":"WebApplication","name":"Age & Date Calculator","url":"https://toolsbase.uk/age-calculator/"}},
+        {"@type":"ListItem","position":6,"item":{"@type":"WebApplication","name":"CRC Calculator","url":"https://toolsbase.uk/crc-calculator/"}},
+        {"@type":"ListItem","position":7,"item":{"@type":"WebApplication","name":"Hash Calculator","url":"https://toolsbase.uk/file-hash/"}},
+        {"@type":"ListItem","position":8,"item":{"@type":"WebApplication","name":"Unit Converter","url":"https://toolsbase.uk/unit-converter/"}},
+        {"@type":"ListItem","position":9,"item":{"@type":"WebApplication","name":"Time Zone Converter","url":"https://toolsbase.uk/timezone-converter/"}},
+        {"@type":"ListItem","position":10,"item":{"@type":"WebApplication","name":"Number Base Converter","url":"https://toolsbase.uk/number-base/"}},
+        {"@type":"ListItem","position":11,"item":{"@type":"WebApplication","name":"Color Picker","url":"https://toolsbase.uk/color-picker/"}},
+        {"@type":"ListItem","position":12,"item":{"@type":"WebApplication","name":"Password Generator","url":"https://toolsbase.uk/password-generator/"}},
+        {"@type":"ListItem","position":13,"item":{"@type":"WebApplication","name":"JSON CSV YAML Converter","url":"https://toolsbase.uk/json-csv-yaml/"}},
+        {"@type":"ListItem","position":14,"item":{"@type":"WebApplication","name":"Random Picker","url":"https://toolsbase.uk/random-picker/"}},
+        {"@type":"ListItem","position":15,"item":{"@type":"WebApplication","name":"QR Code Generator","url":"https://toolsbase.uk/qr-code-generator/"}},
+        {"@type":"ListItem","position":16,"item":{"@type":"WebApplication","name":"Word Counter","url":"https://toolsbase.uk/word-counter/"}},
+        {"@type":"ListItem","position":17,"item":{"@type":"WebApplication","name":"UUID Generator","url":"https://toolsbase.uk/uuid-generator/"}},
+        {"@type":"ListItem","position":18,"item":{"@type":"WebApplication","name":"Countdown Timer","url":"https://toolsbase.uk/countdown-timer/"}},
+        {"@type":"ListItem","position":19,"item":{"@type":"WebApplication","name":"Regex Tester","url":"https://toolsbase.uk/regex-tester/"}},
+        {"@type":"ListItem","position":20,"item":{"@type":"WebApplication","name":"Base64 Encoder Decoder","url":"https://toolsbase.uk/base64-converter/"}},
+        {"@type":"ListItem","position":21,"item":{"@type":"WebApplication","name":"Formats Converter","url":"https://toolsbase.uk/formats-converter/"}},
+        {"@type":"ListItem","position":22,"item":{"@type":"WebApplication","name":"HTML Markdown Converter","url":"https://toolsbase.uk/html-markdown-converter/"}},
+        {"@type":"ListItem","position":23,"item":{"@type":"WebApplication","name":"Text Diff","url":"https://toolsbase.uk/text-diff/"}},
+        {"@type":"ListItem","position":24,"item":{"@type":"WebApplication","name":"Line Sorter","url":"https://toolsbase.uk/line-sorter/"}},
+        {"@type":"ListItem","position":25,"item":{"@type":"WebApplication","name":"JSON Viewer & Formatter","url":"https://toolsbase.uk/json-viewer/"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* round4 bright theme + tree nav */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+body:not(.dark){background:#FFFFFF!important}
+.clock-card{background:#FFFFFF!important}
+.clock-card.nt{background:#1a1a2e!important}
+.region-header,.group-head{background:#EAF6F4!important}
+textarea.editor-textarea,.line-gutter .ln{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+
+/* ---- tree nav ---- */
+aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+aside.tree-nav::-webkit-scrollbar{width:6px}
+aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+/* brand lives in the tree rail now: hide the duplicate in the top bar */
+body.has-tree nav .nav-brand{display:none!important}
+aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+aside.tree-nav details{border:none;margin:0}
+aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+aside.tree-nav summary::-webkit-details-marker{display:none}
+aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+body.has-tree{padding-left:230px}
+@media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+</style>
+<script>
+(function(){
+  var TREE=[
+    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+    ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+  ];
+  function build(){
+    if(document.querySelector('aside.tree-nav'))return;
+    var h='<aside class="tree-nav">';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt=""><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<a class="tn-home" href="/">All tools</a>';
+    for(var i=0;i<TREE.length;i++){
+      h+='<details open><summary>'+TREE[i][0]+'</summary>';
+      var items=TREE[i][1];
+      for(var j=0;j<items.length;j++){
+        h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>';
+      }
+      h+='</details>';
+    }
+    h+='</aside>';
+    document.body.insertAdjacentHTML('afterbegin',h);
+    document.body.classList.add('has-tree');
+    var cur=location.pathname.replace(/index\.html$/,'');
+    var home=document.querySelector('aside.tree-nav a.tn-home');
+    if(home&&(cur==='/'||cur===''))home.classList.add('active');
+    var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+    for(var k=0;k<links.length;k++){
+      var href=links[k].getAttribute('href');
+      if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+        links[k].classList.add('active');
+        var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+  else build();
+})();
+</script>
+<style>
+/* round20: kill refresh horizontal shift - padding applied at parse time, not after JS DCL */
+html.tree-ready body{padding-left:230px}
+@media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+</style>
+<script>document.documentElement.classList.add('tree-ready');</script>
+<style>
+/* round20b: reserve scrollbar gutter to stop 15px width jump on refresh */
+html{scrollbar-gutter:stable}
+</style>
+<style>
+/* round57: sticky brand + reveal active tree item */
+aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+</style>
+<style>
+/* round64: align section dividers to content width (was full-bleed 1255px, overhanging ~90px each side) */
+html.tree-ready section.secondary{border-top:none!important}
+html.tree-ready section.secondary>.container{position:relative}
+html.tree-ready section.secondary>.container::before{content:"";position:absolute;left:32px;right:32px;top:-20px;height:1px;background:var(--line)}
+/* round78: drop the section divider 8px below the last card border (was exactly overlapping at top:-20px) */
+html.tree-ready section.secondary>.container::before{top:-12px!important}
+
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+/* round110: FAQ question text one step larger (15px -> 16px, matching body/hero/tool names) */
+.faq summary{font-size:16px!important}
+ </style>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta name="theme-color" content="#0E7C7B"></head>
+<body>
+<nav>
+  <div class="container">
+    <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22"> ToolsBase</a>
+    <div class="nav-links">
+      <a href="/" class="active">Tools</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero"><div class="container">
+  <h1>Simple Tools. Everyday Solutions.</h1>
+  <p>Free online tools for everyone. Fast, private utilities for calculations, conversions, text and development work. No account.</p>
+  <div class="assure">
+    <span><b>✓</b> Runs in your browser</span>
+    <span><b>✓</b> No account needed</span>
+    <span><b>✓</b> Always free to use</span>
+  </div>
+  <input id="toolSearch" type="search" placeholder="Search 25 tools — try loan, regex, QR" aria-label="Search tools">
+</div></header>
+
+<main class="container">
+  <div id="emptyState" class="empty" style="display:none">No tools match that search.</div>
+
+  <section class="group" data-group="calc">
+    <div class="group-head"><span class="num">01</span><h2>Calculators</h2><span class="count">07 TOOLS</span></div>
+    <div class="grid">
+      <div class="tool-row" data-name="bmi calculator" data-desc="height weight body mass category"><a class="name" href="/bmi-calculator/">BMI calculator</a><span class="desc">Height, weight and BMI category</span></div>
+      <div class="tool-row" data-name="tip calculator" data-desc="bill split gratuity"><a class="name" href="/tip-calculator/">Tip calculator</a><span class="desc">Split bills, tips and per-person totals</span></div>
+      <div class="tool-row" data-name="percentage calculator" data-desc="percent change difference"><a class="name" href="/percentage-calculator/">Percentage calculator</a><span class="desc">Percent, change and difference</span></div>
+      <div class="tool-row" data-name="loan calculator" data-desc="mortgage payment interest"><a class="name" href="/loan-calculator/">Loan calculator</a><span class="desc">Monthly payments and total interest</span></div>
+      <div class="tool-row" data-name="age date calculator" data-desc="birthday interval days"><a class="name" href="/age-calculator/">Age &amp; date calculator</a><span class="desc">Exact age or interval between dates</span></div>
+      <div class="tool-row" data-name="crc calculator" data-desc="crc8 crc16 crc32 crc64 modbus checksum"><a class="name" href="/crc-calculator/">CRC calculator</a><span class="desc">CRC-8/16/32/64, CAN &amp; Modbus checksums</span></div>
+      <div class="tool-row" data-name="hash calculator" data-desc="sha256 sha1 sha384 sha512 md5 ripemd160 ed2k crc32 checksum verify duplicate hex data"><a class="name" href="/file-hash/">Hash calculator</a><span class="desc">SHA / MD5 / RIPEMD / ED2K / CRC-32 for files &amp; data</span></div>
+    </div>
+  </section>
+
+  <section class="group" data-group="conv">
+    <div class="group-head"><span class="num">02</span><h2>Converters</h2><span class="count">03 TOOLS</span></div>
+    <div class="grid">
+      <div class="tool-row" data-name="unit converter" data-desc="length weight temperature area volume"><a class="name" href="/unit-converter/">Unit converter</a><span class="desc">Length, weight, temperature and more</span></div>
+      <div class="tool-row" data-name="time zone converter" data-desc="meeting local time"><a class="name" href="/timezone-converter/">Time zone converter</a><span class="desc">Plan meetings across regions</span></div>
+      <div class="tool-row" data-name="number base converter" data-desc="binary octal decimal hex"><a class="name" href="/number-base/">Number base converter</a><span class="desc">Binary, octal, decimal and hex</span></div>
+    </div>
+  </section>
+
+  <section class="group" data-group="creative">
+    <div class="group-head"><span class="num">03</span><h2>Creative</h2><span class="count">05 TOOLS</span></div>
+    <div class="grid">
+      <div class="tool-row" data-name="color picker" data-desc="hex rgb hsl palette"><a class="name" href="/color-picker/">Color picker</a><span class="desc">HEX, RGB and HSL values</span></div>
+      <div class="tool-row" data-name="password generator" data-desc="strong random secure"><a class="name" href="/password-generator/">Password generator</a><span class="desc">Strong random passwords</span></div>
+      <div class="tool-row" data-name="json csv yaml converter" data-desc="data format convert"><a class="name" href="/json-csv-yaml/">JSON ↔ CSV ↔ YAML</a><span class="desc">Convert between data formats</span></div>
+      <div class="tool-row" data-name="random picker" data-desc="draw wheel choice"><a class="name" href="/random-picker/">Random picker</a><span class="desc">Draw randomly from a list</span></div>
+      <div class="tool-row" data-name="qr code generator" data-desc="scan url download png"><a class="name" href="/qr-code-generator/">QR code generator</a><span class="desc">Create and download QR codes</span></div>
+    </div>
+  </section>
+
+  <section class="group" data-group="text">
+    <div class="group-head"><span class="num">04</span><h2>Text</h2><span class="count">03 TOOLS</span></div>
+    <div class="grid">
+      <div class="tool-row" data-name="word counter" data-desc="characters sentences reading"><a class="name" href="/word-counter/">Word counter</a><span class="desc">Words, characters and sentences</span></div>
+      <div class="tool-row" data-name="uuid generator" data-desc="v4 identifier batch"><a class="name" href="/uuid-generator/">UUID generator</a><span class="desc">Random UUID v4 identifiers</span></div>
+      <div class="tool-row" data-name="countdown timer" data-desc="stopwatch lap presets"><a class="name" href="/countdown-timer/">Countdown timer</a><span class="desc">Timer and stopwatch with presets</span></div>
+    </div>
+  </section>
+
+  <section class="group" data-group="dev">
+    <div class="group-head"><span class="num">05</span><h2>Developer</h2><span class="count">07 TOOLS</span></div>
+    <div class="grid">
+      <div class="tool-row" data-name="regex tester" data-desc="regular expression match groups"><a class="name" href="/regex-tester/">Regex tester</a><span class="desc">Live match highlighting and groups</span></div>
+      <div class="tool-row" data-name="base64 encoder decoder" data-desc="utf8 text encode decode"><a class="name" href="/base64-converter/">Base64 encoder / decoder</a><span class="desc">UTF-8 encode and decode</span></div>
+      <div class="tool-row" data-name="formats converter" data-desc="camelcase snakecase kebabcase pascal"><a class="name" href="/formats-converter/">Formats converter</a><span class="desc">camelCase, snake_case, kebab-case</span></div>
+      <div class="tool-row" data-name="html markdown converter" data-desc="markup convert"><a class="name" href="/html-markdown-converter/">HTML ↔ Markdown</a><span class="desc">Convert in both directions</span></div>
+      <div class="tool-row" data-name="text diff" data-desc="compare changes highlight"><a class="name" href="/text-diff/">Text diff</a><span class="desc">Compare two pieces of text</span></div>
+      <div class="tool-row" data-name="line sorter" data-desc="sort deduplicate shuffle"><a class="name" href="/line-sorter/">Line sorter</a><span class="desc">Sort, deduplicate and shuffle lines</span></div>
+      <div class="tool-row" data-name="json viewer formatter" data-desc="format validate tree minify json"><a class="name" href="/json-viewer/">JSON viewer &amp; formatter</a><span class="desc">Format, validate &amp; explore JSON</span></div>
+    </div>
+  </section>
+</main>
+
+<section class="secondary"><div class="container">
+  <h2>FEATURED TOOLS</h2>
+  <div class="pop-list">
+    <a href="/bmi-calculator/">BMI calculator</a><a href="/tip-calculator/">Tip calculator</a><a href="/loan-calculator/">Loan calculator</a><a href="/crc-calculator/">CRC calculator</a><a href="/json-viewer/">JSON viewer &amp; formatter</a><a href="/percentage-calculator/">Percentage calculator</a><a href="/unit-converter/">Unit converter</a><a href="/qr-code-generator/">QR code generator</a><a href="/password-generator/">Password generator</a><a href="/word-counter/">Word counter</a><a href="/timezone-converter/">Time zone converter</a>
+  </div>
+</div></section>
+
+<section class="secondary"><div class="container">
+  <h2>COMMON USE CASES</h2>
+  <div class="use-grid">
+    <div class="use-card"><h3>Study &amp; personal finance</h3><p>Check your BMI, split a bill, work out percentages or estimate loan payments — no spreadsheet required.</p></div>
+    <div class="use-card"><h3>Daily development</h3><p>Debug regular expressions, encode Base64, compare snippets, convert naming conventions or turn HTML into Markdown.</p></div>
+    <div class="use-card"><h3>Work &amp; everyday tasks</h3><p>Convert meeting time zones, generate a QR code, create a strong password, count words or run a countdown.</p></div>
+  </div>
+</div></section>
+
+<section class="secondary faq"><div class="container">
+  <h2>FREQUENTLY ASKED QUESTIONS</h2>
+  <details><summary>Are these tools really free?</summary><p>Yes. All <span id="faqToolCount">23</span> tools are free — no ads, no sign-up, no paywall.</p></details>
+  <details><summary>Do I need to create an account?</summary><p>No. Every tool works immediately — no registration, no login, no usage limits. A few tools cap how much data you can process at once (for example, 100 MB per file in the hash calculator) to keep your browser responsive — but there is no account or daily quota.</p></details>
+  <details><summary>Is my input uploaded to a server?</summary><p>No. Your text and files stay in your browser — we never upload them. A few tools load scripts or images from public CDNs (jsDelivr, flagcdn), and this site uses Cloudflare for delivery and anonymous analytics. See our <a href="/privacy.html">Privacy Policy</a> for details.</p></details>
+  <details><summary>Can I use the tools offline?</summary><p>Most tools work after the page has loaded. However, a few tools fetch libraries from a CDN, so full offline use is not guaranteed.</p></details>
+  <details><summary>How can I request a new tool?</summary><p>Email <a href="mailto:hello@toolsbase.uk">hello@toolsbase.uk</a> — we add tools based on user requests.</p></details>
+</div></section>
+
+<footer>
+  <div class="container">
+    <div class="foot-links">
+      <a href="/">Tools</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <span>© 2026 ToolsBase</span>
+    </div>
+  </div>
+</footer>
+<script>(function(){var input=document.getElementById('toolSearch'),rows=document.querySelectorAll('.tool-row'),groups=document.querySelectorAll('.group'),empty=document.getElementById('emptyState');input.addEventListener('input',function(){var q=(input.value||'').toLowerCase().trim(),n=0;rows.forEach(function(r){var hit=(r.dataset.name+' '+r.dataset.desc).indexOf(q)>-1;r.style.display=hit?'':'none';if(hit)n++;});groups.forEach(function(g){var any=Array.prototype.some.call(g.querySelectorAll('.tool-row'),function(r){return r.style.display!=='none';});g.style.display=any?'':'none';});empty.style.display=n?'none':'block';});})();</script>
+<script>
+/* round77: derive tool-count copy from the actual number of tool rows, so it stays in sync when tools are added */
+(function(){
+  var n=document.querySelectorAll('.tool-row').length;
+  var s=document.getElementById('toolSearch');
+  if(s)s.placeholder='Search '+n+' tools — try loan, regex, QR';
+  var f=document.getElementById('faqToolCount');
+  if(f)f.textContent=n;
+})();
+</script>
+<script>
+/* round57: keep active tree item visible below the sticky brand on load */
+(function(){
+  function revealActive(){
+    var nav=document.querySelector('aside.tree-nav');
+    if(!nav)return;
+    var a=nav.querySelector('a.tn-item.active')||nav.querySelector('a.tn-home.active');
+    if(!a)return;
+    var brand=nav.querySelector('.tn-brand');
+    var reserve=brand?brand.getBoundingClientRect().height+8:10;
+    var aTop=a.offsetTop, aBot=aTop+a.offsetHeight;
+    var top=nav.scrollTop, bot=top+nav.clientHeight;
+    if(aTop<top+reserve || aBot>bot-6){
+      nav.scrollTop=Math.max(0,aTop-reserve-4);
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(revealActive,60);}
+  else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRC Calculator - CRC-8, 16, 32, 64 Checksum Generator</title>
+  <meta name="description" content="Calculate CRC checksums online: CRC-8, CRC-16 (Modbus, CCITT, X25), CRC-32, CRC-64, BCC and LRC. Hex or ASCII input, with byte order control. Runs locally in your browser.">
+  <meta name="keywords" content="CRC calculator, CRC16 Modbus, CRC-32, checksum calculator, cyclic redundancy check, BCC, LRC">
+  <link rel="canonical" href="https://toolsbase.uk/crc-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+<meta property="og:title" content="CRC Calculator - CRC-8, 16, 32, 64 Checksum Generator">
+  <meta property="og:description" content="Calculate CRC-8, CRC-16, CRC-32 and CRC-64 checksums from hex or text. All algorithms run locally in your browser.">
+  <meta property="og:url" content="https://toolsbase.uk/crc-calculator/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+  <style>
+    :root {
+      --tools-red: #185FA5; --tools-dark: #0C447C; --tools-light: #E6F1FB;
+      --bg: #F7F8FA; --bg-card: #FFFFFF; --text: #1e1e1e; --text-light: #5a5a5a;
+      --text-muted: #8a8a8a; --radius: 16px; --shadow: 0 2px 12px rgba(0,0,0,.07);
+      --border-light: #E4E9F0; --nav-bg: var(--bg-card); --nav-border: #eee;
+      --foot-bg: var(--bg-card); --foot-border: #eee;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: var(--tools-red); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    nav { background: var(--nav-bg); border-bottom: 1px solid var(--nav-border); padding: 14px 0; position: sticky; top: 0; z-index: 100; }
+    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 960px; }
+    .nav-brand { font-size: 20px; font-weight: 800; color: var(--tools-dark); display: flex; align-items: center; gap: 8px; }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a { padding: 6px 14px; border-radius: 8px; font-size: 15px; font-weight: 600; color: var(--text); transition: all .2s; }
+    .nav-links a:hover { background: var(--tools-light); color: var(--tools-dark); text-decoration: none; }
+    .hero-compact { padding: 24px 0 12px; text-align: center; }
+    .hero-compact h1 { font-size: 22px; font-weight: 800; color: var(--tools-dark); margin: 0; }
+    .hero-compact .hero-desc { font-size: 15px; color: var(--text-light); margin-top: 4px; }
+    main { flex: 1; padding: 24px 0; }
+    .card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border-light); }
+    footer { background: var(--foot-bg); border-top: 1px solid var(--foot-border); padding: 24px 0; margin-top: auto; }
+    footer .foot-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+    footer .foot-links a { font-size: 15px; color: #3D4852; font-weight: 450; }
+    footer .foot-links a:hover { color: var(--tools-dark); text-decoration: none; }
+    @media (max-width: 640px) { nav .container { flex-direction: column; gap: 8px; } .nav-links { justify-content: center; flex-wrap: wrap; } }
+  
+/* round88: align top menu right edge with the 760px content card (menu was pinned to the 1140px nav container). calc() tracks container width so it stays aligned at any viewport. */
+nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
+
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+</style>
+
+<style>
+/* ToolsBase · scientific aesthetic + Inter typography */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{--tools-red:#0E7C7B;--tools-dark:#0A5F5E;--tools-light:#E7F2F1;--accent:#0E7C7B;--accent-dark:#0A5F5E;--accent-2:#1D5B8C;--ink:#171717;--body:#171717;--muted:#3D4852;--faint:#6B7785;--bg:#F5F7F9;--bg-card:#FFFFFF;--surface:#FFFFFF;--text:#171717;--text-light:#3D4852;--text-muted:#6B7785;--line:#D8E0E8;--line-soft:#E8EDF2;--chip:#E7F2F1;--radius:8px;--shadow:none;--shadow-hover:none;--mono:ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-weight:600}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%);z-index:200}
+* { box-shadow: none !important; }
+nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:100;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav .container{max-width:1140px}
+.nav-brand{font-size:16px;font-weight:650;color:var(--ink);letter-spacing:-.2px}
+.nav-brand .brand-icon,.nav-brand [class*=icon]{display:none!important}
+.nav-links{gap:24px}
+.nav-links a{font-size:14px;font-weight:500;padding:4px 0;border-radius:0;color:var(--muted);background:transparent!important}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);text-decoration:none;background:transparent!important}
+.container{max-width:1140px}
+.hero-compact{padding:28px 0 18px;text-align:left}
+.hero-compact .hero-inline{justify-content:flex-start;gap:0}
+.hero-compact .hero-icon{display:none!important}
+.hero-compact h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.6px;line-height:1.25;margin:0}
+.hero-compact .hero-desc{font-size:14px;font-weight:400;color:#333;margin-top:8px;line-height:1.6}
+.tool-section{padding:6px 0 34px;flex:1}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;max-width:760px;margin:0}
+input,select,textarea,button{font-family:inherit}
+label{font-size:14px;font-weight:500;color:#171717}
+footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface)}
+footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+@media(max-width:640px){.container{padding:0 20px}.hero-compact{padding:22px 0 14px}.hero-compact h1{font-size:24px}.tool-card{padding:20px}}
+html,body{height:auto}
+body{min-height:100vh;display:flex;flex-direction:column}
+.tool-section{flex:1 0 auto}
+footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!important}
+</style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CRC Calculator",
+    "description": "Calculate CRC-8, CRC-16, CRC-32 and CRC-64 checksums from hex or text, with byte order control.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All"
+  }
+  </script>
+
+<style>
+/* bright theme + tree nav */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+body:not(.dark){background:#FFFFFF!important}
+
+aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+aside.tree-nav::-webkit-scrollbar{width:6px}
+aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+body.has-tree nav .nav-brand{display:none!important}
+aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+aside.tree-nav details{border:none;margin:0}
+aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+aside.tree-nav summary::-webkit-details-marker{display:none}
+aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+body.has-tree{padding-left:230px}
+@media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+</style>
+<script>
+(function(){
+  var TREE=[
+    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+    ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+  ];
+  function build(){
+    if(document.querySelector('aside.tree-nav'))return;
+    var h='<aside class="tree-nav">';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt=""><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<a class="tn-home" href="/">All tools</a>';
+    for(var i=0;i<TREE.length;i++){
+      h+='<details open><summary>'+TREE[i][0]+'</summary>';
+      var items=TREE[i][1];
+      for(var j=0;j<items.length;j++){ h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>'; }
+      h+='</details>';
+    }
+    h+='</aside>';
+    document.body.insertAdjacentHTML('afterbegin',h);
+    document.body.classList.add('has-tree');
+    var cur=location.pathname.replace(/index\.html$/,'');
+    var home=document.querySelector('aside.tree-nav a.tn-home');
+    if(home&&(cur==='/'||cur===''))home.classList.add('active');
+    var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+    for(var k=0;k<links.length;k++){
+      var href=links[k].getAttribute('href');
+      if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+        links[k].classList.add('active');
+        var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+  else build();
+})();
+</script>
+<style>
+html.tree-ready body{padding-left:230px}
+@media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+</style>
+<script>document.documentElement.classList.add('tree-ready');</script>
+<style>
+html{scrollbar-gutter:stable}
+</style>
+<style>
+aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,0,0,.03)!important}
+</style>
+
+<style>
+/* ===== CRC Calculator layout ===== */
+main{padding-top:6px!important}
+main .container>.card{max-width:760px!important}
+.crc-card{box-shadow:none!important}
+.crc-card label,.crc-card .field-label{display:block;font-size:14px!important;font-weight:600!important;color:#171717!important;margin-bottom:7px!important}
+.crc-card .field{margin-bottom:16px}
+.crc-card textarea,.crc-card select,.crc-card input[type=text]{
+  width:100%;border:1px solid var(--line);border-radius:8px;background:#FFFFFF;
+  color:#171717;font-size:14px;padding:10px 12px;outline:none;transition:border-color .15s
+}
+.crc-card textarea:focus,.crc-card select:focus,.crc-card input[type=text]:focus{border-color:var(--accent)}
+.crc-card textarea{font-family:var(--mono)!important;font-size:13.5px;line-height:1.7;height:130px;resize:vertical}
+.crc-card select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E7C7B' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+.crc-card select:hover{border-color:var(--accent)}
+.crc-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.crc-row{grid-template-columns:1fr}}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--tools-light)}
+.seg button{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;padding:7px 14px;cursor:pointer;transition:all .15s}
+.seg button:hover{background:#D8EFEB;color:var(--accent)}
+.seg button.active{background:var(--accent);color:#FFFFFF}
+.seg button.active:hover{background:var(--accent-dark)}
+.crc-opts{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;padding:12px 14px;background:var(--bg);border:1px solid var(--line-soft);border-radius:8px;margin-bottom:16px}
+.crc-opts .opt-group{display:flex;align-items:center;gap:10px}
+.crc-opts .opt-group>span{font-size:13px;font-weight:600;color:var(--muted)}
+.opt{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13.5px;color:#171717;user-select:none}
+.opt:hover{color:var(--accent)}
+.opt input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+
+.crc-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:4px 0 18px}
+.crc-actions .btn{padding:9px 22px;border:1.5px solid var(--accent);border-radius:8px;font-size:13.5px;font-weight:600;background:transparent;color:var(--accent);cursor:pointer;transition:all .15s;white-space:nowrap}
+.crc-actions .btn:hover{background:var(--accent);color:#FFFFFF}
+.crc-actions .btn.primary{background:var(--accent);color:#FFFFFF}
+.crc-actions .btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+.result-box{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:16px 18px;margin-bottom:16px}
+.result-box .rtitle{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.result-main{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.result-value{font-family:var(--mono)!important;font-size:30px;font-weight:600;color:var(--accent);letter-spacing:.5px;word-break:break-all}
+.btn-copy-sm{padding:7px 14px;border:1.5px solid var(--accent);border-radius:7px;background:#FFFFFF;color:var(--accent);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-copy-sm:hover{background:var(--accent);color:#FFFFFF}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){.result-grid{grid-template-columns:1fr}}
+.result-grid .cell{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.result-grid .cell .k{color:var(--faint)}
+.result-grid .cell .v{font-family:var(--mono);font-weight:600;color:#171717;word-break:break-all;text-align:right}
+.result-note{font-size:12px;color:var(--faint);margin-top:12px;line-height:1.5}
+
+.info-box{border:1px solid var(--line);border-radius:8px;background:#FFFFFF;padding:16px 18px}
+.info-box h3{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:12px}
+.info-box .prow{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line-soft)}
+.info-box .prow:last-child{border-bottom:0}
+.info-box .prow .pk{color:var(--faint)}
+.info-box .prow .pv{color:#171717;font-family:var(--mono);word-break:break-all}
+.info-box .selftest{margin-top:12px;font-size:12px;color:var(--accent);font-weight:600}
+.info-box .selftest.fail{color:#B23A2B}
+.crc-table-wrap{margin-top:14px}
+.crc-table-wrap .tt{font-size:13px;color:var(--muted);margin-bottom:8px}
+.crc-table{font-family:var(--mono);font-size:11px;border-collapse:collapse;width:100%;table-layout:fixed}
+.crc-table th,.crc-table td{border:1px solid var(--line);padding:3px 2px;text-align:center;color:#171717}
+.crc-table th{background:var(--tools-light);color:var(--accent);font-weight:600}
+.crc-table td{background:#FBFCFC}
+.err{color:#B23A2B;font-size:13px;margin-top:6px;min-height:18px}
+
+aside.tree-nav details>summary:hover{background:#EAF6F4;color:#0E7C7B;border-radius:0 12px 12px 0}
+
+/* round65: reorder controls — mode+algorithm on top, file after input, byte order inside result */
+.crc-card .crc-top{align-items:end}
+.crc-card .crc-top .field{margin-bottom:0}
+.crc-card #modeSeg{display:flex;width:100%}
+.crc-card #modeSeg button{flex:1;text-align:center}
+.crc-card .crc-file{margin-bottom:14px}
+.crc-card .crc-file-row{display:flex;gap:10px;align-items:center}
+.crc-card .crc-file-row input[type=text]{flex:1;min-width:0}
+.crc-card .result-order{display:flex;align-items:center;gap:12px;margin:2px 0 14px;padding:10px 12px;background:var(--tools-light);border:1px solid var(--line-soft);border-radius:8px}
+.crc-card .result-order>span{font-size:13px;font-weight:600;color:var(--muted)}
+.crc-card .result-order .seg button{padding:6px 12px}
+@media(max-width:640px){.crc-card .crc-top{grid-template-columns:1fr!important}}
+
+/* round66: tighten the gap between Input data and Load from file */
+.crc-card textarea#inputArea{display:block}
+.crc-card #inputErr:empty{min-height:6px!important;margin-top:4px!important}
+
+/* round67: byte order inline with result title + output frame with highlighted CRC bytes */
+.crc-card .result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.crc-card .result-head .rtitle{margin-bottom:0}
+.crc-card .result-order{margin:0!important;padding:5px 9px}
+.crc-card .result-order>span{font-size:12px}
+.crc-card .result-order .seg button{padding:5px 10px;font-size:12px}
+.crc-card .frame-box{margin-top:14px;padding:12px 14px;background:var(--tools-light);border:1px solid var(--line-soft);border-radius:8px}
+.crc-card .frame-label{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.crc-card .frame-label #frameLen{text-transform:none;font-weight:500}
+.crc-card .frame-hex{font-family:var(--mono)!important;font-size:14px;font-weight:600;color:#171717;word-break:break-all;line-height:1.8}
+.crc-card .frame-hex .crc-byte{color:var(--accent);font-weight:700;background:#E7F2F1;padding:1px 4px;border-radius:3px}
+.crc-card .frame-hint{font-size:11px;color:var(--faint);margin-top:7px;line-height:1.5}
+.crc-card .frame-hint .crc-byte{color:var(--accent);font-weight:700}
+
+/* round68: Output data as a standalone field mirroring Input data, below the note */
+.crc-card .output-data-field{margin:14px 0 16px}
+.crc-card .output-data-box{width:100%;min-height:96px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:#FFFFFF;color:#171717;font-family:var(--mono)!important;font-size:13.5px;line-height:1.7;padding:10px 12px;word-break:break-all}
+.crc-card .output-data-box .crc-byte{color:var(--accent);font-weight:700;background:#E7F2F1;padding:1px 4px;border-radius:3px}
+
+/* round69: Output data lives inside the CRC result box; Copy at the label row's right */
+.crc-card .result-box .output-data-field{margin:16px 0 0}
+.crc-card .output-data-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.crc-card .output-data-head label{font-size:13px;font-weight:700;color:var(--muted)}
+.crc-card .output-data-head .btn-copy-sm{padding:5px 12px;font-size:12px}
+
+/* round70: breathing room above Input data + compact input/file limit hints */
+.crc-card .crc-top{margin-bottom:12px}
+.crc-card .field-hint{font-size:11px;color:var(--faint);margin-top:5px;line-height:1.4}
+.crc-card #fileErr:empty{display:none}
+
+/* round73: enlarge the "CRC result" heading by one step */
+.crc-card .result-box .rtitle{font-size:14px!important}
+/* round74: match the algorithm-name styling (Inter 14px / weight 400 / #171717 / no letter-spacing) */
+.crc-card .result-box .rtitle{font-weight:400!important;color:#171717!important;letter-spacing:normal!important}
+/* round75: restore semi-bold weight so CRC RESULT reads as strongly as the info-box heading */
+.crc-card .result-box .rtitle{font-weight:600!important}
+
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+/* round89: wrap long hero copy to the same 760px width as the tool card below */
+.hero-compact .container h1,
+.hero-compact .container .hero-desc{max-width:760px!important}
+ </style>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta name="theme-color" content="#0E7C7B"></head>
+<body>
+  <nav>
+    <div class="container">
+        <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22"> ToolsBase</a>
+        <div class="nav-links">
+            <a href="/">Tools</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </div>
+  </nav>
+
+  <div class="hero-compact">
+    <div class="container">
+      <h1>CRC Calculator</h1>
+      <p class="hero-desc">Compute CRC-8, 16, 32 and 64-bit checksums, plus CAN and CAN-FD — Modbus, CCITT, X25, Profibus and more. Runs locally in your browser.</p>
+    </div>
+  </div>
+
+  <main class="tool-section">
+    <div class="container">
+      <div class="card crc-card">
+
+        <div class="crc-row crc-top">
+          <div class="field">
+            <label>Input mode</label>
+            <div class="seg" id="modeSeg">
+              <button type="button" data-mode="hex" class="active">Hex bytes</button>
+              <button type="button" data-mode="text">ASCII / UTF-8</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="algoSelect">Algorithm</label>
+            <select id="algoSelect"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inputArea">Input data</label>
+          <textarea id="inputArea" placeholder="Paste hex bytes or text…" spellcheck="false" maxlength="6144"></textarea>
+          <div class="err" id="inputErr"></div>
+          <div class="field-hint">Max 6,144 characters (≈2 KB as hex bytes, ≈6 KB as text)</div>
+        </div>
+
+        <div class="field crc-file">
+          <label for="fileInput">Load from file</label>
+          <div class="crc-file-row">
+            <input type="text" id="fileLabel" placeholder="No file selected" readonly style="cursor:default">
+            <button type="button" class="btn-copy-sm" id="browseBtn">Browse…</button>
+          </div>
+          <div class="field-hint">Max 2 KB per file (≈6,144 hex characters). Larger files are rejected to keep the browser responsive.</div>
+          <div class="err" id="fileErr"></div>
+          <input type="file" id="fileInput" style="display:none">
+        </div>
+
+        <div class="crc-actions">
+          <button type="button" class="btn primary" id="calcBtn">Calculate</button>
+          <button type="button" class="btn" id="exampleBtn">Load example</button>
+          <button type="button" class="btn" id="clearBtn">Clear</button>
+        </div>
+
+        <div class="result-box">
+          <div class="result-head">
+            <div class="rtitle">CRC result</div>
+            <div class="result-order">
+              <span>Byte order</span>
+              <div class="seg" id="orderSeg">
+                <button type="button" data-order="low" class="active">Low byte first</button>
+                <button type="button" data-order="high">High byte first</button>
+              </div>
+            </div>
+          </div>
+          <div class="result-main">
+            <div class="result-value" id="resultValue">—</div>
+          </div>
+          <div class="result-grid">
+            <div class="cell"><span class="k">Hex</span><span class="v" id="outHex">—</span></div>
+            <div class="cell"><span class="k">Decimal</span><span class="v" id="outDec">—</span></div>
+            <div class="cell"><span class="k">Binary</span><span class="v" id="outBin">—</span></div>
+            <div class="cell"><span class="k" id="bytesLabel">Bytes (low first)</span><span class="v" id="outBytes">—</span></div>
+          </div>
+          <div class="result-note" id="resultNote">Byte order changes only how the CRC bytes are appended to the frame, not the CRC value itself. Modbus RTU transmits the low CRC byte first.</div>
+          <div class="output-data-field">
+            <div class="output-data-head">
+              <label>Output data</label>
+              <button type="button" class="btn-copy-sm" id="copyBtn">Copy</button>
+            </div>
+            <div class="output-data-box" id="frameHex">—</div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3 id="infoName">Algorithm parameters</h3>
+          <div id="infoRows"></div>
+          <div class="selftest" id="selfTest">Self-test: running…</div>
+          <div class="crc-table-wrap">
+            <button type="button" class="btn-copy-sm" id="tableBtn">Show lookup table</button>
+            <div id="tableHost" style="display:none"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+        <div class="foot-links">
+            <a href="/">Tools</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+            <span>© 2026 ToolsBase</span>
+        </div>
+    </div>
+  </footer>
+
+  <script>
+  'use strict';
+  // Parameters cross-checked against the RevEng CRC catalogue (113 algorithms verified).
+  var ALGOS = [
+    {id:'crc8',        name:'CRC-8',               w:8,  poly:'0x07', init:'0x00', refin:false,refout:false,xorout:'0x00', check:'0xf4', note:'SMBus / general 8-bit CRC'},
+    {id:'crc8maxim',   name:'CRC-8/MAXIM',         w:8,  poly:'0x31', init:'0x00', refin:true, refout:true, xorout:'0x00', check:'0xa1', note:'1-Wire / Maxim devices'},
+    {id:'crc8itu',     name:'CRC-8/ITU',           w:8,  poly:'0x07', init:'0x00', refin:false,refout:false,xorout:'0x55', check:'0xa1', note:'I.432.1 (XOROUT 0x55)'},
+    {id:'crc16arc',    name:'CRC-16/ARC',          w:16, poly:'0x8005',init:'0x0000',refin:true, refout:true, xorout:'0x0000',check:'0xbb3d',note:'Also known as CRC-16/IBM (reflected poly 0xA001)'},
+    {id:'crc16modbus', name:'CRC-16/MODBUS',       w:16, poly:'0x8005',init:'0xffff',refin:true, refout:true, xorout:'0x0000',check:'0x4b37',note:'Industrial data communication (Modbus RTU)'},
+    {id:'crc16ccitt',  name:'CRC-16/CCITT-FALSE',  w:16, poly:'0x1021',init:'0xffff',refin:false,refout:false,xorout:'0x0000',check:'0x29b1',note:'CCITT-FALSE / IBM-3740'},
+    {id:'crc16xmodem', name:'CRC-16/XMODEM',       w:16, poly:'0x1021',init:'0x0000',refin:false,refout:false,xorout:'0x0000',check:'0x31c3',note:'XMODEM protocol'},
+    {id:'crc16kermit', name:'CRC-16/KERMIT',       w:16, poly:'0x1021',init:'0x0000',refin:true, refout:true, xorout:'0x0000',check:'0x2189',note:'Kermit / CCITT-TRUE'},
+    {id:'crc16x25',    name:'CRC-16/X-25',         w:16, poly:'0x1021',init:'0xffff',refin:true, refout:true, xorout:'0xffff',check:'0x906e',note:'X.25 / IBM-SDLC (HDLC frames)'},
+    {id:'crc16fujitsu',name:'CRC-16/SPI-FUJITSU',  w:16, poly:'0x1021',init:'0x1d0f',refin:false,refout:false,xorout:'0x0000',check:'0xe5cc',note:'Fujitsu SPI (initial value 0x1D0F)'},
+    {id:'crc16dnp',    name:'CRC-16/DNP',          w:16, poly:'0x3d65',init:'0x0000',refin:true, refout:true, xorout:'0xffff',check:'0xea82',note:'Distributed Network Protocol'},
+    {id:'crc16genibus',name:'CRC-16/GENIBUS',      w:16, poly:'0x1021',init:'0xffff',refin:false,refout:false,xorout:'0xffff',check:'0xd64e',note:'GENIBUS / I-CODE'},
+    {id:'crc16mcrf4xx',name:'CRC-16/MCRF4XX',      w:16, poly:'0x1021',init:'0xffff',refin:true, refout:true, xorout:'0x0000',check:'0x6f91',note:'MCRF4XX RFID'},
+    {id:'crc32',       name:'CRC-32',              w:32, poly:'0x04c11db7',init:'0xffffffff',refin:true, refout:true, xorout:'0xffffffff',check:'0xcbf43926',note:'Ethernet / zlib / ZIP (ISO-HDLC)'},
+    {id:'crc32bzip2',  name:'CRC-32/BZIP2',        w:32, poly:'0x04c11db7',init:'0xffffffff',refin:false,refout:false,xorout:'0xffffffff',check:'0xfc891918',note:'bzip2, non-reflected CRC-32'},
+    {id:'crc64ecma',   name:'CRC-64/ECMA-182',     w:64, poly:'0x42f0e1eba9ea3693',init:'0x0000000000000000',refin:false,refout:false,xorout:'0x0000000000000000',check:'0x6c40df5f0b497347',note:'ECMA-182, 64-bit'},
+    {id:'crc64xz',     name:'CRC-64/XZ',           w:64, poly:'0x42f0e1eba9ea3693',init:'0xffffffffffffffff',refin:true, refout:true, xorout:'0xffffffffffffffff',check:'0x995dc9bbdf1939fa',note:'XZ / GO-ISO, reflected 64-bit'},
+    {id:'bcc',         name:'BCC (XOR checksum)',  w:8,  kind:'bcc', check:'0x31', note:'XOR of all bytes (not a true CRC)'},
+    {id:'lrc',         name:'LRC (Modbus ASCII)',  w:8,  kind:'lrc', check:'0x23', note:'Longitudinal redundancy check, two\'s complement sum'},
+    /* round65: 7 high-value algorithms added — parameters from RevEng official catalogue, self-test verified */
+    {id:'crc16en13757',name:'CRC-16/EN-13757',     w:16, poly:'0x3d65',init:'0x0000',refin:false,refout:false,xorout:'0xffff',check:'0xc2b7',note:'M-Bus meter bus (electricity / heat meters)'},
+    {id:'crc16profibus',name:'CRC-16/PROFIBUS',    w:16, poly:'0x1dcf',init:'0xffff',refin:false,refout:false,xorout:'0xffff',check:'0xa819',note:'Profibus DP fieldbus (Siemens PLC)'},
+    {id:'crc16usb',     name:'CRC-16/USB',          w:16, poly:'0x8005',init:'0xffff',refin:true, refout:true, xorout:'0xffff',check:'0xb4c8',note:'USB packet CRC (reflected)'},
+    {id:'crc32iscsi',   name:'CRC-32C (ISCSI)',     w:32, poly:'0x1edc6f41',init:'0xffffffff',refin:true, refout:true, xorout:'0xffffffff',check:'0xe3069283',note:'Castagnoli / CRC-32C — iSCSI, ext4, Btrfs, SCTP'},
+    {id:'crc15can',     name:'CRC-15/CAN',          w:15, poly:'0x4599',init:'0x0000',refin:false,refout:false,xorout:'0x0000', check:'0x059e',note:'CAN bus frame checksum'},
+    {id:'crc17canfd',   name:'CRC-17/CAN-FD',       w:17, poly:'0x1685b',init:'0x00000',refin:false,refout:false,xorout:'0x00000', check:'0x04f03',note:'CAN FD frame, payload ≤ 16 bytes'},
+    {id:'crc21canfd',   name:'CRC-21/CAN-FD',       w:21, poly:'0x102899',init:'0x000000',refin:false,refout:false,xorout:'0x000000',check:'0x0ed841',note:'CAN FD frame, payload > 16 bytes'}
+  ];
+
+  var LS_KEY='crcCalcStateV1';
+  var $=function(id){return document.getElementById(id)};
+  var inputArea=$('inputArea'),algoSelect=$('algoSelect'),inputErr=$('inputErr');
+  var mode='hex', order='low', lastBytes=null, lastFrameText='';
+
+  function reflectBits(v,w){var r=0n;for(var i=0;i<w;i++){r=(r<<1n)|(v&1n);v>>=1n}return r}
+  function crcCalc(bytes,a){
+    if(a.kind==='bcc'){var x=0;for(var i=0;i<bytes.length;i++)x^=bytes[i];return BigInt(x&0xff)}
+    if(a.kind==='lrc'){var s=0;for(var j=0;j<bytes.length;j++)s+=bytes[j];return BigInt((-s)&0xff)}
+    var w=BigInt(a.w),mask=(1n<<w)-1n,top=1n<<(w-1n),poly=BigInt(a.poly),reg=BigInt(a.init)&mask;
+    for(var k=0;k<bytes.length;k++){
+      var b=BigInt(bytes[k]);
+      if(a.refin)b=reflectBits(b,8);
+      for(var bit7=7;bit7>=0;bit7--){
+        var bit=(b>>BigInt(bit7))&1n,fb=(reg&top)?1n:0n;
+        reg=(reg<<1n)&mask;
+        if(fb^bit)reg^=poly;
+      }
+    }
+    if(a.refout)reg=reflectBits(reg,a.w);
+    return (reg^BigInt(a.xorout))&mask;
+  }
+  function getAlgo(){return ALGOS.filter(function(a){return a.id===algoSelect.value})[0]||ALGOS[4]}
+  function pad(v,w){return v.toString(16).toUpperCase().padStart(Math.ceil(w/4),'0')}
+  function valueBytes(v,w){var n=Math.ceil(w/8),out=[];for(var i=0;i<n;i++)out.push(Number((v>>BigInt(8*(n-1-i)))&0xffn));return out}
+
+  function parseHex(raw){
+    var clean=raw.replace(/0x/gi,'').replace(/[\s,;:\-\[\](){}]/g,'');
+    if(!clean)return {bytes:[],err:''};
+    if(!/^[0-9a-fA-F]+$/.test(clean))return {bytes:[],err:'Hex input contains invalid characters.'};
+    if(clean.length%2!==0)clean='0'+clean;
+    var out=[];for(var i=0;i<clean.length;i+=2)out.push(parseInt(clean.substr(i,2),16));
+    return {bytes:out,err:''};
+  }
+  function parseText(raw){
+    if(typeof TextEncoder!=='undefined')return {bytes:Array.from(new TextEncoder().encode(raw)),err:''};
+    var out=[];for(var i=0;i<raw.length;i++)out.push(raw.charCodeAt(i)&0xff);return {bytes:out,err:''};
+  }
+
+  function saveState(){
+    try{localStorage.setItem(LS_KEY,JSON.stringify({input:inputArea.value,algo:algoSelect.value,mode:mode,order:order}))}catch(e){}
+  }
+  function restoreState(){
+    try{
+      var raw=localStorage.getItem(LS_KEY);if(!raw)return;var s=JSON.parse(raw);
+      if(typeof s.input==='string')inputArea.value=s.input;
+      if(typeof s.algo==='string'&&ALGOS.some(function(a){return a.id===s.algo}))algoSelect.value=s.algo;
+      if(s.mode==='hex'||s.mode==='text')setMode(s.mode,true);
+      if(s.order==='low'||s.order==='high')setOrder(s.order,true);
+    }catch(e){}
+  }
+  function setMode(m,silent){mode=m;[].forEach.call($('modeSeg').querySelectorAll('button'),function(b){b.classList.toggle('active',b.getAttribute('data-mode')===m)});if(!silent){saveState();calculate()}}
+  function setOrder(o,silent){order=o;[].forEach.call($('orderSeg').querySelectorAll('button'),function(b){b.classList.toggle('active',b.getAttribute('data-order')===o)});if(!silent){saveState();calculate()}}
+
+  function calculate(){
+    inputErr.textContent='';
+    var a=getAlgo(),parsed=(mode==='hex')?parseHex(inputArea.value):parseText(inputArea.value);
+    if(parsed.err){inputErr.textContent=parsed.err;lastFrameText='';$('frameHex').textContent='—';return}
+    var bytes=parsed.bytes;lastBytes=bytes;
+    var v=crcCalc(bytes,a);
+    fillResult(v,a);
+    saveState();
+  }
+  function fillResult(v,a){
+    var hx=pad(v,a.w),bs=valueBytes(v,a.w);
+    if(order==='low')bs=bs.slice().reverse();
+    $('resultValue').textContent='0x'+hx;
+    $('outHex').textContent='0x'+hx;
+    $('outDec').textContent=v.toString(10);
+    $('outBin').textContent=v.toString(2).padStart(a.w,'0');
+    $('outBytes').textContent=bs.map(function(b){return b.toString(16).toUpperCase().padStart(2,'0')}).join(' ');
+    $('bytesLabel').textContent=(order==='low'?'Bytes (low first)':'Bytes (high first)');
+    fillFrame(bs);
+    fillInfo(a);
+  }
+  function hex2(b){return b.toString(16).toUpperCase().padStart(2,'0')}
+  function fillFrame(crcBytes){
+    var data=lastBytes||[];
+    lastFrameText=data.map(hex2).concat(crcBytes.map(hex2)).join(' ');
+    var dataHtml=data.map(function(b){return '<span>'+hex2(b)+'</span>'}).join(' ');
+    var crcHtml=crcBytes.map(function(b){return '<span class="crc-byte">'+hex2(b)+'</span>'}).join(' ');
+    $('frameHex').innerHTML=(dataHtml?dataHtml+' ':'')+crcHtml;
+  }
+  function fillInfo(a){
+    $('infoName').textContent=a.name+' — parameters';
+    var rows=[];
+    rows.push(['Name',a.name]);
+    rows.push(['Width',a.w+' bit']);
+    if(a.kind){
+      rows.push(['Type',a.kind==='bcc'?'XOR checksum (BCC)':'LRC (two\'s complement)']);
+    }else{
+      rows.push(['Polynomial',a.poly]);
+      if(a.refin)rows.push(['Poly (reflected)',pad(reflectBits(BigInt(a.poly),a.w),a.w)]);
+      rows.push(['Initial value',a.init]);
+      rows.push(['Reflect input',a.refin?'true':'false']);
+      rows.push(['Reflect output',a.refout?'true':'false']);
+      rows.push(['Final XOR',a.xorout]);
+    }
+    rows.push(['Check ("123456789")','0x'+pad(BigInt(a.check),a.w)]);
+    rows.push(['Note',a.note]);
+    $('infoRows').innerHTML=rows.map(function(r){return '<div class="prow"><span class="pk">'+r[0]+'</span><span class="pv">'+r[1]+'</span></div>'}).join('');
+  }
+
+  function buildSelect(){
+    /* round65: CAN / non-byte-aligned widths (15/17/21) get their own group; bcc/lrc stay in Other */
+    var groups=[['8-bit',[]],['16-bit',[]],['32-bit',[]],['64-bit',[]],['CAN / other widths',[]],['Other checksums',[]]];
+    ALGOS.forEach(function(a){
+      var gi=a.kind?5:(a.w===8?0:a.w===16?1:a.w===32?2:a.w===64?3:4);
+      groups[gi][1].push(a);
+    });
+    var html='';
+    groups.forEach(function(g){
+      if(!g[1].length)return;
+      html+='<optgroup label="'+g[0]+'">';
+      g[1].forEach(function(a){html+='<option value="'+a.id+'">'+a.name+'</option>'});
+      html+='</optgroup>';
+    });
+    algoSelect.innerHTML=html;
+    algoSelect.value='crc16modbus';
+  }
+  function reflectTable(a){
+    var w=BigInt(a.w),mask=(1n<<w)-1n,top=1n<<(w-1n),poly=BigInt(a.poly),t=[];
+    for(var i=0;i<256;i++){
+      var reg=0n,b=BigInt(i);
+      if(a.refin)b=reflectBits(b,8);
+      for(var k=7;k>=0;k--){var bit=(b>>BigInt(k))&1n,fb=(reg&top)?1n:0n;reg=(reg<<1n)&mask;if(fb^bit)reg^=poly}
+      t.push(reg);
+    }
+    return t;
+  }
+  function buildTable(){
+    var a=getAlgo();
+    if(a.kind){$('tableHost').innerHTML='<div class="tt">Lookup table is for polynomial CRCs only.</div>';$('tableHost').style.display='block';return}
+    var t=reflectTable(a),html='<table class="crc-table"><tr><th></th>',cols=16;
+    for(var c=0;c<cols;c++)html+='<th>'+c.toString(16).toUpperCase()+'</th>';
+    html+='</tr>';
+    for(var r=0;r<16;r++){
+      html+='<tr><th>'+r.toString(16).toUpperCase()+'</th>';
+      for(var cc=0;cc<cols;cc++)html+='<td>'+pad(t[r*16+cc],a.w)+'</td>';
+      html+='</tr>';
+    }
+    html+='</table>';
+    $('tableHost').innerHTML='<div class="tt">Lookup table for '+a.name+' (index 0x00–0xFF)</div>'+html;
+    $('tableHost').style.display='block';
+  }
+  function selfTest(){
+    var ok=0,total=0;
+    ALGOS.forEach(function(a){
+      total++;
+      var bytes=Array.from('123456789').map(function(c){return c.charCodeAt(0)});
+      if(crcCalc(bytes,a)===BigInt(a.check))ok++;
+    });
+    var el=$('selfTest');
+    el.textContent='Self-test (check value "123456789"): '+ok+'/'+total+' algorithms passed';
+    if(ok!==total)el.className='selftest fail';
+  }
+
+  buildSelect();
+  restoreState();
+  fillInfo(getAlgo());
+  selfTest();
+  calculate();
+
+  $('calcBtn').addEventListener('click',calculate);
+  inputArea.addEventListener('input',function(){saveState()});
+  algoSelect.addEventListener('change',function(){fillInfo(getAlgo());$('tableHost').style.display='none';calculate()});
+  $('modeSeg').addEventListener('click',function(e){var b=e.target.closest('button[data-mode]');if(b)setMode(b.getAttribute('data-mode'))});
+  $('orderSeg').addEventListener('click',function(e){var b=e.target.closest('button[data-order]');if(b)setOrder(b.getAttribute('data-order'))});
+  $('exampleBtn').addEventListener('click',function(){mode='hex';setMode('hex',true);inputArea.value='01 03 00 00 00 0A';calculate()});
+  $('clearBtn').addEventListener('click',function(){inputArea.value='';inputErr.textContent='';$('fileErr').textContent='';$('fileLabel').value='No file selected';$('fileInput').value='';lastBytes=null;lastFrameText='';$('resultValue').textContent='—';$('outHex').textContent='—';$('outDec').textContent='—';$('outBin').textContent='—';$('outBytes').textContent='—';$('frameHex').textContent='—';saveState()});
+  $('browseBtn').addEventListener('click',function(){$('fileInput').click()});
+  $('fileInput').addEventListener('change',function(e){
+    var f=e.target.files[0];if(!f)return;
+    var MAX_FILE_BYTES=2*1024;
+    if(f.size>MAX_FILE_BYTES){
+      $('fileErr').textContent='File is '+f.size.toLocaleString()+' bytes — the limit is 2,048 bytes (2 KB). Choose a smaller file.';
+      $('fileLabel').value='No file selected';e.target.value='';return;
+    }
+    $('fileErr').textContent='';
+    $('fileLabel').value=f.name;
+    var reader=new FileReader();
+    reader.onload=function(){
+      var bytes=new Uint8Array(reader.result),hex=Array.prototype.map.call(bytes,function(b){return b.toString(16).toUpperCase().padStart(2,'0')}).join(' ');
+      setMode('hex',true);inputArea.value=hex;calculate();
+    };
+    reader.readAsArrayBuffer(f);
+  });
+  $('copyBtn').addEventListener('click',function(){
+    var txt=lastFrameText||$('resultValue').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fallback(txt)})}
+    else fallback(txt);
+    function ok(){$('copyBtn').textContent='Copied';setTimeout(function(){$('copyBtn').textContent='Copy'},1200)}
+    function fallback(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(err){}document.body.removeChild(ta)}
+  });
+  $('tableBtn').addEventListener('click',function(){
+    var host=$('tableHost');
+    if(host.style.display==='none'){buildTable();$('tableBtn').textContent='Hide lookup table'}
+    else{host.style.display='none';$('tableBtn').textContent='Show lookup table'}
+  });
+  </script>
+<script>
+/* round76: keep active tree item visible below the sticky brand on load (matches other tool pages) */
+(function(){
+  function revealActive(){
+    var nav=document.querySelector('aside.tree-nav');
+    if(!nav)return;
+    var a=nav.querySelector('a.tn-item.active')||nav.querySelector('a.tn-home.active');
+    if(!a)return;
+    var brand=nav.querySelector('.tn-brand');
+    var reserve=brand?brand.getBoundingClientRect().height+8:10;
+    var aTop=a.offsetTop, aBot=aTop+a.offsetHeight;
+    var top=nav.scrollTop, bot=top+nav.clientHeight;
+    if(aTop<top+reserve || aBot>bot-6){
+      nav.scrollTop=Math.max(0,aTop-reserve-4);
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(revealActive,60);}
+  else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+})();
+</script>
+</body>
+</html>

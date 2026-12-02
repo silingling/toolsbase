@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator - Precise Age & Date Interval Calculator</title>
+  <meta name="description" content="Enter a birth date to see your exact age in years, months, and days, or pick any two dates for the precise interval between them.">
+  <meta name="keywords" content="age calculator, date calculator, date difference, birth date, age in years months days">
+  <link rel="canonical" href="https://toolsbase.uk/age-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+<meta property="og:title" content="Age Calculator - Precise Age & Date Interval">
+  <meta property="og:description" content="Exact age from a birth date, or precise interval between any two dates — in years, months, and days.">
+  <meta property="og:url" content="https://toolsbase.uk/age-calculator/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+  <style>
+    :root {
+      --tools-red: #185FA5;
+      --tools-dark: #0C447C;
+      --tools-light: #E6F1FB;
+      --bg: #F7F8FA;
+      --bg-card: #FFFFFF;
+      --text: #1e1e1e;
+      --text-light: #5a5a5a;
+      --text-muted: #8a8a8a;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(0,0,0,.07);
+      --border-light: #E4E9F0;
+      --nav-bg: var(--bg-card);
+      --nav-border: #eee;
+      --foot-bg: var(--bg-card);
+      --foot-border: #eee;
+      --accent-green: #1a8a1a;
+      --accent-green-bg: #e6f7e6;
+      --accent-red: #185FA5;
+    }
+
+    body.dark {
+      --tools-red: #5B9BE8;
+      --tools-dark: #8AB4F8;
+      --tools-light: #182B45;
+      --bg: #0d0d18;
+      --bg-card: #16162a;
+      --text: #dddef0;
+      --text-light: #adadc8;
+      --text-muted: #7a7a9a;
+      --shadow: 0 2px 12px rgba(0,0,0,.4);
+      --border-light: #2a2a48;
+      --nav-bg: #111124;
+      --nav-border: #282848;
+      --foot-bg: #111124;
+      --foot-border: #282848;
+      --accent-green: #6aca6a;
+      --accent-green-bg: #0a2a0a;
+      --accent-red: #5B9BE8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text); background: var(--bg); line-height: 1.6;
+      min-height: 100vh; display: flex; flex-direction: column;
+      transition: background .3s, color .3s;
+    }
+    a { color: var(--tools-red); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 700px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      background: var(--nav-bg); border-bottom: 1px solid var(--nav-border);
+      padding: 14px 0; position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(8px); transition: background .3s;
+    }
+    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 960px; }
+    .nav-brand { font-size: 20px; font-weight: 800; color: var(--tools-dark); display: flex; align-items: center; gap: 8px; }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a { padding: 6px 14px; border-radius: 8px; font-size: 15px; font-weight: 600; color: var(--text); transition: all .2s; }
+    .nav-links a:hover { background: var(--tools-light); color: var(--tools-dark); text-decoration: none; }
+    .nav-links a.active { background: var(--tools-red); color: #fff; }
+
+    .hero-compact { padding: 24px 0 12px; text-align: center; }
+    .hero-compact .hero-icon { font-size: 32px; display: inline; }
+    .hero-compact h1 { font-size: 22px; font-weight: 800; color: var(--tools-dark); margin: 0; }
+    .hero-compact .hero-desc { font-size: 15px; color: var(--text-light); margin-top: 4px; }
+
+    .tool-section { flex: 1; padding: 24px 0; }
+    .tool-card {
+      background: var(--bg-card); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border-light);
+      transition: background .3s, box-shadow .3s;
+    }
+
+    /* ── Mode tabs ── */
+    .mode-tabs {
+      display: flex; border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--border-light); margin-bottom: 20px;
+    }
+    .mode-tab {
+      flex: 1; padding: 10px 16px; font-size: 15px; font-weight: 600;
+      background: transparent; color: var(--text-light); cursor: pointer;
+      border: none; font-family: inherit; text-align: center;
+      transition: all .15s;
+    }
+    .mode-tab:not(:last-child) { border-right: 1px solid var(--border-light); }
+    .mode-tab:hover { background: var(--border-light); color: var(--text); }
+    .mode-tab.active { background: var(--tools-red); color: #fff; }
+
+    /* ── Form ── */
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block; font-size: 14px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px;
+    }
+    .form-group input[type="date"] {
+      width: 100%; padding: 12px 16px;
+      border: 2px solid var(--border-light); border-radius: 10px;
+      font-size: 17px; font-family: inherit; color: var(--text);
+      background: var(--bg); outline: none; transition: border-color .2s;
+      cursor: text; appearance: none; -webkit-appearance: none;
+    }
+    .form-group input[type="date"]:focus { border-color: var(--tools-red); }
+    .form-group .hint { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* ── Results ── */
+    .result-card {
+      background: var(--bg); border-radius: 12px;
+      padding: 20px; border: 1px solid var(--border-light);
+      margin-top: 20px;
+    }
+    .result-card h3 {
+      font-size: 14px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: .5px; margin-bottom: 12px;
+    }
+    .result-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+    }
+    .result-item {
+      text-align: center; padding: 12px 8px;
+      background: var(--bg-card); border-radius: 10px;
+      border: 1px solid var(--border-light);
+    }
+    .result-item .num {
+      font-size: 32px; font-weight: 800; color: var(--tools-red);
+      line-height: 1.2;
+    }
+    .result-item .num.green { color: var(--accent-green); }
+    .result-item .label {
+      font-size: 13px; color: var(--text-muted); margin-top: 2px;
+      text-transform: uppercase; letter-spacing: .3px;
+    }
+    .result-total {
+      text-align: center; margin-top: 12px; padding: 14px 14px 10px;
+      background: var(--bg); border-radius: 10px;
+      font-size: 15px; color: var(--text);
+    }
+    .result-total strong { color: var(--tools-dark); }
+    .result-empty {
+      text-align: center; padding: 32px; color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    footer {
+      background: var(--foot-bg); border-top: 1px solid var(--foot-border);
+      padding: 24px 0; margin-top: auto; transition: background .3s;
+    }
+    footer .foot-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+    footer .foot-links a { font-size: 15px; color: #3D4852; font-weight: 450; }
+    footer .foot-links a:hover { color: var(--tools-dark); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .result-grid { grid-template-columns: 1fr 1fr; }
+      .result-item .num { font-size: 28px; }
+    }
+      @media (max-width: 640px) {
+      nav .container { flex-direction: column; gap: 8px; }
+      .nav-links { justify-content: center; flex-wrap: wrap; }
+    }
+  
+/* round88: align top menu right edge with the 760px content card (menu was pinned to the 1140px nav container). calc() tracks container width so it stays aligned at any viewport. */
+nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
+
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+</style>
+
+<style>
+/* ToolsBase · scientific aesthetic + Inter typography (2026-11-30) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{--tools-red:#0E7C7B;--tools-dark:#0A5F5E;--tools-light:#E7F2F1;--accent:#0E7C7B;--accent-dark:#0A5F5E;--accent-2:#1D5B8C;--ink:#171717;--body:#171717;--muted:#3D4852;--faint:#6B7785;--bg:#F5F7F9;--bg-card:#FFFFFF;--surface:#FFFFFF;--text:#171717;--text-light:#3D4852;--text-muted:#6B7785;--line:#D8E0E8;--line-soft:#E8EDF2;--chip:#E7F2F1;--radius:8px;--shadow:none;--shadow-hover:none;--mono:ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;position:relative;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-weight:600}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%);z-index:200}
+* { box-shadow: none !important; }
+nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:100;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav .container{max-width:1140px}
+.hero-shell{width:100%}
+.nav-brand{font-size:16px;font-weight:650;color:var(--ink);letter-spacing:-.2px}
+.nav-brand .brand-icon,.nav-brand [class*=icon]{display:none!important}
+.nav-links{gap:24px}
+.nav-links a{font-size:14px;font-weight:500;padding:4px 0;border-radius:0;color:var(--muted);background:transparent!important}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);text-decoration:none;background:transparent!important}
+.container{max-width:1140px}
+.hero-compact{padding:28px 0 18px;text-align:left}
+.hero-compact .hero-inline{justify-content:flex-start;gap:0}
+.hero-compact .hero-icon{display:none!important}
+.hero-compact h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.6px;line-height:1.25;margin:0}
+.hero-compact .hero-desc{font-size:14px;font-weight:400;color:#333;margin-top:8px;line-height:1.6}
+.tool-section{padding:6px 0 34px;flex:1}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;max-width:760px;margin:0}
+.btn-calc,.btn-primary{border-radius:8px;font-weight:600}
+input,select,textarea,button{font-family:inherit}
+label{font-size:14px;font-weight:500;color:#171717}
+footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface)}
+footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+@media(max-width:640px){.container{padding:0 20px}.hero-compact{padding:22px 0 14px}.hero-compact h1{font-size:24px}.tool-card{padding:20px}}
+
+/* round3 typography normalization */
+.result-value,.rl-value,.bmi-number,.big-time,.ctm,.hex-preview,.secs,.tenths,.input-operator,.badge-icon,.result-number,.calc-result{font-weight:600!important}
+html,body{height:auto}
+body{min-height:100vh;display:flex;flex-direction:column}
+.tool-section{flex:1 0 auto}
+footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!important}
+</style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Age & Date Calculator",
+    "description": "Exact age from a birth date, or precise interval between any two dates — in years, months, and days.",
+    "applicationCategory": "Multimedia",
+    "operatingSystem": "All"
+  }
+  </script>
+
+<style>
+/* round4 bright theme + tree nav */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+body:not(.dark){background:#FFFFFF!important}
+.clock-card{background:#FFFFFF!important}
+.clock-card.nt{background:#1a1a2e!important}
+.region-header,.group-head{background:#EAF6F4!important}
+textarea.editor-textarea,.line-gutter .ln{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+
+/* ---- tree nav ---- */
+aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+aside.tree-nav::-webkit-scrollbar{width:6px}
+aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+/* brand lives in the tree rail now: hide the duplicate in the top bar */
+body.has-tree nav .nav-brand{display:none!important}
+aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+aside.tree-nav details{border:none;margin:0}
+aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+aside.tree-nav summary::-webkit-details-marker{display:none}
+aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+body.has-tree{padding-left:230px}
+@media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+</style>
+<script>
+(function(){
+  var TREE=[
+    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+    ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+  ];
+  function build(){
+    if(document.querySelector('aside.tree-nav'))return;
+    var h='<aside class="tree-nav">';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt=""><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<a class="tn-home" href="/">All tools</a>';
+    for(var i=0;i<TREE.length;i++){
+      h+='<details open><summary>'+TREE[i][0]+'</summary>';
+      var items=TREE[i][1];
+      for(var j=0;j<items.length;j++){
+        h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>';
+      }
+      h+='</details>';
+    }
+    h+='</aside>';
+    document.body.insertAdjacentHTML('afterbegin',h);
+    document.body.classList.add('has-tree');
+    var cur=location.pathname.replace(/index\.html$/,'');
+    var home=document.querySelector('aside.tree-nav a.tn-home');
+    if(home&&(cur==='/'||cur===''))home.classList.add('active');
+    var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+    for(var k=0;k<links.length;k++){
+      var href=links[k].getAttribute('href');
+      if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+        links[k].classList.add('active');
+        var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+  else build();
+})();
+</script>
+<style>
+/* round7 unified inner scale */
+/* shared scale tokens */
+:root{--u-pad:28px;--u-label:14px;--u-result:30px;--u-result-hi:32px;--u-gap:16px}
+
+/* 1) Consistent card padding + width on the primary tool card only.
+      We do NOT force width here (pages already converge at ~693px measured);
+      only normalize padding so content rhythm matches. */
+.tool-section .container>.tool-card{padding:var(--u-pad)!important;box-sizing:border-box}
+
+/* 2) Labels: one size, one weight across every tool page. */
+.tool-card label,
+.tool-card .input-label,
+.tool-card .field-label,
+.tool-card .form-label,
+.tool-card .input-field label,
+.tool-card .input-group label{
+  font-size:var(--u-label)!important;font-weight:600!important;
+  color:#171717!important;line-height:1.45!important;margin-bottom:7px!important
+}
+
+/* 3) Headline result numbers: collapse the 26~56px spread to one scale.
+      Covers BMI / tip / percentage / loan and the generic result classes. */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-total,
+.tool-card .result-value,
+.tool-card .result-number,
+.tool-card .big-result,
+.tool-card .calc-result-value,
+.tool-card .result-item .result-value{
+  font-size:var(--u-result)!important;font-weight:600!important;line-height:1.15!important
+}
+/* the ONE hero number per page gets a slightly bigger size */
+.tool-card .bmi-number,
+.tool-card .rl-value,
+.tool-card .result-row.highlight .result-total,
+.tool-card .result-item.highlight .result-value,
+.tool-card .result-total#totalPerPerson{
+  font-size:var(--u-result-hi)!important
+}
+
+/* 4) Result sub-labels / categories consistent. */
+.tool-card .bmi-category,
+.tool-card .result-label,
+.tool-card .rl-label{font-size:15px!important;font-weight:600!important}
+
+/* 5) BMI page: balance top vs bottom, align info-box to card width. */
+.tool-card .unit-toggle{margin-bottom:20px!important;padding:4px}
+.tool-card .unit-toggle button{min-height:40px;font-size:14px}
+.tool-card .input-row{margin-bottom:var(--u-gap)!important}
+.tool-card .result-card{margin-top:20px!important;padding-top:20px!important;border-top:1px solid var(--line-soft)}
+.tool-card .bmi-category{margin:8px 0!important}
+.tool-card .bmi-range{font-size:13px!important}
+/* info-box: same width as the card, left aligned, same padding/font scale */
+.info-box{
+  width:100%!important;max-width:760px!important;margin:18px 0 0!important;
+  padding:var(--u-pad)!important;text-align:left!important;
+  box-sizing:border-box;border:1px solid var(--line)!important;
+  border-radius:8px!important;background:var(--surface)!important
+}
+.info-box h3{font-size:16px!important;font-weight:600!important;margin:0 0 14px!important}
+.info-box table,.info-box th,.info-box td{font-size:14px!important}
+.info-box th,.info-box td{padding:9px 12px!important}
+.info-box .note{font-size:13px!important;margin-top:14px!important}
+</style>
+<style>
+/* round20: kill refresh horizontal shift - padding applied at parse time, not after JS DCL */
+html.tree-ready body{padding-left:230px}
+@media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+</style>
+<script>document.documentElement.classList.add('tree-ready');</script>
+<style>
+/* round20b: reserve scrollbar gutter to stop 15px width jump on refresh */
+html{scrollbar-gutter:stable}
+</style>
+
+<style>
+/* round22: pin footer to viewport bottom - immune to reflow + no fade flicker */
+footer,.site-footer{position:fixed!important;right:0;bottom:0;margin:0!important;z-index:80;opacity:1!important;left:0}
+html.tree-ready footer{left:230px}
+@media(max-width:980px){html.tree-ready footer{left:0!important}}
+body{padding-bottom:84px!important}
+</style>
+<style>
+/* round23: custom date picker - matches site (Inter / #0E7C7B / white) */
+.dp-field{position:relative}
+.dp-display{width:100%;padding:12px 46px 12px 16px;border:2px solid var(--border-light);border-radius:10px;font-size:17px;font-family:inherit;color:var(--text);background:#fff;outline:none;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.dp-display::placeholder{color:#9AA7B2}
+.dp-display:focus,.dp-field.open .dp-display{border-color:#0E7C7B;box-shadow:0 0 0 3px rgba(14,124,123,.10)}
+.dp-trigger{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:none;background:transparent;color:#0E7C7B;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dp-trigger:hover{background:#EAF6F4}
+.dp-popover{display:none;position:absolute;top:calc(100% + 8px);left:0;width:322px;max-width:calc(100vw - 60px);background:#fff;border:1px solid #DEE7EC;border-radius:14px;box-shadow:0 14px 44px rgba(18,38,58,.16);padding:14px;z-index:120;font-family:"Inter",system-ui,-apple-system,sans-serif}
+.dp-field.open .dp-popover{display:block}
+.dp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.dp-nav{width:30px;height:30px;border:none;border-radius:8px;background:transparent;color:#0E7C7B;font-size:19px;line-height:1;cursor:pointer}
+.dp-nav:hover:not(:disabled){background:#EAF6F4}
+.dp-nav:disabled{color:#CDD6DC;cursor:default}
+.dp-title{display:flex;align-items:center;gap:7px;border:none;background:transparent;font-family:inherit;font-size:15px;font-weight:700;color:#12263A;cursor:pointer;padding:6px 10px;border-radius:8px}
+.dp-title:hover{background:#EAF6F4}
+.dp-title .yr{color:#0E7C7B}
+.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.dp-dow{text-align:center;font-size:11.5px;font-weight:600;color:#8A97A3;padding:6px 0 4px}
+.dp-day{height:36px;border:none;background:transparent;border-radius:9px;font-family:inherit;font-size:13.5px;color:#3D4852;cursor:pointer;transition:background .12s,color .12s}
+.dp-day:hover:not(:disabled){background:#EAF6F4;color:#0E7C7B}
+.dp-day.out{color:#C4CDD4}
+.dp-day.today{box-shadow:inset 0 0 0 1.5px #0E7C7B}
+.dp-day.sel{background:#0E7C7B!important;color:#fff!important;font-weight:700;box-shadow:none}
+.dp-day:disabled{color:#D8DFE4;cursor:default;background:transparent}
+.dp-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ECF1F4;margin-top:10px;padding-top:10px}
+.dp-foot button{border:none;background:transparent;font-family:inherit;font-size:13px;font-weight:650;cursor:pointer;padding:6px 10px;border-radius:8px}
+.dp-clear{color:#7B8896}.dp-clear:hover{background:#F2F5F7;color:#3D4852}
+.dp-today{color:#0E7C7B}.dp-today:hover{background:#EAF6F4}
+.dp-years{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.dp-year{height:38px;border:none;border-radius:9px;background:transparent;font-family:inherit;font-size:14px;color:#3D4852;cursor:pointer}
+.dp-year:hover:not(:disabled){background:#EAF6F4;color:#0E7C7B}
+.dp-year.sel{background:#0E7C7B;color:#fff;font-weight:700}
+.dp-year:disabled{color:#D8DFE4;cursor:default}
+@media(max-width:560px){.dp-popover{width:300px}}
+</style>
+<style>
+/* round57: sticky brand + reveal active tree item */
+aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+</style>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta name="theme-color" content="#0E7C7B"></head>
+<body>
+  <nav>
+    <div class="container">
+        <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22"> ToolsBase</a>
+        <div class="nav-links">
+            <a href="/">Tools</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </div>
+</nav>
+
+  <div class="hero-compact">
+    <div class="container">
+      <h1>Age & Date Calculator</h1>
+      <p class="hero-desc">Enter a birth date to see your exact age in years, months, and days — or pick any two dates to get the precise interval between them.</p>
+    </div>
+  </div>
+
+  <div class="tool-section">
+    <div class="container">
+      <div class="tool-card">
+        <div class="mode-tabs" id="modeTabs">
+          <button class="mode-tab active" data-mode="age">Age Calculator</button>
+          <button class="mode-tab" data-mode="interval">Date Interval</button>
+        </div>
+
+        <!-- Age Calculator Panel -->
+        <div class="panel active" id="panelAge">
+          <div class="form-group">
+            <label for="birthDate_display">Date of Birth</label>
+            <input type="date" id="birthDate" style="display:none">
+            <div class="dp-field" data-for="birthDate">
+              <input type="text" id="birthDate_display" class="dp-display" readonly placeholder="Select a date" aria-label="Date of birth">
+              <button type="button" class="dp-trigger" aria-label="Open calendar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+              <div class="dp-popover"></div>
+            </div>
+            <div class="hint">Your age is calculated from this date to today</div>
+          </div>
+          <div id="ageResult">
+            <div class="result-empty">Enter your date of birth to calculate your exact age</div>
+          </div>
+        </div>
+
+        <!-- Date Interval Panel -->
+        <div class="panel" id="panelInterval">
+          <div class="form-group">
+            <label for="dateFrom_display">From</label>
+            <input type="date" id="dateFrom" style="display:none">
+            <div class="dp-field" data-for="dateFrom">
+              <input type="text" id="dateFrom_display" class="dp-display" readonly placeholder="Select a date" aria-label="From date">
+              <button type="button" class="dp-trigger" aria-label="Open calendar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+              <div class="dp-popover"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="dateTo_display">To</label>
+            <input type="date" id="dateTo" style="display:none">
+            <div class="dp-field" data-for="dateTo">
+              <input type="text" id="dateTo_display" class="dp-display" readonly placeholder="Select a date" aria-label="To date">
+              <button type="button" class="dp-trigger" aria-label="Open calendar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+              <div class="dp-popover"></div>
+            </div>
+            <div class="hint">Leave empty to use today's date</div>
+          </div>
+          <div id="intervalResult">
+            <div class="result-empty">Enter two dates to calculate the interval between them</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+        <div class="foot-links">
+            <a href="/">Tools</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+            <span>© 2026 ToolsBase</span>
+        </div>
+    </div>
+</footer>
+
+  <script>
+    var birthDate = document.getElementById('birthDate');
+    var dateFrom = document.getElementById('dateFrom');
+    var dateTo = document.getElementById('dateTo');
+    var ageResult = document.getElementById('ageResult');
+    var intervalResult = document.getElementById('intervalResult');
+    var modeTabs = document.getElementById('modeTabs');
+    var panelAge = document.getElementById('panelAge');
+    var panelInterval = document.getElementById('panelInterval');
+
+    // Set default dates
+    var today = new Date();
+    var todayStr = toDateInputValue(today);
+    dateTo.value = todayStr;
+
+    // Limit birth date to today
+    birthDate.max = todayStr;
+    dateFrom.max = '';
+    dateTo.max = '';
+
+    // ── Helpers ──
+    function toDateInputValue(d) {
+      var y = d.getFullYear();
+      var m = ('0' + (d.getMonth() + 1)).slice(-2);
+      var day = ('0' + d.getDate()).slice(-2);
+      return y + '-' + m + '-' + day;
+    }
+
+    function parseDate(str) {
+      if (!str) return null;
+      var parts = str.split('-');
+      return new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    }
+
+    // ── Precise date difference (year, month, day) ──
+    function dateDiff(start, end) {
+      if (start > end) return null;
+
+      var y = end.getFullYear() - start.getFullYear();
+      var m = end.getMonth() - start.getMonth();
+      var d = end.getDate() - start.getDate();
+
+      if (d < 0) {
+        m--;
+        // Days in previous month
+        var prevMonth = new Date(end.getFullYear(), end.getMonth(), 0);
+        d += prevMonth.getDate();
+      }
+      if (m < 0) {
+        y--;
+        m += 12;
+      }
+
+      return { years: y, months: m, days: d };
+    }
+
+    // ── Total days between two dates ──
+    function totalDays(start, end) {
+      var msPerDay = 1000 * 60 * 60 * 24;
+      return Math.round((end - start) / msPerDay);
+    }
+
+    // ── Render age result ──
+    function renderAge(birth) {
+      if (!birth) {
+        ageResult.innerHTML = '<div class="result-empty">Enter your date of birth to calculate your exact age</div>';
+        return;
+      }
+      var now = new Date();
+      if (birth > now) {
+        ageResult.innerHTML = '<div class="result-empty">Birth date cannot be in the future</div>';
+        return;
+      }
+
+      var diff = dateDiff(birth, now);
+      var days = totalDays(birth, now);
+
+      // Next birthday
+      var nextBirthday = new Date(now.getFullYear(), birth.getMonth(), birth.getDate());
+      if (nextBirthday <= now) {
+        nextBirthday = new Date(now.getFullYear() + 1, birth.getMonth(), birth.getDate());
+      }
+      var daysUntilBirthday = totalDays(now, nextBirthday);
+
+      ageResult.innerHTML =
+        '<div class="result-card">' +
+          '<h3>Your Exact Age</h3>' +
+          '<div class="result-grid">' +
+            '<div class="result-item"><div class="num">' + diff.years + '</div><div class="label">Years</div></div>' +
+            '<div class="result-item"><div class="num">' + diff.months + '</div><div class="label">Months</div></div>' +
+            '<div class="result-item"><div class="num">' + diff.days + '</div><div class="label">Days</div></div>' +
+          '</div>' +
+          '<div class="result-total age-summary">' +
+            '<div>You have been alive for <strong>' + days.toLocaleString() + '</strong> days</div>' +
+            '<div style="margin-top:4px"><strong>' + daysUntilBirthday + '</strong> days until your next birthday</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // ── Render interval result ──
+    function renderInterval(from, to) {
+      if (!from || !to) {
+        intervalResult.innerHTML = '<div class="result-empty">Enter two dates to calculate the interval between them</div>';
+        return;
+      }
+      if (from > to) {
+        intervalResult.innerHTML = '<div class="result-empty">End date must be after start date</div>';
+        return;
+      }
+
+      var diff = dateDiff(from, to);
+      var days = totalDays(from, to);
+
+      // Additional breakdowns
+      var totalWeeks = Math.floor(days / 7);
+      var totalMonths = diff.years * 12 + diff.months;
+      var totalHours = days * 24;
+
+      intervalResult.innerHTML =
+        '<div class="result-card">' +
+          '<h3>Date Interval</h3>' +
+          '<div class="result-grid">' +
+            '<div class="result-item"><div class="num green">' + diff.years + '</div><div class="label">Years</div></div>' +
+            '<div class="result-item"><div class="num green">' + diff.months + '</div><div class="label">Months</div></div>' +
+            '<div class="result-item"><div class="num green">' + diff.days + '</div><div class="label">Days</div></div>' +
+          '</div>' +
+          '<div class="result-total age-summary">' +
+            '<div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Same duration as</div>' +
+            '<div><strong>' + days.toLocaleString() + '</strong> days</div>' +
+            '<div style="margin-top:2px"><strong>' + totalWeeks.toLocaleString() + '</strong> weeks</div>' +
+            '<div style="margin-top:2px"><strong>' + totalMonths + '</strong> months</div>' +
+            '<div style="margin-top:2px"><strong>' + totalHours.toLocaleString() + '</strong> hours</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // ── Events ──
+    birthDate.addEventListener('input', function() {
+      renderAge(parseDate(this.value));
+    });
+
+    dateFrom.addEventListener('input', function() {
+      renderInterval(parseDate(this.value), parseDate(dateTo.value));
+    });
+    dateTo.addEventListener('input', function() {
+      renderInterval(parseDate(dateFrom.value), parseDate(this.value));
+    });
+
+    // Mode switching
+    modeTabs.addEventListener('click', function(e) {
+      var tab = e.target.closest('.mode-tab');
+      if (!tab) return;
+      modeTabs.querySelectorAll('.mode-tab').forEach(function(t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+
+      var mode = tab.getAttribute('data-mode');
+      if (mode === 'age') {
+        panelAge.classList.add('active');
+        panelInterval.classList.remove('active');
+      } else {
+        panelInterval.classList.add('active');
+        panelAge.classList.remove('active');
+      }
+    });
+
+    // ── Dark mode ──
+    var darkModeKey = 'regex-dark-mode';
+    if (localStorage.getItem(darkModeKey) === '1' ||
+        (localStorage.getItem(darkModeKey) === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.body.classList.add('dark');
+    }
+
+    // Initial render
+    renderAge(null);
+    renderInterval(null, null);
+  </script>
+
+<script>
+/* round23b: center year + 16-year page */
+/* round23: custom date picker; writes back to hidden native input so existing calc logic is untouched */
+(function(){
+  var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DW=['Su','Mo','Tu','We','Th','Fr','Sa'];
+  function pad(n){return ('0'+n).slice(-2)}
+  function fmt(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  function parse(v){var a=(v||'').split('-');return a.length===3?new Date(+a[0],+a[1]-1,+a[2]):null}
+  function pretty(v){var d=parse(v);return d?MN[d.getMonth()].slice(0,3)+' '+d.getDate()+', '+d.getFullYear():''}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function closeAll(){var ps=document.querySelectorAll('.dp-field.open');for(var i=0;i<ps.length;i++)ps[i].classList.remove('open')}
+
+  function setup(id){
+    var native=document.getElementById(id);
+    var field=document.querySelector('.dp-field[data-for="'+id+'"]');
+    if(!native||!field)return;
+    var disp=field.querySelector('.dp-display'), pop=field.querySelector('.dp-popover');
+    var maxD=parse(native.max)||null;
+    var state={view:null,years:null,mode:'days'};
+
+    function sync(){disp.value=pretty(native.value)}
+    function fire(){native.dispatchEvent(new Event('input',{bubbles:true}));native.dispatchEvent(new Event('change',{bubbles:true}))}
+    function setDate(d){native.value=fmt(d);fire();sync();closeAll()}
+    function allowed(d){return !(maxD&&d>maxD)}
+
+    function renderDays(){
+      pop.innerHTML='';
+      var v=state.view, head=el('div','dp-head');
+      var prev=el('button','dp-nav','\u2039'), next=el('button','dp-nav','\u203a');
+      var title=el('button','dp-title');
+      title.appendChild(el('span',null,MN[v.getMonth()]));
+      title.appendChild(el('span','yr',String(v.getFullYear())));
+      prev.onclick=function(e){e.stopPropagation();state.view=new Date(v.getFullYear(),v.getMonth()-1,1);renderDays()};
+      next.onclick=function(e){e.stopPropagation();state.view=new Date(v.getFullYear(),v.getMonth()+1,1);renderDays()};
+      title.onclick=function(e){e.stopPropagation();state.mode='years';renderYears()};
+      head.appendChild(prev);head.appendChild(title);head.appendChild(next);pop.appendChild(head);
+      if(maxD&&v.getFullYear()===maxD.getFullYear()&&v.getMonth()===maxD.getMonth())next.disabled=true;
+
+      var grid=el('div','dp-grid');
+      DW.forEach(function(w){grid.appendChild(el('div','dp-dow',w))});
+      var first=new Date(v.getFullYear(),v.getMonth(),1).getDay();
+      var dim=new Date(v.getFullYear(),v.getMonth()+1,0).getDate();
+      var prevDim=new Date(v.getFullYear(),v.getMonth(),0).getDate();
+      var today=new Date();today.setHours(0,0,0,0);
+      var sel=parse(native.value);
+      for(var i=0;i<42;i++){
+        var day=i-first+1,d,cls='dp-day';
+        if(day<1){d=new Date(v.getFullYear(),v.getMonth()-1,prevDim+day);cls+=' out'}
+        else if(day>dim){d=new Date(v.getFullYear(),v.getMonth()+1,day-dim);cls+=' out'}
+        else d=new Date(v.getFullYear(),v.getMonth(),day);
+        var b=el('button',cls,String(d.getDate()));
+        if(d.getTime()===today.getTime())b.classList.add('today');
+        if(sel&&d.getTime()===sel.getTime())b.classList.add('sel');
+        if(!allowed(d))b.disabled=true;
+        (function(dd){b.onclick=function(e){e.stopPropagation();setDate(dd)}})(d);
+        grid.appendChild(b);
+      }
+      pop.appendChild(grid);
+      var foot=el('div','dp-foot');
+      var cl=el('button','dp-clear','Clear'),td=el('button','dp-today','Today');
+      cl.onclick=function(e){e.stopPropagation();native.value='';fire();sync();closeAll()};
+      td.onclick=function(e){e.stopPropagation();var t=new Date();t.setHours(0,0,0,0);if(allowed(t))setDate(t)}; /* round23c: midnight normalize so Today passes max check */
+      foot.appendChild(cl);foot.appendChild(td);pop.appendChild(foot);
+    }
+
+    function renderYears(){
+      pop.innerHTML='';
+      var start=state.years, head=el('div','dp-head');
+      var prev=el('button','dp-nav','\u2039'),next=el('button','dp-nav','\u203a');
+      var lbl=el('div','dp-title',start+'\u2013'+(start+15));
+      prev.onclick=function(e){e.stopPropagation();state.years=start-16;renderYears()};
+      next.onclick=function(e){e.stopPropagation();state.years=start+16;renderYears()};
+      head.appendChild(prev);head.appendChild(lbl);head.appendChild(next);pop.appendChild(head);
+      var g=el('div','dp-years');
+      var maxY=maxD?maxD.getFullYear():new Date().getFullYear()+10;
+      for(var y=start;y<start+16;y++){
+        var b=el('button','dp-year',String(y));
+        if(y===state.view.getFullYear())b.classList.add('sel');
+        if(y>maxY)b.disabled=true;
+        (function(yy){b.onclick=function(e){e.stopPropagation();state.view=new Date(yy,state.view.getMonth(),1);state.mode='days';renderDays()}})(y);
+        g.appendChild(b);
+      }
+      pop.appendChild(g);
+    }
+
+    function open(){
+      closeAll();
+      var sel=parse(native.value);
+      state.view=sel?new Date(sel.getFullYear(),sel.getMonth(),1):new Date();
+      state.years=state.view.getFullYear()-8; /* round23b: center current/selected year */
+      state.mode='days';
+      renderDays();
+      field.classList.add('open');
+    }
+    field.querySelector('.dp-trigger').onclick=function(e){e.stopPropagation();open()};
+    disp.addEventListener('click',function(e){e.stopPropagation();open()});
+    pop.addEventListener('click',function(e){e.stopPropagation()});
+    native.addEventListener('input',sync);
+    native.addEventListener('change',sync);
+    sync();
+  }
+
+  ['birthDate','dateFrom','dateTo'].forEach(setup);
+  document.addEventListener('click',closeAll);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+})();
+</script>
+
+<style>
+/* round24: summary line is supporting text, not a headline number.
+   round7 grouped .result-total with hero numbers and forced 30px/600. */
+.tool-card .result-total.age-summary{
+  font-size:15px!important;
+  font-weight:450!important;
+  line-height:1.65!important;
+  color:#2F3B45!important;
+  letter-spacing:0!important;
+}
+.tool-card .result-total.age-summary strong{
+  color:#0E7C7B!important;
+  font-weight:650!important;
+  font-size:16px!important;
+}
+</style>
+
+<style>
+/* round25: Date Interval numbers were the only green (#1a8a1a) element on the
+   page; align them with the Age tab numbers, the "Same duration as" figures
+   and the site accent, all #0E7C7B, so the three read as one consistent set. */
+.tool-card .result-item .num.green{color:#0E7C7B!important}
+
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+ </style>
+<script>
+/* round57: keep active tree item visible below the sticky brand on load */
+(function(){
+  function revealActive(){
+    var nav=document.querySelector('aside.tree-nav');
+    if(!nav)return;
+    var a=nav.querySelector('a.tn-item.active')||nav.querySelector('a.tn-home.active');
+    if(!a)return;
+    var brand=nav.querySelector('.tn-brand');
+    var reserve=brand?brand.getBoundingClientRect().height+8:10;
+    var aTop=a.offsetTop, aBot=aTop+a.offsetHeight;
+    var top=nav.scrollTop, bot=top+nav.clientHeight;
+    if(aTop<top+reserve || aBot>bot-6){
+      nav.scrollTop=Math.max(0,aTop-reserve-4);
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(revealActive,60);}
+  else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+})();
+</script>
+</body>
+</html>

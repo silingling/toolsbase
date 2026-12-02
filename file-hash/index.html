@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hash Calculator - SHA, MD5, RIPEMD, ED2K for Files & Data</title>
+  <meta name="description" content="Compute SHA-1/256/384/512, MD5, RIPEMD-160, ED2K and CRC-32 hashes for files, hex bytes or text — entirely in your browser. Batch files, spot duplicates, verify a known hash.">
+  <meta name="keywords" content="hash calculator, sha256 file, sha384, md5 file, ripemd160, ed2k hash, crc32 file, checksum verifier, duplicate file finder, hex hash">
+  <link rel="canonical" href="https://toolsbase.uk/file-hash/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+<meta property="og:title" content="Hash Calculator - SHA, MD5, RIPEMD, ED2K for Files & Data">
+  <meta property="og:description" content="Hash files, hex data or text with SHA, MD5, RIPEMD-160, ED2K and CRC-32. Runs locally in your browser.">
+  <meta property="og:url" content="https://toolsbase.uk/file-hash/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+  <style>
+    :root {
+      --tools-red: #0E7C7B; --tools-dark: #0A5F5E; --tools-light: #E7F2F1;
+      --accent: #0E7C7B; --accent-dark: #0A5F5E; --accent-2: #1D5B8C;
+      --ink: #171717; --muted: #3D4852; --faint: #6B7785;
+      --bg: #F7F8FA; --bg-card: #FFFFFF; --surface: #FFFFFF;
+      --line: #D8E0E8; --line-soft: #E8EDF2;
+      --radius: 8px; --mono: ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; scrollbar-gutter: stable; }
+    body { font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; color:var(--ink); font-weight:450; font-size:16px; background:var(--bg); line-height:1.55; min-height:100vh; margin:0; display:flex; flex-direction:column; }
+    body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%);z-index:200}
+    a { color:var(--accent); text-decoration:none; }
+    .container { max-width:1140px; margin:0 auto; padding:0 24px; }
+    nav { background:var(--surface); border-bottom:1px solid var(--line); padding:12px 0; position:sticky; top:0; z-index:100; }
+    nav .container { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .nav-brand { font-size:16px; font-weight:650; color:var(--ink); display:flex; align-items:center; gap:8px; }
+    .nav-links { display:flex; gap:24px; }
+    .nav-links a { font-size:14px; font-weight:500; color:var(--muted); padding:4px 0; }
+    .nav-links a:hover { color:var(--accent); text-decoration:none; }
+    .hero-compact { padding:28px 0 18px; text-align:left; }
+    .hero-compact h1 { font-size:28px; font-weight:700; color:var(--ink); letter-spacing:-.6px; margin:0; }
+    .hero-compact .hero-desc { font-size:14px; color:#333; margin-top:8px; line-height:1.6; }
+    .tool-section { padding:6px 0 34px; flex:1 0 auto; }
+    .tool-card { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:26px; max-width:820px; }
+    label { font-size:14px; font-weight:600; color:var(--ink); display:block; margin-bottom:7px; }
+    footer { border-top:1px solid var(--line); padding:16px 0; background:var(--surface); }
+    footer .foot-links { display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+    footer .foot-links a,footer .foot-links span { font-size:14px; color:var(--muted); }
+    @media(max-width:640px){ .container{padding:0 20px} .hero-compact{padding:22px 0 14px} .hero-compact h1{font-size:24px} .tool-card{padding:18px} }
+  
+/* round88: align top menu right edge with the 760px content card (menu was pinned to the 1140px nav container). calc() tracks container width so it stays aligned at any viewport. */
+nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
+
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+</style>
+  <script type="application/ld+json">
+  { "@context":"https://schema.org", "@type":"WebApplication", "name":"Hash Calculator",
+    "description":"Hash files, hex data or text with SHA, MD5, RIPEMD-160, ED2K and CRC-32 in your browser.",
+    "applicationCategory":"DeveloperApplication", "operatingSystem":"All" }
+  </script>
+  <style>
+  /* bright theme + tree nav */
+  :root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+  body:not(.dark){background:#FFFFFF!important}
+  aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+  aside.tree-nav::-webkit-scrollbar{width:6px}
+  aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+  aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+  aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+  aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+  aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+  body.has-tree nav .nav-brand{display:none!important}
+  aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+  aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+  aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+  aside.tree-nav details{border:none;margin:0}
+  aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+  aside.tree-nav summary::-webkit-details-marker{display:none}
+  aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+  aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+  aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+  aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+  aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+  body.has-tree{padding-left:230px}
+  @media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+  </style>
+  <script>
+  (function(){
+    var TREE=[
+      ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+      ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
+      ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+      ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+      ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+    ];
+    function build(){
+      if(document.querySelector('aside.tree-nav'))return;
+      var h='<aside class="tree-nav">';
+      h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt=""><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+      h+='<a class="tn-home" href="/">All tools</a>';
+      for(var i=0;i<TREE.length;i++){
+        h+='<details open><summary>'+TREE[i][0]+'</summary>';
+        var items=TREE[i][1];
+        for(var j=0;j<items.length;j++){ h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>'; }
+        h+='</details>';
+      }
+      h+='</aside>';
+      document.body.insertAdjacentHTML('afterbegin',h);
+      document.body.classList.add('has-tree');
+      var cur=location.pathname.replace(/index\.html$/,'');
+      var home=document.querySelector('aside.tree-nav a.tn-home');
+      if(home&&(cur==='/'||cur===''))home.classList.add('active');
+      var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+      for(var k=0;k<links.length;k++){
+        var href=links[k].getAttribute('href');
+        if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+          links[k].classList.add('active');
+          var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+        }
+      }
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+    else build();
+  })();
+  </script>
+  <style>
+  html.tree-ready body{padding-left:230px}
+  @media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+  </style>
+  <script>document.documentElement.classList.add('tree-ready');</script>
+  <style>
+  aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,0,0,.03)!important}
+  </style>
+
+  <style>
+  /* ===== File Hash layout ===== */
+  main{padding-top:6px!important}
+  .tool-card{max-width:820px!important}
+  .fh-card{box-shadow:none!important}
+  .fh-sec{margin-bottom:22px}
+  .fh-sec:last-child{margin-bottom:0}
+  .fh-sec>.fh-label{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+  .fh-sec>.fh-label span.lbl{font-size:14px;font-weight:600;color:var(--ink)}
+  .fh-sec>.fh-label span.hint{font-size:12px;color:var(--faint)}
+
+  .dropzone{border:2px dashed var(--line);border-radius:10px;padding:30px 20px;text-align:center;background:var(--bg);cursor:pointer;transition:.15s}
+  .dropzone:hover,.dropzone.drag{border-color:var(--accent);background:var(--tools-light)}
+  .dropzone .dz-icon{font-size:30px;line-height:1;color:var(--accent)}
+  .dropzone .dz-main{font-size:15px;font-weight:600;color:var(--ink);margin-top:10px}
+  .dropzone .dz-sub{font-size:13px;color:var(--faint);margin-top:5px}
+
+  .algo-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:20px;background:var(--surface);font-size:13.5px;color:var(--muted);cursor:pointer;user-select:none;transition:.15s}
+  .chip:hover{border-color:var(--accent);background:var(--tools-light)}
+  /* round79: selected = solid theme colour with white text; unselected = plain default surface */
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#FFFFFF;font-weight:600}
+  .chip.on:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+  .chip input{display:none}
+
+  .filelist{display:none;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .filelist.show{display:block}
+  .filelist .fl-head,.filelist .fl-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:9px 14px;font-size:13px}
+  .filelist .fl-head{background:var(--bg);font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
+  .filelist .fl-row{border-bottom:1px solid var(--line-soft);color:var(--ink)}
+  .filelist .fl-row:last-child{border-bottom:none}
+  .filelist .fl-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .filelist .fl-size{color:var(--faint);font-variant-numeric:tabular-nums}
+  .fl-x{border:0;background:transparent;color:var(--faint);cursor:pointer;font-size:17px;line-height:1;padding:2px 6px;border-radius:5px}
+  .fl-x:hover{background:var(--bg);color:#b00}
+
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  button.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;padding:10px 18px;border-radius:8px;cursor:pointer;transition:.15s}
+  button.btn:hover{border-color:var(--accent);color:var(--accent)}
+  button.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.btn.primary:hover{background:var(--accent-dark)}
+  button.btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn-copy-sm{border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12px;padding:4px 9px;border-radius:6px;cursor:pointer}
+  .btn-copy-sm:hover{border-color:var(--accent);color:var(--accent)}
+  .progress-wrap{display:none;margin-top:14px}
+  .progress-wrap.show{display:block}
+  .progress-bar{height:6px;background:var(--line-soft);border-radius:4px;overflow:hidden}
+  .progress-bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+  .progress-txt{font-size:12px;color:var(--faint);margin-top:6px}
+
+  .result-wrap{display:none}
+  .result-wrap.show{display:block}
+  .res-table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+  .res-table th,.res-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;word-break:break-all}
+  .res-table th{background:var(--bg);font-weight:600;color:var(--muted);font-size:12px}
+  .res-table td.filecell{font-weight:600;color:var(--ink);word-break:break-word}
+  .res-table .dupsize{font-size:11px;color:var(--faint);display:block;font-weight:400}
+  .hcell{display:flex;align-items:flex-start;gap:6px}
+  .hcell code{font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--ink);flex:1;word-break:break-all}
+  .hcell .btn-copy-sm{padding:2px 6px;font-size:11px;flex:none}
+  .hcell.match code{color:#0a7d3f;font-weight:700;background:#e8f7ee;border-radius:4px;padding:1px 4px}
+  .hcell.mismatch code{color:#9b1c1c;background:#fdecec;border-radius:4px;padding:1px 4px}
+  .dup-flag{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:700;color:#fff;background:#c77700;border-radius:4px;padding:1px 6px}
+
+  .verify-box{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg)}
+  .verify-row{display:grid;grid-template-columns:1fr 150px;gap:10px}
+  .verify-row input,.verify-row select{width:100%;border:1px solid var(--line);border-radius:7px;padding:9px 11px;font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--surface);outline:none}
+  .verify-row input:focus,.verify-row select:focus{border-color:var(--accent)}
+  .verify-row select{font-family:inherit}
+  .verify-status{font-size:12.5px;margin-top:9px;color:var(--faint)}
+  .verify-status.ok{color:#0a7d3f;font-weight:600}
+  .verify-status.bad{color:#9b1c1c;font-weight:600}
+
+  .textbox textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px 12px;font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--surface);outline:none;resize:vertical;min-height:70px}
+  .textbox textarea:focus{border-color:var(--accent)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+  .seg button{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;padding:7px 16px;cursor:pointer;transition:.15s}
+  .seg button:hover{background:#D8EFEB;color:var(--accent)}
+  .seg button.active{background:var(--accent);color:#fff}
+  .data-opt-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;min-height:29px}
+  .data-opt-row label{margin:0;font-size:13px;color:var(--muted)}
+  .data-opt-row .opt-hint{font-size:12px;color:var(--faint);margin-left:4px}
+  .enc-select{border:1px solid var(--line);border-radius:6px;padding:5px 10px;font-size:13px;color:var(--ink);background:var(--surface);outline:none;cursor:pointer}
+  .enc-select:focus{border-color:var(--accent)}
+  .data-hint{font-size:12px;color:var(--faint);margin-top:6px}
+  .data-hint.err{color:#b00}
+  .text-result{margin-top:12px;display:none}
+  .text-result.show{display:block}
+  .text-result .tr{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+  .text-result .tr:last-child{border-bottom:none}
+  .text-result .tr .an{font-size:13px;font-weight:600;color:var(--muted);width:74px;flex:none}
+  .text-result .tr code{font-family:var(--mono);font-size:12px;color:var(--ink);flex:1;word-break:break-all}
+
+  .selftest{font-size:12px;color:var(--faint);margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft)}
+  .selftest b{color:var(--accent)}
+  .selftest .fail{color:#b00}
+  .note{font-size:12px;color:var(--faint);line-height:1.6;margin-top:8px}
+  @media(max-width:640px){.verify-row{grid-template-columns:1fr}.res-table th,.res-table td{padding:6px}.dropzone{padding:22px 12px}}
+  /* round83: align card width with every other tool page (760px) and hide the developer self-test line */
+  main.tool-section .container .fh-card{max-width:760px!important}
+  .selftest{display:none!important}
+  /* round84: hero title and description share the same 760px content width as the card below */
+  .hero-compact .container h1,
+  .hero-compact .container .hero-desc{max-width:760px!important}
+  
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+/* round89: wrap the tool in the same thin-bordered white card as every other tool page.
+   This page has no .card base rule (only an unused .tool-card rule), so the card was borderless. */
+main.tool-section .container .fh-card{
+  border:1px solid var(--line)!important;
+  background:var(--surface)!important;
+  border-radius:8px!important;
+  padding:24px!important
+}
+/* round95: shrink algorithm chips to match the page's smaller controls (dropdowns/toggles are 12-13px; chips were 13.5px + bold when selected) */
+.chip{font-size:12px!important;padding:6px 11px!important}
+</style>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta name="theme-color" content="#0E7C7B"></head>
+<body>
+  <nav>
+    <div class="container">
+      <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22"> ToolsBase</a>
+      <div class="nav-links">
+        <a href="/">Tools</a>
+        <a href="/about.html">About</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero-compact">
+    <div class="container">
+      <h1>Hash Calculator</h1>
+      <p class="hero-desc">Compute SHA-1/256/384/512, MD5, RIPEMD-160, ED2K and CRC-32 hashes for files, hex bytes or text — entirely in your browser. Batch files, spot duplicates, verify a checksum.</p>
+    </div>
+  </div>
+
+  <main class="tool-section">
+    <div class="container">
+      <div class="card fh-card">
+
+        <div class="fh-sec">
+          <div class="fh-label"><span class="lbl">Algorithms</span><span class="hint">Select one or more — applies to files and data below</span></div>
+          <div class="algo-chips" id="algoChips">
+            <label class="chip on"><input type="checkbox" value="SHA-256" checked>SHA-256</label>
+            <label class="chip on"><input type="checkbox" value="MD5" checked>MD5</label>
+            <label class="chip on"><input type="checkbox" value="SHA-1" checked>SHA-1</label>
+            <label class="chip"><input type="checkbox" value="SHA-512">SHA-512</label>
+            <label class="chip on"><input type="checkbox" value="CRC32" checked>CRC-32</label>
+            <label class="chip"><input type="checkbox" value="SHA-384">SHA-384</label>
+            <label class="chip"><input type="checkbox" value="RIPEMD-160">RIPEMD-160</label>
+            <label class="chip"><input type="checkbox" value="ED2K">ED2K</label>
+          </div>
+        </div>
+
+        <div class="fh-sec">
+          <div class="fh-label"><span class="lbl">Files</span><span class="hint">Multiple files supported — drag &amp; drop files or a folder</span></div>
+          <div class="dropzone" id="dropzone" role="button" tabindex="0">
+            <div class="dz-icon">&#8681;</div>
+            <div class="dz-main">Drop files here, or click to browse</div>
+            <div class="dz-sub">Up to 100 MB per file · nothing is uploaded</div>
+          </div>
+          <input type="file" id="fileInput" multiple style="display:none">
+          <div class="filelist" id="filelist">
+            <div class="fl-head"><span>Name</span><span>Size</span><span></span></div>
+            <div id="fileRows"></div>
+          </div>
+          <div class="note" id="fileNote"></div>
+        </div>
+
+        <div class="fh-sec">
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="calcBtn">Calculate hashes</button>
+            <button type="button" class="btn" id="clearBtn">Clear all</button>
+            <button type="button" class="btn" id="copyAllBtn" style="display:none">Copy all as TSV</button>
+            <button type="button" class="btn" id="copyReportBtn" style="display:none">Copy as report</button>
+          </div>
+          <div class="progress-wrap" id="progressWrap">
+            <div class="progress-bar"><i id="progressBar"></i></div>
+            <div class="progress-txt" id="progressTxt">Working…</div>
+          </div>
+        </div>
+
+        <div class="fh-sec result-wrap" id="resultWrap">
+          <div class="fh-label"><span class="lbl">Results</span><span class="hint" id="dupSummary"></span></div>
+          <div style="overflow-x:auto"><table class="res-table" id="resTable"></table></div>
+          <div class="note">Hashes are computed locally — SHA with the browser's Web Crypto API, the rest with in-page JavaScript. CRC-32 is the standard IEEE / ZIP variant. Files are capped at 100 MB because the browser reads the whole file into memory; for larger inputs, hash a data fragment instead (below), or use a native tool.</div>
+        </div>
+
+        <div class="fh-sec">
+          <div class="fh-label"><span class="lbl">Verify a known hash</span><span class="hint">Checks every file result in the selected column</span></div>
+          <div class="verify-box">
+            <div class="verify-row">
+              <input type="text" id="verifyInput" placeholder="Paste expected hash (hex)…" spellcheck="false">
+              <select id="verifyAlgo">
+                <option value="SHA-256">SHA-256</option>
+                <option value="MD5">MD5</option>
+                <option value="SHA-1">SHA-1</option>
+                <option value="SHA-512">SHA-512</option>
+                <option value="CRC32">CRC-32</option>
+                <option value="SHA-384">SHA-384</option>
+                <option value="RIPEMD-160">RIPEMD-160</option>
+                <option value="ED2K">ED2K</option>
+              </select>
+            </div>
+            <div class="verify-status" id="verifyStatus">Enter a hash to compare against the results above.</div>
+          </div>
+        </div>
+
+        <div class="fh-sec textbox">
+          <div class="fh-label"><span class="lbl">Or hash a fragment of data</span></div>
+          <div class="seg" id="dataModeSeg" style="margin-bottom:12px">
+            <button type="button" data-dmode="text" class="active">Text</button>
+            <button type="button" data-dmode="hex">Hex bytes</button>
+          </div>
+          <div id="textPane">
+            <div class="data-opt-row">
+              <label for="textEnc" style="margin:0">Encoding</label>
+              <select id="textEnc" class="enc-select">
+                <option value="utf8" selected>UTF-8 (recommended)</option>
+                <option value="utf16le">UTF-16LE (= Unicode)</option>
+                <option value="utf16be">UTF-16BE</option>
+                <option value="gbk">GBK (= Chinese ANSI)</option>
+                <option value="latin1">Latin-1 (legacy)</option>
+              </select>
+              <span class="opt-hint">Same algorithms — no file needed</span>
+            </div>
+            <textarea id="textInput" maxlength="6000" placeholder="Type or paste text to hash… (max 6,000 characters)" spellcheck="false"></textarea>
+            <div class="data-hint" id="textHint"></div>
+          </div>
+          <div id="hexPane" style="display:none">
+            <div class="data-opt-row"><span class="opt-hint">Same algorithms — no file needed</span></div>
+            <textarea id="hexInput" maxlength="12000" placeholder="Paste hex bytes: 01 03 00 00 00 01 …  (spaces, commas, 0x prefixes and newlines all accepted; max 12,000 characters)" spellcheck="false"></textarea>
+            <div class="data-hint" id="hexHint">Enter hex bytes to see the parsed length.</div>
+          </div>
+          <div class="btn-row" style="margin-top:10px">
+            <button type="button" class="btn primary" id="textCalcBtn">Hash data</button>
+            <button type="button" class="btn" id="textCopyBtn">Copy results</button>
+          </div>
+          <div class="text-result" id="textResult"></div>
+        </div>
+
+        <div class="selftest" id="selftest">Self-test: running…</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-links">
+        <a href="/">Tools</a>
+        <a href="/about.html">About</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <span>© 2026 ToolsBase</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  'use strict';
+  (function(){
+    var $ = function(id){ return document.getElementById(id); };
+    var MAX_BYTES = 100*1024*1024; // 100 MB guard — keeps browser memory bounded (~2x file size peak)
+    var files = [];       // {name, size, file}
+    var results = [];     // {name, size, hashes:{algo:hex}}
+    var textResults = null;
+    var verifyMatch = function(a,b){ return String(a).toLowerCase()===String(b).toLowerCase(); };
+
+    /* ---------- CRC-32 (IEEE 802.3 / ZIP), table-driven ---------- */
+    var CRC_TABLE = (function(){
+      var t = new Uint32Array(256);
+      for (var i=0;i<256;i++){
+        var c=i;
+        for (var k=0;k<8;k++) c = (c&1) ? (0xEDB88320 ^ (c>>>1)) : (c>>>1);
+        t[i]=c>>>0;
+      }
+      return t;
+    })();
+    function crc32(bytes){
+      var c = 0xFFFFFFFF;
+      for (var i=0;i<bytes.length;i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c>>>8);
+      return ((c ^ 0xFFFFFFFF)>>>0).toString(16).padStart(8,'0');
+    }
+
+    /* ---------- MD5 (RFC 1321) ---------- */
+    function safeAdd(x,y){ var l=(x&0xFFFF)+(y&0xFFFF), m=(x>>16)+(y>>16)+(l>>16); return (m<<16)|(l&0xFFFF); }
+    function rol(num,cnt){ return (num<<cnt)|(num>>>(32-cnt)); }
+    var S=[7,12,17,22, 7,12,17,22, 7,12,17,22, 7,12,17,22,
+           5, 9,14,20, 5, 9,14,20, 5, 9,14,20, 5, 9,14,20,
+           4,11,16,23, 4,11,16,23, 4,11,16,23, 4,11,16,23,
+           6,10,15,21, 6,10,15,21, 6,10,15,21, 6,10,15,21];
+    var K=[];
+    for (var ki=0;ki<64;ki++) K[ki]=Math.floor(Math.abs(Math.sin(ki+1))*4294967296);
+    function md5(bytes){
+      var bitLen = bytes.length*8;
+      var paddedLen = (((bytes.length+8)>>6)+1)*64;
+      var data = new Uint8Array(paddedLen);
+      data.set(bytes);
+      data[bytes.length]=0x80;
+      var dv = new DataView(data.buffer);
+      dv.setUint32(paddedLen-8, bitLen>>>0, true);
+      dv.setUint32(paddedLen-4, Math.floor(bitLen/4294967296), true);
+      var a=0x67452301,b=0xefcdab89,c=0x98badcfe,d=0x10325476, x=new Array(16);
+      for (var off=0;off<data.length;off+=64){
+        for (var j=0;j<16;j++) x[j]=dv.getUint32(off+j*4,true);
+        var aa=a,bb=b,cc=c,dd=d;
+        for (var i=0;i<64;i++){
+          var f,g;
+          if (i<16){ f=(b&c)|(~b&d); g=i; }
+          else if (i<32){ f=(d&b)|(~d&c); g=(5*i+1)%16; }
+          else if (i<48){ f=b^c^d; g=(3*i+5)%16; }
+          else { f=c^(b|~d); g=(7*i)%16; }
+          var tmp = safeAdd(f, safeAdd(a, safeAdd(K[i], x[g])));
+          a=d; d=c; c=b;
+          b = safeAdd(b, rol(tmp, S[i]));
+        }
+        a=safeAdd(a,aa); b=safeAdd(b,bb); c=safeAdd(c,cc); d=safeAdd(d,dd);
+      }
+      var out='', arr=[a,b,c,d];
+      for (var n=0;n<4;n++){
+        var v=arr[n]>>>0;
+        out += ('0'+(v&0xFF).toString(16)).slice(-2)+('0'+((v>>>8)&0xFF).toString(16)).slice(-2)
+             + ('0'+((v>>>16)&0xFF).toString(16)).slice(-2)+('0'+((v>>>24)&0xFF).toString(16)).slice(-2);
+      }
+      return out;
+    }
+
+    function bytesToHexLE(arr){
+      var out='';
+      for (var n=0;n<arr.length;n++){
+        var v=arr[n]>>>0;
+        out += ('0'+(v&0xFF).toString(16)).slice(-2)+('0'+((v>>>8)&0xFF).toString(16)).slice(-2)
+             + ('0'+((v>>>16)&0xFF).toString(16)).slice(-2)+('0'+((v>>>24)&0xFF).toString(16)).slice(-2);
+      }
+      return out;
+    }
+
+    /* ---------- MD4 (RFC 1320) — base for ED2K, not exposed ---------- */
+    var MD4_S1=[3,7,11,19], MD4_S2=[3,5,9,13], MD4_S3=[3,9,11,15];
+    var MD4_M2=[0,4,8,12,1,5,9,13,2,6,10,14,3,7,11,15];
+    var MD4_M3=[0,8,4,12,2,10,6,14,1,9,5,13,3,11,7,15];
+    function md4(bytes){
+      var bitLen=bytes.length*8;
+      var paddedLen=(((bytes.length+8)>>6)+1)*64;
+      var data=new Uint8Array(paddedLen);
+      data.set(bytes); data[bytes.length]=0x80;
+      var dv=new DataView(data.buffer);
+      dv.setUint32(paddedLen-8, bitLen>>>0, true);
+      dv.setUint32(paddedLen-4, Math.floor(bitLen/4294967296), true);
+      var a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476, x=new Array(16);
+      for (var off=0;off<data.length;off+=64){
+        for (var j=0;j<16;j++) x[j]=dv.getUint32(off+j*4,true);
+        var a=a0,b=b0,c=c0,d=d0, t, k, s, m;
+        for (var i=0;i<16;i++){
+          k=i; s=MD4_S1[i%4]; m=i%4;
+          if(m===0) a=rol(safeAdd(safeAdd(a,(b&c)|(~b&d)),x[k]),s);
+          else if(m===1) d=rol(safeAdd(safeAdd(d,(a&b)|(~a&c)),x[k]),s);
+          else if(m===2) c=rol(safeAdd(safeAdd(c,(d&a)|(~d&b)),x[k]),s);
+          else b=rol(safeAdd(safeAdd(b,(c&d)|(~c&a)),x[k]),s);
+        }
+        for (var i=0;i<16;i++){
+          k=MD4_M2[i]; s=MD4_S2[i%4]; m=i%4;
+          if(m===0) a=rol(safeAdd(safeAdd(safeAdd(a,(b&c)|(b&d)|(c&d)),x[k]),0x5a827999),s);
+          else if(m===1) d=rol(safeAdd(safeAdd(safeAdd(d,(a&b)|(a&c)|(b&c)),x[k]),0x5a827999),s);
+          else if(m===2) c=rol(safeAdd(safeAdd(safeAdd(c,(d&a)|(d&b)|(a&b)),x[k]),0x5a827999),s);
+          else b=rol(safeAdd(safeAdd(safeAdd(b,(c&d)|(c&a)|(d&a)),x[k]),0x5a827999),s);
+        }
+        for (var i=0;i<16;i++){
+          k=MD4_M3[i]; s=MD4_S3[i%4]; m=i%4;
+          if(m===0) a=rol(safeAdd(safeAdd(safeAdd(a,b^c^d),x[k]),0x6ed9eba1),s);
+          else if(m===1) d=rol(safeAdd(safeAdd(safeAdd(d,a^b^c),x[k]),0x6ed9eba1),s);
+          else if(m===2) c=rol(safeAdd(safeAdd(safeAdd(c,d^a^b),x[k]),0x6ed9eba1),s);
+          else b=rol(safeAdd(safeAdd(safeAdd(b,c^d^a),x[k]),0x6ed9eba1),s);
+        }
+        a0=safeAdd(a0,a); b0=safeAdd(b0,b); c0=safeAdd(c0,c); d0=safeAdd(d0,d);
+      }
+      return bytesToHexLE([a0,b0,c0,d0]);
+    }
+
+    /* ---------- RIPEMD-160 (ISO/IEC 10118-3) ---------- */
+    var RMD_RL=[11,14,15,12,5,8,7,9,11,13,14,15,6,7,9,8,
+                7,6,8,13,11,9,7,15,7,12,15,9,11,7,13,12,
+                11,13,6,7,14,9,13,15,14,8,13,6,5,12,7,5,
+                11,12,14,15,14,15,9,8,9,14,5,6,8,6,5,12,
+                9,15,5,11,6,8,13,12,5,12,13,14,11,8,5,6];
+    var RMD_RR=[8,9,9,11,13,15,15,5,7,7,8,11,14,14,12,6,
+                9,13,15,7,12,8,9,11,7,7,12,7,6,15,13,11,
+                9,7,15,11,8,6,6,14,12,13,5,14,13,13,7,5,
+                15,5,8,11,14,14,6,14,6,9,12,9,12,5,15,8,
+                8,5,12,9,12,5,14,6,8,13,6,5,15,13,11,11];
+    var RMD_SL=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,
+                7,4,13,1,10,6,15,3,12,0,9,5,2,14,11,8,
+                3,10,14,4,9,15,8,1,2,7,0,6,13,11,5,12,
+                1,9,11,10,0,8,12,4,13,3,7,15,14,5,6,2,
+                4,0,5,9,7,12,2,10,14,1,3,8,11,6,15,13];
+    var RMD_SR=[5,14,7,0,9,2,11,4,13,6,15,8,1,10,3,12,
+                6,11,3,7,0,13,5,10,14,15,8,12,4,9,1,2,
+                15,5,1,3,7,14,6,9,11,8,12,2,10,0,4,13,
+                8,6,4,1,3,11,15,0,5,12,2,13,9,7,10,14,
+                12,15,10,4,1,5,8,7,6,2,13,14,0,3,9,11];
+    var RMD_KL=[0,0x5a827999,0x6ed9eba1,0x8f1bbcdc,0xa953fd4e];
+    var RMD_KR=[0x50a28be6,0x5c4dd124,0x6d703ef3,0x7a6d76e9,0];
+    function rmdF(j,x,y,z){
+      if(j<16) return x^y^z;
+      if(j<32) return (x&y)|(~x&z);
+      if(j<48) return (x|~y)^z;
+      if(j<64) return (x&z)|(y&~z);
+      return x^(y|~z);
+    }
+    function ripemd160(bytes){
+      var bitLen=bytes.length*8;
+      var paddedLen=(((bytes.length+8)>>6)+1)*64;
+      var data=new Uint8Array(paddedLen);
+      data.set(bytes); data[bytes.length]=0x80;
+      var dv=new DataView(data.buffer);
+      dv.setUint32(paddedLen-8, bitLen>>>0, true);
+      dv.setUint32(paddedLen-4, Math.floor(bitLen/4294967296), true);
+      var h0=0x67452301,h1=0xefcdab89,h2=0x98badcfe,h3=0x10325476,h4=0xc3d2e1f0, x=new Array(16);
+      for (var off=0;off<data.length;off+=64){
+        for (var j=0;j<16;j++) x[j]=dv.getUint32(off+j*4,true);
+        var al=h0,bl=h1,cl=h2,dl=h3,el=h4;
+        var ar=h0,br=h1,cr=h2,dr=h3,er=h4;
+        for (var i=0;i<80;i++){
+          var t = safeAdd(rol(safeAdd(safeAdd(safeAdd(al,rmdF(i,bl,cl,dl)),x[RMD_SL[i]]),RMD_KL[i>>4]),RMD_RL[i]),el);
+          al=el; el=dl; dl=rol(cl,10); cl=bl; bl=t;
+          var t2 = safeAdd(rol(safeAdd(safeAdd(safeAdd(ar,rmdF(79-i,br,cr,dr)),x[RMD_SR[i]]),RMD_KR[i>>4]),RMD_RR[i]),er);
+          ar=er; er=dr; dr=rol(cr,10); cr=br; br=t2;
+        }
+        var t3 = safeAdd(safeAdd(h1,cl),dr);
+        h1 = safeAdd(safeAdd(h2,dl),er);
+        h2 = safeAdd(safeAdd(h3,el),ar);
+        h3 = safeAdd(safeAdd(h4,al),br);
+        h4 = safeAdd(safeAdd(h0,bl),cr);
+        h0 = t3;
+      }
+      return bytesToHexLE([h0,h1,h2,h3,h4]);
+    }
+
+    /* ---------- ED2K: MD4 of chunk digests (9,728,640-byte chunks) ---------- */
+    var ED2K_CHUNK=9728000;
+    function md4Raw(bytes){
+      var hex=md4(bytes), out=new Uint8Array(16);
+      for (var i=0;i<16;i++) out[i]=parseInt(hex.substr(i*2,2),16);
+      return out;
+    }
+    function ed2k(bytes){
+      if (bytes.length<=ED2K_CHUNK) return md4(bytes);
+      var digests=[], off=0;
+      while (off<bytes.length){
+        digests.push(md4Raw(bytes.subarray(off, Math.min(off+ED2K_CHUNK,bytes.length))));
+        off+=ED2K_CHUNK;
+      }
+      var all=new Uint8Array(digests.length*16);
+      for (var i=0;i<digests.length;i++) all.set(digests[i], i*16);
+      return md4(all);
+    }
+
+    /* ---------- SHA via Web Crypto ---------- */
+    function hexOf(buffer){
+      var u=new Uint8Array(buffer), s='';
+      for (var i=0;i<u.length;i++) s+=('0'+u[i].toString(16)).slice(-2);
+      return s;
+    }
+    function sha(buffer, algo){
+      if (!window.crypto || !crypto.subtle) return Promise.reject(new Error('Web Crypto unavailable (use HTTPS or localhost)'));
+      return crypto.subtle.digest(algo, buffer).then(hexOf);
+    }
+    function selectedAlgos(){
+      var out=[];
+      var boxes=$('algoChips').querySelectorAll('input:checked');
+      for (var i=0;i<boxes.length;i++) out.push(boxes[i].value);
+      return out;
+    }
+    function computeOne(buffer, algo){
+      var bytes=new Uint8Array(buffer);
+      if (algo==='CRC32') return Promise.resolve(crc32(bytes));
+      if (algo==='MD5') return Promise.resolve(md5(bytes));
+      if (algo==='RIPEMD-160') return Promise.resolve(ripemd160(bytes));
+      if (algo==='ED2K') return Promise.resolve(ed2k(bytes));
+      return sha(buffer, algo); // SHA-1 / 256 / 384 / 512
+    }
+
+    /* ---------- file intake ---------- */
+    function fmtSize(n){
+      if (n<1024) return n+' B';
+      if (n<1048576) return (n/1024).toFixed(1)+' KB';
+      if (n<1073741824) return (n/1048576).toFixed(1)+' MB';
+      return (n/1073741824).toFixed(2)+' GB';
+    }
+    function addFiles(newFiles){
+      var note=[], added=0;
+      for (var i=0;i<newFiles.length;i++){
+        var f=newFiles[i];
+        if (f.size>MAX_BYTES){ note.push(f.name+' skipped (over 100 MB — files are read into browser memory)'); continue; }
+        if (files.some(function(x){ return x.name===f.name && x.size===f.size; })) continue;
+        files.push({name:f.name, size:f.size, file:f});
+        added++;
+      }
+      renderFiles();
+      $('fileNote').textContent = note.length ? note.join(' · ') : (added ? added+' file(s) added.' : '');
+      if (added) { $('resultWrap').classList.remove('show'); $('copyAllBtn').style.display='none'; $('copyReportBtn').style.display='none'; results=[]; }
+    }
+    function renderFiles(){
+      var rows='';
+      for (var i=0;i<files.length;i++){
+        rows += '<div class="fl-row"><span class="fl-name" title="'+esc(files[i].name)+'">'+esc(files[i].name)+'</span>'
+             +  '<span class="fl-size">'+fmtSize(files[i].size)+'</span>'
+             +  '<button class="fl-x" data-i="'+i+'" title="Remove">&times;</button></div>';
+      }
+      $('fileRows').innerHTML=rows;
+      $('filelist').classList.toggle('show', files.length>0);
+    }
+    function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+    function traverse(entry, out){
+      return new Promise(function(resolve){
+        if (entry.isFile){
+          entry.file(function(f){ out.push(f); resolve(); }, function(){ resolve(); });
+        } else if (entry.isDirectory){
+          var reader=entry.createReader(), all=[];
+          (function batch(){
+            reader.readEntries(function(entries){
+              if (!entries.length){
+                Promise.all(all.map(function(e){ return traverse(e,out); })).then(resolve);
+              } else { all=all.concat(Array.prototype.slice.call(entries)); batch(); }
+            }, function(){ resolve(); });
+          })();
+        } else resolve();
+      });
+    }
+    var dz=$('dropzone');
+    dz.addEventListener('click',function(){ $('fileInput').click(); });
+    dz.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('fileInput').click(); } });
+    $('fileInput').addEventListener('change',function(e){ addFiles(Array.prototype.slice.call(e.target.files)); this.value=''; });
+    ['dragenter','dragover'].forEach(function(ev){ dz.addEventListener(ev,function(e){ e.preventDefault(); dz.classList.add('drag'); }); });
+    ['dragleave','drop'].forEach(function(ev){ dz.addEventListener(ev,function(e){ e.preventDefault(); dz.classList.remove('drag'); }); });
+    dz.addEventListener('drop',function(e){
+      var dt=e.dataTransfer, items=dt.items;
+      if (items && items.length && items[0].webkitGetAsEntry){
+        var entries=[];
+        for (var i=0;i<items.length;i++){ var en=items[i].webkitGetAsEntry(); if(en) entries.push(en); }
+        Promise.all(entries.map(function(en){ return traverse(en,[]); })).then(function(arrs){
+          addFiles(arrs.reduce(function(a,b){ return a.concat(b); },[]));
+        });
+      } else addFiles(Array.prototype.slice.call(dt.files));
+    });
+    $('fileRows').addEventListener('click',function(e){
+      var b=e.target.closest('.fl-x'); if(!b) return;
+      files.splice(parseInt(b.dataset.i,10),1); renderFiles();
+      $('resultWrap').classList.remove('show'); $('copyAllBtn').style.display='none'; $('copyReportBtn').style.display='none'; results=[];
+    });
+
+    /* ---------- chips ---------- */
+    /* round79: derive highlight from checkbox state, so a stale hard-coded class can never show a false "selected" */
+    function syncChipStates(){
+      var chips=$('algoChips').querySelectorAll('.chip');
+      for (var i=0;i<chips.length;i++){
+        var box=chips[i].querySelector('input');
+        if(box) chips[i].classList.toggle('on', box.checked);
+      }
+    }
+    syncChipStates();
+    $('algoChips').addEventListener('change',function(e){
+      var chip=e.target.closest('.chip'); if(chip) chip.classList.toggle('on', e.target.checked);
+      applyVerify();
+    });
+
+    /* ---------- calculate ---------- */
+    function setProgress(p, txt){
+      $('progressWrap').classList.add('show');
+      $('progressBar').style.width=(p*100)+'%';
+      $('progressTxt').textContent=txt;
+    }
+    function nextFrame(){ return new Promise(function(r){ setTimeout(r,0); }); }
+    $('calcBtn').addEventListener('click',function(){
+      var algos=selectedAlgos();
+      if (!files.length){ $('fileNote').textContent='Add at least one file first.'; return; }
+      if (!algos.length){ $('fileNote').textContent='Select at least one algorithm.'; return; }
+      $('calcBtn').disabled=true;
+      results=[];
+      var total=files.length*algos.length, done=0;
+      (async function(){
+        try{
+          for (var i=0;i<files.length;i++){
+            var f=files[i];
+            setProgress(done/total, 'Reading '+f.name+'…');
+            var buf=await f.file.arrayBuffer();
+            await nextFrame();
+            var hashes={};
+            for (var j=0;j<algos.length;j++){
+              hashes[algos[j]]=await computeOne(buf, algos[j]);
+              done++;
+              setProgress(done/total, f.name+' → '+algos[j]);
+              await nextFrame();
+            }
+            results.push({name:f.name, size:f.size, hashes:hashes});
+          }
+          renderResults(algos);
+          setProgress(1,'Done — '+results.length+' file(s) hashed.');
+          $('copyAllBtn').style.display='inline-block'; $('copyReportBtn').style.display='inline-block';
+          setTimeout(function(){ $('progressWrap').classList.remove('show'); }, 1200);
+        }catch(err){
+          $('progressTxt').textContent='Error: '+err.message;
+        }finally{ $('calcBtn').disabled=false; }
+      })();
+    });
+
+    function renderResults(algos){
+      var head='<thead><tr><th style="width:180px">File</th>', i, j;
+      for (i=0;i<algos.length;i++) head+='<th>'+algos[i]+'</th>';
+      head+='</tr></thead><tbody>';
+      var body='';
+      // duplicate detection using first available strong algo
+      var keyAlgo = algos.indexOf('SHA-256')>-1?'SHA-256':algos[0];
+      var groups={};
+      for (i=0;i<results.length;i++){ var k=results[i].hashes[keyAlgo]; (groups[k]=groups[k]||[]).push(i); }
+      for (i=0;i<results.length;i++){
+        var r=results[i], dup=(groups[r.hashes[keyAlgo]]||[]).length>1;
+        body+='<tr><td class="filecell">'+esc(r.name)+'<span class="dupsize">'+fmtSize(r.size)+'</span>'
+            + (dup?'<span class="dup-flag">DUPLICATE HASH</span>':'')+'</td>';
+        for (j=0;j<algos.length;j++){
+          var a=algos[j], v=r.hashes[a]||'—';
+          body+='<td><div class="hcell" data-algo="'+a+'" data-val="'+v.toLowerCase()+'"><code title="'+v+'">'+v+'</code>'
+              + '<button class="btn-copy-sm" data-copy="'+v+'">Copy</button></div></td>';
+        }
+        body+='</tr>';
+      }
+      $('resTable').innerHTML=head+body+'</tbody>';
+      $('resultWrap').classList.add('show');
+      var dupGroups=0;
+      for (var g in groups) if (groups[g].length>1) dupGroups++;
+      $('dupSummary').textContent = dupGroups ? (dupGroups+' duplicate hash group(s) detected') : 'No duplicate hashes';
+      applyVerify();
+    }
+
+    /* ---------- copy ---------- */
+    function copyText(t){
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+      var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta);
+      return Promise.resolve();
+    }
+    $('resTable').addEventListener('click',function(e){
+      var b=e.target.closest('[data-copy]'); if(!b) return;
+      copyText(b.getAttribute('data-copy'));
+      var old=b.textContent; b.textContent='Copied'; setTimeout(function(){ b.textContent=old; },900);
+    });
+    $('copyAllBtn').addEventListener('click',function(){
+      var algos=selectedAlgos(), lines=[['File'].concat(algos.map(function(a){ return a==='CRC32'?'CRC-32':a; })).join('\t')];
+      results.forEach(function(r){ lines.push([r.name].concat(algos.map(function(a){ return r.hashes[a]||''; })).join('\t')); });
+      copyText(lines.join('\n'));
+      var b=$('copyAllBtn'), old=b.textContent; b.textContent='Copied!'; setTimeout(function(){ b.textContent=old; },900);
+    });
+    $('copyReportBtn').addEventListener('click',function(){
+      var algos=selectedAlgos();
+      if (!algos.length || !results.length) return;
+      function nameOf(a){ return a==='CRC32'?'CRC-32':a; }
+      var width=0;
+      algos.forEach(function(a){ width=Math.max(width,nameOf(a).length); });
+      var blocks=results.map(function(r){
+        var lines=[r.name+'  ('+fmtSize(r.size)+')'];
+        algos.forEach(function(a){
+          var nm=nameOf(a), pad='';
+          for (var i=nm.length;i<width;i++) pad+=' ';
+          lines.push('  '+nm+pad+' : '+(r.hashes[a]||''));
+        });
+        return lines.join('\n');
+      });
+      copyText(blocks.join('\n\n'));
+      var b=$('copyReportBtn'), old=b.textContent; b.textContent='Copied!'; setTimeout(function(){ b.textContent=old; },900);
+    });
+    $('textCopyBtn').addEventListener('click',function(){
+      if(!textResults) return;
+      copyText(textResults.map(function(x){ return (x.algo==='CRC32'?'CRC-32':x.algo)+'\t'+x.val; }).join('\n'));
+      var b=$('textCopyBtn'), old=b.textContent; b.textContent='Copied!'; setTimeout(function(){ b.textContent=old; },900);
+    });
+    $('clearBtn').addEventListener('click',function(){
+      files=[]; results=[]; textResults=null;
+      renderFiles();
+      $('fileNote').textContent='';
+      $('resultWrap').classList.remove('show');
+      $('copyAllBtn').style.display='none'; $('copyReportBtn').style.display='none';
+      $('progressWrap').classList.remove('show');
+      $('textInput').value=''; $('hexInput').value='';
+      $('hexHint').className='data-hint'; $('hexHint').textContent='';
+      $('textHint').className='data-hint'; $('textHint').textContent='';
+      $('textResult').classList.remove('show');
+      $('verifyInput').value=''; applyVerify();
+    });
+
+    /* ---------- verify ---------- */
+    function applyVerify(){
+      var val=$('verifyInput').value.trim().toLowerCase();
+      var algo=$('verifyAlgo').value;
+      var cells=$('resTable').querySelectorAll('.hcell');
+      cells.forEach(function(c){
+        c.classList.remove('match','mismatch');
+        if (!val) return;
+        if (c.getAttribute('data-algo')!==algo) return;
+        c.classList.add( c.getAttribute('data-val')===val ? 'match' : 'mismatch' );
+      });
+      var st=$('verifyStatus');
+      st.className='verify-status';
+      if (!val){ st.textContent='Enter a hash to compare against the results above.'; return; }
+      if (!results.length){ st.textContent='Calculate file hashes first.'; return; }
+      var n=0, tot=0;
+      results.forEach(function(r){ if (r.hashes[algo]!==undefined){ tot++; if (verifyMatch(r.hashes[algo],val)) n++; } });
+      if (!tot){ st.textContent='No results for '+algo+' — enable it and recalculate.'; return; }
+      if (n>0){ st.className='verify-status ok'; st.textContent='MATCH — '+n+' of '+tot+' file(s) match this '+algo+' hash.'; }
+      else { st.className='verify-status bad'; st.textContent='NO MATCH — none of the '+tot+' file(s) match.'; }
+    }
+    $('verifyInput').addEventListener('input',applyVerify);
+    $('verifyAlgo').addEventListener('change',applyVerify);
+
+    /* round94b: GBK (CP936) encoder — reverse-build the map from the browser native GBK decoder (zero embedded data, built lazily on first GBK use) */
+    var GBK_MAP=null;
+    function gbkMap(){
+      if(GBK_MAP) return GBK_MAP;
+      var m=new Map(), td;
+      try{ td=new TextDecoder("gbk",{fatal:true}); }catch(e){ return m; }
+      for(var lead=0x81;lead<=0xFE;lead++){
+        for(var trail=0x40;trail<=0xFE;trail++){
+          if(trail===0x7F) continue;
+          try{
+            var s=td.decode(new Uint8Array([lead,trail]));
+            if(s.length===1 && s.charCodeAt(0)>0x7F && !m.has(s)) m.set(s,(lead<<8)|trail);
+          }catch(e){}
+        }
+      }
+      GBK_MAP=m; return m;
+    }
+    function encodeGbk(txt){
+      var m=gbkMap(), out=[];
+      for(var i=0;i<txt.length;i++){
+        var c=txt.charAt(i);
+        if(c.charCodeAt(0)<0x80){ out.push(c.charCodeAt(0)); continue; }
+        var g=m.get(c);
+        if(g===undefined){ out.push(0x3F); } else { out.push(g>>8, g&0xFF); }
+      }
+      return new Uint8Array(out);
+    }
+    /* ---------- data hashing: text (with encoding) or raw hex bytes ---------- */
+    var dataMode='text';
+    $('dataModeSeg').addEventListener('click',function(e){
+      var b=e.target.closest('[data-dmode]'); if(!b) return;
+      dataMode=b.getAttribute('data-dmode');
+      this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('active', x===b); });
+      $('textPane').style.display = dataMode==='text'?'':'none';
+      $('hexPane').style.display  = dataMode==='hex' ?'':'none';
+      $('hexHint').className='data-hint';
+      $('hexHint').textContent='';
+    });
+    function encodeText(txt, enc){
+      if (enc==='utf8') return new TextEncoder().encode(txt);
+      if (enc==='gbk') return encodeGbk(txt);
+      if (enc==='latin1'){
+        var a=new Uint8Array(txt.length);
+        for (var i=0;i<txt.length;i++) a[i]=txt.charCodeAt(i)&0xFF;
+        return a;
+      }
+      // utf16le / utf16be: one 16-bit code unit per JS char
+      var le = enc==='utf16le', out=new Uint8Array(txt.length*2);
+      for (var j=0;j<txt.length;j++){
+        var u=txt.charCodeAt(j)&0xFFFF;
+        if (le){ out[j*2]=u&0xFF; out[j*2+1]=(u>>8)&0xFF; }
+        else   { out[j*2]=(u>>8)&0xFF; out[j*2+1]=u&0xFF; }
+      }
+      return out;
+    }
+    function parseHex(str){
+      var cleaned=str.replace(/0x/gi,'').replace(/[\s,;:]/g,'');
+      if (!cleaned) return {bytes:new Uint8Array(0), err:''};
+      if (!/^[0-9a-fA-F]+$/.test(cleaned)) return {bytes:null, err:'Invalid hex characters — only 0-9, A-F allowed.'};
+      if (cleaned.length%2!==0) return {bytes:null, err:'Odd number of hex digits — bytes need pairs (e.g. 01 03 00).'};
+      var out=new Uint8Array(cleaned.length/2);
+      for (var i=0;i<out.length;i++) out[i]=parseInt(cleaned.substr(i*2,2),16);
+      return {bytes:out, err:''};
+    }
+    /* round82: live character counters for the fragment inputs */
+    function countText(){
+      var n=$('textInput').value.length, h=$('textHint');
+      h.className='data-hint'+(n>=6000?' err':'');
+      h.textContent=n?'N / 6,000 characters'.replace('N',n.toLocaleString())+ (n>=6000?' — limit reached':'') : '';
+    }
+    $('textInput').addEventListener('input',countText);
+    $('hexInput').addEventListener('input',function(){
+      var p=parseHex(this.value), hint=$('hexHint'), n=this.value.length;
+      hint.className='data-hint'+(p.err?' err':'');
+      var cnt=n?' · '+n.toLocaleString()+' / 12,000 chars'+(n>=12000?' — limit reached':''):'';
+      hint.textContent = p.err ? p.err+cnt : (this.value.trim()? p.bytes.length+' byte(s) parsed.'+cnt : (cnt?cnt.slice(3):''));
+    });
+    $('textCalcBtn').addEventListener('click',function(){
+      var algos=selectedAlgos(), hint=$('hexHint'), bytes;
+      if (!algos.length){ $('textResult').innerHTML='<div class="note">Select at least one algorithm.</div>'; $('textResult').classList.add('show'); return; }
+      if (dataMode==='hex'){
+        var p=parseHex($('hexInput').value);
+        if (p.err || !p.bytes || !p.bytes.length){
+          hint.className='data-hint err';
+          hint.textContent = p.err || 'Enter at least one hex byte.';
+          $('textResult').classList.remove('show');
+          return;
+        }
+        bytes=p.bytes;
+        hint.className='data-hint'; hint.textContent=p.bytes.length+' byte(s) hashed.';
+      } else {
+        bytes=encodeText($('textInput').value, $('textEnc').value);
+        if (!bytes.length){
+          $('textResult').innerHTML='<div class="note">Enter some text to hash.</div>';
+          $('textResult').classList.add('show'); return;
+        }
+      }
+      var buffer=bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset+bytes.byteLength);
+      Promise.all(algos.map(function(a){ return computeOne(buffer,a).then(function(v){ return {algo:a,val:v}; }); })).then(function(arr){
+        textResults=arr;
+        $('textResult').innerHTML=arr.map(function(x){ return '<div class="tr"><span class="an">'+x.algo+'</span><code>'+x.val+'</code>'
+          + '<button class="btn-copy-sm" data-tcopy="'+x.val+'">Copy</button></div>'; }).join('');
+        $('textResult').classList.add('show');
+      });
+    });
+    $('textResult').addEventListener('click',function(e){
+      var b=e.target.closest('[data-tcopy]'); if(!b) return;
+      copyText(b.getAttribute('data-tcopy'));
+      var old=b.textContent; b.textContent='Copied'; setTimeout(function(){ b.textContent=old; },900);
+    });
+
+    /* ---------- self-test (known vectors) ---------- */
+    (function(){
+      var enc=new TextEncoder();
+      var abc=enc.encode('abc').buffer;
+      var nums=enc.encode('123456789');
+      var abcBytes=new Uint8Array(abc);
+      var tests=[
+        ['MD5("abc")', md5(abcBytes), '900150983cd24fb0d6963f7d28e17f72'],
+        ['CRC32("123456789")', crc32(nums), 'cbf43926'],
+        ['RIPEMD-160("abc")', ripemd160(abcBytes), '8eb208f7e05d987a9b044a8e98c6b087f15a0bfc'],
+        ['MD4("abc")', md4(abcBytes), 'a448017aaf21d8525fc10ae87aa6729d'],
+        ['ED2K("abc")', ed2k(abcBytes), 'a448017aaf21d8525fc10ae87aa6729d'],
+        ['GBK("中文")', md5(encodeGbk('中文')), 'bcce109775e8e1972e9f5fcda3e12895']
+      ];
+      Promise.all([
+        sha(abc,'SHA-1'), sha(abc,'SHA-256'), sha(abc,'SHA-384'), sha(abc,'SHA-512')
+      ]).then(function(v){
+        tests.push(['SHA-1("abc")', v[0], 'a9993e364706816aba3e25717850c26c9cd0d89d']);
+        tests.push(['SHA-256("abc")', v[1], 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad']);
+        tests.push(['SHA-384("abc")', v[2], 'cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7']);
+        tests.push(['SHA-512("abc")', v[3], 'ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f']);
+        var pass=0, html='Self-test: ';
+        tests.forEach(function(t){ if (t[1]===t[2]) pass++; else html+='<span class="fail">'+t[0]+' FAIL('+t[1]+')</span> '; });
+        $('selftest').innerHTML = html + '<b>'+pass+'/'+tests.length+' passed</b> — known-answer vectors (NIST / RFC 1320 / RFC 1321 / ISO / ZIP).';
+      }).catch(function(err){
+        $('selftest').innerHTML='Self-test: <span class="fail">unavailable: '+err.message+'</span>';
+      });
+    })();
+  })();
+  </script>
+  <script>
+  /* round76: keep active tree item visible below the sticky brand on load (matches other tool pages) */
+  (function(){
+    function revealActive(){
+      var nav=document.querySelector('aside.tree-nav');
+      if(!nav)return;
+      var a=nav.querySelector('a.tn-item.active')||nav.querySelector('a.tn-home.active');
+      if(!a)return;
+      var brand=nav.querySelector('.tn-brand');
+      var reserve=brand?brand.getBoundingClientRect().height+8:10;
+      var aTop=a.offsetTop, aBot=aTop+a.offsetHeight;
+      var top=nav.scrollTop, bot=top+nav.clientHeight;
+      if(aTop<top+reserve || aBot>bot-6){ nav.scrollTop=Math.max(0,aTop-reserve-4); }
+    }
+    if(document.readyState==='complete'){setTimeout(revealActive,60);}
+    else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+  })();
+  </script>
+</body>
+</html>

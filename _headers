@@ -1,0 +1,30 @@
+# Static assets - cache 30 days at edge, 7 days in browser
+*.css
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+*.js
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+*.png
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+*.jpg
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+*.svg
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+*.ico
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+*.woff2
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+*.webp
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+
+# HTML - cache 5 min at edge, 1 min in browser (dev mode)
+# 安全头说明：全站有 55 个内联 <script> 与 120 处内联事件处理器（onclick 等），
+# 一旦下 script-src 'self' 会让所有工具失效；因此 CSP 只保留不限脚本的三条指令，
+# 要做严格 CSP 必须先重构为外部脚本 + addEventListener。
+/*
+  Cache-Control: public, max-age=60, s-maxage=300
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; form-action 'self'
