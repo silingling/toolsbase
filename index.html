@@ -269,7 +269,10 @@ nav .nav-links{margin-left:auto!important}
 .pop-list{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px 20px!important}
 .pop-list a{min-width:0!important}
 @media(max-width:640px){.pop-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
- </style>
+ 
+/* mobile: remove default blue tap-highlight flash on tap */
+*{-webkit-tap-highlight-color:transparent}
+</style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
 <body>

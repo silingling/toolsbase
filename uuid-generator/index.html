@@ -379,7 +379,10 @@ nav .nav-links{margin-left:auto!important}
 @media(max-width:640px){nav .container{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}nav .nav-brand{flex:none!important;white-space:nowrap!important}nav .nav-links{justify-content:flex-end!important;flex-wrap:nowrap!important;margin-left:auto!important;flex:none!important}}
 /* mobile: keep Format select inside the card */
 @media(max-width:640px){.controls .ctrl-group{width:100%!important;min-width:0!important;flex:1 1 100%!important}.format-select{flex:1 1 0%!important;width:0!important;min-width:0!important;max-width:none!important}}
- </style>
+ 
+/* mobile: remove default blue tap-highlight flash on tap */
+*{-webkit-tap-highlight-color:transparent}
+</style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
 <body>
