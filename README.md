@@ -10,7 +10,7 @@ A collection of free, fast, privacy-friendly online tools — calculators, conve
 
 ## About
 
-ToolsBase provides 25+ browser-based utilities across calculators, converters, creative tools, text tools and developer tools. No sign-up, no uploads — your data stays in your browser.
+ToolsBase provides 25 browser-based utilities across calculators, converters, creative tools, text tools and developer tools. No sign-up, no uploads — your data stays in your browser.
 
 ## Tools
 
@@ -23,6 +23,18 @@ ToolsBase provides 25+ browser-based utilities across calculators, converters, c
 **Text (3)** — Word Counter, UUID Generator, Countdown Timer
 
 **Developer (7)** — Regex Tester, Base64 Encoder / Decoder, Formats Converter, HTML ↔ Markdown, Text Diff, Line Sorter, JSON Viewer & Formatter
+
+## Maintenance
+
+Tool counts across the site are derived from the homepage tool list — never edited by hand.
+
+After adding or removing a tool (add/remove a `.tool-row` in `index.html` and the matching tool directory), run:
+
+```
+python sync_tool_counts.py
+```
+
+This updates the meta/OG/Twitter/JSON-LD descriptions, search placeholder, FAQ count, per-category badges, the About page, and the tool count above — all in one pass. If the homepage tool count and the number of tool directories disagree, the script prints a warning.
 
 ## License
 
