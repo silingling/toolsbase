@@ -597,10 +597,10 @@ function drawWheel() {
     ctx.rotate(start + arc / 2);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 17px Inter, sans-serif';
-    ctx.textAlign = 'right';
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const label = items[i].length > 8 ? items[i].slice(0, 7) + '…' : items[i];
-    ctx.fillText(label, r - 20, 0);
+    ctx.fillText(label, r * 0.62, 0);
     ctx.restore();
   }
 }

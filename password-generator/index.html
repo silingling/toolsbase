@@ -98,7 +98,7 @@
       display: flex; align-items: center; justify-content: center;
     }
     .password-display .btn-icon:hover { background: var(--tools-dark); transform: scale(1.05); }
-    .password-display .btn-icon.copied { background: #2e7d32; }
+    .password-display .btn-icon.copied { background: var(--tools-red); }
 
     .strength-bar {
       height: 6px; background: #E4E9F0; border-radius: 3px;
@@ -141,7 +141,7 @@
 
     .toast {
       position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
-      background: #2e7d32; color: #fff; padding: 12px 24px;
+      background: var(--tools-red); color: #fff; padding: 12px 24px;
       border-radius: 50px; font-size: 14px; font-weight: 600;
       opacity: 0; transition: opacity .3s; pointer-events: none;
     }
@@ -431,7 +431,7 @@ nav .nav-links{margin-left:auto!important}
   background:var(--tools-red)!important;color:#fff!important;border-color:var(--tools-red)!important;
 }
 .tool-card .password-display .btn-icon#copyBtn.copied{
-  background:#2e7d32!important;color:#fff!important;border-color:#2e7d32!important;
+  background:#0E7C7B!important;color:#fff!important;border-color:#0E7C7B!important;
 }
 /* mobile: keep both buttons inside the card (no overflow) */
 @media(max-width:640px){
@@ -662,11 +662,17 @@ function copyPassword() {
   navigator.clipboard.writeText(input.value).then(() => {
     btn.textContent = 'Copied!';
     btn.classList.add('copied');
+    btn.style.setProperty('background', '#0E7C7B', 'important');
+    btn.style.setProperty('color', '#fff', 'important');
+    btn.style.setProperty('border-color', '#0E7C7B', 'important');
     const toast = document.getElementById('toast');
     toast.classList.add('show');
     setTimeout(() => {
       btn.textContent = 'Copy';
       btn.classList.remove('copied');
+      btn.style.removeProperty('background');
+      btn.style.removeProperty('color');
+      btn.style.removeProperty('border-color');
       toast.classList.remove('show');
     }, 2000);
   }).catch(() => {
