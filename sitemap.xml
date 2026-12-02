@@ -7,19 +7,19 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://toolsbase.uk/about.html</loc>
+    <loc>https://toolsbase.uk/about</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://toolsbase.uk/privacy.html</loc>
+    <loc>https://toolsbase.uk/privacy</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://toolsbase.uk/terms.html</loc>
+    <loc>https://toolsbase.uk/terms</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

@@ -31,9 +31,9 @@ SITEMAP = os.path.join(ROOT, "sitemap.xml")
 SITE = "https://toolsbase.uk"
 STATIC_LOCS = [
     SITE + "/",
-    SITE + "/about.html",
-    SITE + "/privacy.html",
-    SITE + "/terms.html",
+    SITE + "/about",
+    SITE + "/privacy",
+    SITE + "/terms",
 ]
 
 
