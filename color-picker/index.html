@@ -236,7 +236,7 @@ body.has-tree{padding-left:230px}
   function build(){
     if(document.querySelector('aside.tree-nav'))return;
     var h='<aside class="tree-nav">';
-    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt=""><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt="ToolsBase"><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
     h+='<a class="tn-home" href="/">All tools</a>';
     for(var i=0;i<TREE.length;i++){
       h+='<details open><summary>'+TREE[i][0]+'</summary>';
@@ -373,7 +373,7 @@ nav .nav-links{margin-left:auto!important}
 <body>
 <nav>
   <div class="container">
-    <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22"> ToolsBase</a>
+    <a class="nav-brand" href="/"><img src="/assets/logo.svg" alt="ToolsBase" width="22" height="22"> ToolsBase</a>
     <div class="nav-links">
       <a href="/">Tools</a>
       <a href="/about">About</a>
