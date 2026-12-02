@@ -39,3 +39,5 @@ This updates the meta/OG/Twitter/JSON-LD descriptions, search placeholder, FAQ c
 ## License
 
 © 2026 ToolsBase. All rights reserved.
+
+<!-- Deploy verification: 2026-12-02 — triggers a fresh Cloudflare Pages build with the latest main. -->
