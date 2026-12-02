@@ -265,6 +265,10 @@ nav .nav-links{margin-left:auto!important}
 @media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
 /* round110: FAQ question text one step larger (15px -> 16px, matching body/hero/tool names) */
 .faq summary{font-size:16px!important}
+/* FEATURED TOOLS: align the links into an even grid instead of ragged flex-wrap */
+.pop-list{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px 20px!important}
+.pop-list a{min-width:0!important}
+@media(max-width:640px){.pop-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
  </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
