@@ -385,6 +385,8 @@ nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing
 nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
 nav .nav-links{margin-left:auto!important}
 @media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+/* mobile: brand left-aligned, links inline (match Hash Calculator) */
+@media(max-width:640px){nav .container{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}nav .nav-brand{flex:none!important;white-space:nowrap!important}nav .nav-links{justify-content:flex-end!important;flex-wrap:nowrap!important;margin-left:auto!important;flex:none!important}}
  </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
