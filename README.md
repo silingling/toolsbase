@@ -34,7 +34,7 @@ After adding or removing a tool (add/remove a `.tool-row` in `index.html` and th
 python sync_tool_counts.py
 ```
 
-This updates the meta/OG/Twitter/JSON-LD descriptions, search placeholder, FAQ count, per-category badges, the About page, and the tool count above — all in one pass. If the homepage tool count and the number of tool directories disagree, the script prints a warning.
+This updates the meta/OG/Twitter/JSON-LD descriptions, search placeholder, FAQ count, per-category badges, the About page, the tool count above, and the tool URLs in `sitemap.xml` — all in one pass. If the homepage tool count and the number of tool directories disagree, or a tool page canonical does not match its homepage link, the script prints a warning.
 
 ## License
 
