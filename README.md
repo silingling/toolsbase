@@ -36,6 +36,17 @@ python sync_tool_counts.py
 
 This updates the meta/OG/Twitter/JSON-LD descriptions, search placeholder, FAQ count, per-category badges, the About page, the tool count above, and the tool URLs in `sitemap.xml` — all in one pass. If the homepage tool count and the number of tool directories disagree, or a tool page canonical does not match its homepage link, the script prints a warning.
 
+### Search engine notification (IndexNow)
+
+On every push to `main`, `.github/workflows/indexnow.yml` waits for the Cloudflare Pages deployment to finish, then submits all `sitemap.xml` URLs to IndexNow. This notifies Bing, Yandex, Naver, Seznam and Yep of content changes within minutes instead of waiting for a crawl. Google does not take part in IndexNow.
+
+The verification key lives at the site root (`9023b7c36c6f4c82a1d02e50cab90805.txt`); no secrets or extra setup are needed. To submit manually, or after fixing a missed deployment:
+
+```
+python submit_indexnow.py          # all sitemap URLs
+python submit_indexnow.py --dry-run # preview the payload without sending
+```
+
 ## License
 
 © 2026 ToolsBase. All rights reserved.

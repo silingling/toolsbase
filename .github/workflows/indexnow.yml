@@ -1,0 +1,46 @@
+name: IndexNow
+
+# Notify IndexNow (Bing, Yandex, Naver, Seznam, Yep) whenever main is updated.
+# Google does not participate in IndexNow.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Wait until the Cloudflare Pages deployment for this commit is done,
+      # so crawlers fetch the new content rather than the previous build.
+      - name: Wait for Cloudflare Pages deployment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.sha }}
+        run: |
+          for i in $(seq 1 60); do
+            result=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs" \
+              --jq '.check_runs[] | select(.name | test("Cloudflare|Pages"; "i")) | .status + ":" + (.conclusion // "")' \
+              2>/dev/null | head -n 1)
+            if echo "$result" | grep -q '^completed:success$'; then
+              echo "Cloudflare Pages deployment succeeded for ${SHA}"
+              exit 0
+            fi
+            if echo "$result" | grep -q '^completed:'; then
+              echo "Cloudflare Pages deployment did not succeed (${result}); submitting anyway"
+              exit 0
+            fi
+            echo "Waiting for Cloudflare Pages deployment... ($i/60) [${result:-no check run yet}]"
+            sleep 10
+          done
+          echo "Timed out waiting for deployment; submitting anyway"
+
+      - name: Submit sitemap URLs to IndexNow
+        run: python3 submit_indexnow.py
