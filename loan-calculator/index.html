@@ -1026,6 +1026,7 @@ function copySummary() {
 }
 
 function exportCSV() {
+  if (!window.confirm('Export the amortization schedule as a CSV file?')) return;
   const cfg = getCurrencyConfig();
   const sym = cfg.sym;
   const amount = parseFloat(document.getElementById('loanAmount').value) || 0;
@@ -1037,16 +1038,12 @@ function exportCSV() {
 
   const monthlyRate = (rate / 100) / 12;
   const numPayments = years * 12;
-  const fmt = (n) => sym + n.toFixed(cfg.decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const fmtRaw = (n) => n.toFixed(cfg.decimals);
-
   const method = currentMethod === 'installment' ? 'Equal Installment' : 'Equal Principal';
 
-  // Build rows
   let rows = [['#', 'Payment', 'Principal', 'Interest', 'Balance']];
 
   if (currentMethod === 'installment') {
-    // 0% 利率时本息公式会得到 0/0，退化为等额本金
     const payment = rate === 0
       ? principal / numPayments
       : principal * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / (Math.pow(1 + monthlyRate, numPayments) - 1);
@@ -1069,135 +1066,188 @@ function exportCSV() {
   }
 
   const csv = rows.map(function(r) { return r.join(','); }).join('\n');
-  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = 'amortization-' + method.toLowerCase().replace(' ', '-') + '-' + years + 'yr.csv';
-  a.click();
-  URL.revokeObjectURL(url);
+  downloadBlob(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }),
+    'amortization-' + method.toLowerCase().replace(' ', '-') + '-' + years + 'yr.csv');
 }
 
-function exportPDF() {
-  // Gather data (same as Copy Summary)
-  const cfg = getCurrencyConfig();
-  const sym = cfg.sym;
-  const dec = cfg.decimals;
-  const fmt = function(n) { return sym + Number(n).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () {
+    if (document.body.contains(a)) document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 1000);
+}
 
-  const amount = parseFloat(document.getElementById('loanAmount').value) || 0;
-  const down = parseFloat(document.getElementById('downPayment').value) || 0;
-  const rate = parseFloat(document.getElementById('interestRate').value) || 0;
-  const years = parseInt(document.getElementById('loanTerm').value) || 1;
-  const method = currentMethod === 'installment' ? 'Equal Installment' : 'Equal Principal';
+/* Minimal PDF writer: base-14 fonts + WinAnsiEncoding, no external library. */
+function pdfText(str) {
+  str = String(str);
+  var out = '';
+  for (var i = 0; i < str.length; i++) {
+    var cp = str.charCodeAt(i);
+    if (cp === 0x20A9) { out += 'KRW'; continue; }   // won-sign: not in WinAnsi
+    if (cp === 0x20B9) { out += 'INR'; continue; }   // rupee: not in WinAnsi
+    var b;
+    if (cp >= 32 && cp <= 126) b = cp;
+    else if (cp === 0x20AC) b = 0x80;
+    else if (cp >= 0xA0 && cp <= 0xFF) b = cp;
+    else if (cp === 0x2018) b = 0x91;
+    else if (cp === 0x2019) b = 0x92;
+    else if (cp === 0x201C) b = 0x93;
+    else if (cp === 0x201D) b = 0x94;
+    else if (cp === 0x2013) b = 0x96;
+    else if (cp === 0x2014) b = 0x97;
+    else if (cp === 0x2022) b = 0x95;
+    else b = 0x3F;
+    if (b === 0x5C || b === 0x28 || b === 0x29) out += '\\' + String.fromCharCode(b);
+    else if (cp >= 32 && cp <= 126) out += String.fromCharCode(b);
+    else out += '\\' + ('000' + b.toString(8)).slice(-3);
+  }
+  return out;
+}
 
+function buildLoanPDFBlob() {
+  var cfg = getCurrencyConfig(), sym = cfg.sym, dec = cfg.decimals;
+  var fmt = function (n) { return sym + Number(n).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  var amount = parseFloat(document.getElementById('loanAmount').value) || 0;
+  var down = parseFloat(document.getElementById('downPayment').value) || 0;
+  var rate = parseFloat(document.getElementById('interestRate').value) || 0;
+  var years = parseInt(document.getElementById('loanTerm').value) || 1;
+  var method = currentMethod === 'installment' ? 'Equal Installment' : 'Equal Principal';
   var amortRows = generateAmortData();
 
-  // Build amortization HTML rows with inline alternating backgrounds (avoids window.open / popup blockers)
-  var tableRows = '';
+  var TEAL = [0.055, 0.486, 0.482], DARK = [0.13, 0.13, 0.13], MUTED = [0.42, 0.42, 0.42], WHITE = [1, 1, 1];
+  var PW = 595, PH = 842, M = 42;
+  var pages = [], cur = '', y = 0;
+
+  function newPage() { if (cur) pages.push(cur); cur = ''; y = PH - M; }
+  function rgb(c) { return c[0].toFixed(3) + ' ' + c[1].toFixed(3) + ' ' + c[2].toFixed(3); }
+  function txt(s, x, size, font, col) {
+    cur += 'BT /' + font + ' ' + size + ' Tf ' + rgb(col || DARK) + ' rg ' +
+      x.toFixed(1) + ' ' + y.toFixed(1) + ' Td (' + pdfText(s) + ') Tj ET\n';
+  }
+  function txtAt(s, x, yy, size, font, col) {
+    cur += 'BT /' + font + ' ' + size + ' Tf ' + rgb(col || DARK) + ' rg ' +
+      x.toFixed(1) + ' ' + yy.toFixed(1) + ' Td (' + pdfText(s) + ') Tj ET\n';
+  }
+  function rect(x, yy, w, h, col) {
+    cur += rgb(col) + ' rg ' + x + ' ' + yy.toFixed(1) + ' ' + w + ' ' + h + ' re f\n';
+  }
+  function need(h) { if (y - h < M + 22) { newPage(); tableHeader(); } }
+
+  var cols = [
+    { label: '#', x: 42, right: 70 },
+    { label: 'Payment', x: 82, right: 190 },
+    { label: 'Principal', x: 200, right: 310 },
+    { label: 'Interest', x: 320, right: 430 },
+    { label: 'Balance', x: 440, right: PW - M }
+  ];
+  function tableHeader() {
+    rect(M, y - 5, PW - 2 * M, 18, TEAL);
+    for (var i = 0; i < cols.length; i++) txt(cols[i].label, cols[i].x, 9, 'F2', WHITE);
+    y -= 24;
+  }
+  function cellRight(s, right, size, col) {
+    var x = right - String(s).length * size * 0.6;
+    txt(s, x, size, 'F3', col);
+  }
+
+  newPage();
+
+  // Header
+  y -= 22; txt('Loan Calculator Report', M, 20, 'F2', TEAL);
+  y -= 17; txt('toolsbase.uk', M, 10, 'F1', MUTED);
+  var now = new Date();
+  var dateStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  var timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  var dateText = 'Printed: ' + dateStr + ' ' + timeStr;
+  txtAt(dateText, PW - M - dateText.length * 4.7, PH - M - 22, 9, 'F1', MUTED);
+
+  // Summary
+  y -= 22;
+  var summary = [
+    ['Loan Amount', fmt(amount)],
+    ['Down Payment', fmt(down)],
+    ['Interest Rate', rate + '%'],
+    ['Loan Term', years + ' years'],
+    ['Method', method],
+    [document.getElementById('paymentLabel').textContent, document.getElementById('monthlyPayment').textContent],
+    ['Total Interest', document.getElementById('totalInterest').textContent],
+    ['Total Payment', document.getElementById('totalPayment').textContent],
+    ['Loan (After Down)', document.getElementById('loanPrincipal').textContent]
+  ];
+  var boxH = summary.length * 15 + 18;
+  rect(M, y + 12 - boxH, PW - 2 * M, boxH, [0.957, 0.969, 0.980]);
+  y -= 6;
+  for (var i = 0; i < summary.length; i++) {
+    txt(summary[i][0], M + 12, 10, 'F1', MUTED);
+    txt(summary[i][1], M + 270, 10, 'F2', DARK);
+    y -= 15;
+  }
+
+  // Amortization table
+  y -= 18;
+  tableHeader();
   for (var i = 0; i < amortRows.length; i++) {
     var row = amortRows[i];
     if (row.indexOf('#') >= 0 || row.indexOf('---') >= 0) continue;
     var parts = row.trim().split(/\s{2,}/);
-    if (parts.length >= 5) {
-      var pfx = (i % 2 === 0) ? '' : ' style="background:#EEF2F7;"';
-      tableRows += '<tr><td' + pfx + '>' + parts[0] + '</td><td' + pfx + '>' + parts[1] + '</td><td' + pfx + '>' + parts[2] + '</td><td' + pfx + '>' + parts[3] + '</td><td' + pfx + '>' + parts[4] + '</td></tr>';
-    }
+    if (parts.length < 5) continue;
+    need(16);
+    txt(parts[0], cols[0].x, 9, 'F3', MUTED);
+    cellRight(parts[1], cols[1].right, 9, DARK);
+    cellRight(parts[2], cols[2].right, 9, DARK);
+    cellRight(parts[3], cols[3].right, 9, DARK);
+    cellRight(parts[4], cols[4].right, 9, DARK);
+    y -= 15;
   }
 
-  // Build the report HTML first
-  var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Loan Calculator - Report</title>' +
-    '<sty' + 'le>' +
-    'body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 30px; color: #222; }' +
-    '.header-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }' +
-    '.print-date { font-size: 11px; color: #999; text-align: right; line-height: 1.5; margin-top: 4px; }' +
-    'h1 { color: #0E7C7B; font-size: 22px; margin-bottom: 4px; }' +
-    '.subtitle { color: #666; font-size: 13px; margin-bottom: 20px; }' +
-    '.summary { background: #F4F7FA; padding: 14px 18px; border-radius: 8px; margin-bottom: 20px; }' +
-    '.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; font-size: 13px; }' +
-    '.summary-grid .label { color: #666; }' +
-    '.summary-grid .value { font-weight: 600; text-align: right; }' +
-    'hr { border: none; border-top: 1px solid #ddd; margin: 16px 0; }' +
-    'h2 { font-size: 15px; color: #0E7C7B; margin-bottom: 10px; }' +
-    'table { width: 100%; border-collapse: collapse; font-size: 10px; }' +
-    'th { background: #0E7C7B; color: white; padding: 6px 8px; text-align: right; font-size: 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }' +
-    'th:first-child { text-align: center; }' +
-    'td { padding: 5px 8px; text-align: right; font-family: "SF Mono", Consolas, monospace; font-size: 11px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }' +
-    'td:first-child { text-align: center; color: #666; }' +
-    '.footer { color: #999; font-size: 10px; margin-top: 16px; text-align: center; }' +
-    '@page { margin: 15mm; @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 9px; color: #999; font-family: -apple-system, sans-serif; } }' +
-    '@media print { body { padding: 15px; } }' +
-    '</sty' + 'le>' +
-    '</head><body>';
-
-  // Header with print date
-  var now = new Date();
-  var dateStr = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
-  var timeStr = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
-
-  html += '<div class="header-row"><div>';
-  html += '<h1>Loan Calculator Report</h1>';
-  html += '<p class="subtitle">toolsbase.uk</p>';
-  html += '</div><div class="print-date">Printed:<br>' + dateStr + ' ' + timeStr + '</div></div>';
-
-  // Summary
-  html += '<div class="summary"><div class="summary-grid">';
-  html += '<span class="label">Loan Amount</span><span class="value">' + fmt(amount) + '</span>';
-  html += '<span class="label">Down Payment</span><span class="value">' + fmt(down) + '</span>';
-  html += '<span class="label">Interest Rate</span><span class="value">' + rate + '%</span>';
-  html += '<span class="label">Loan Term</span><span class="value">' + years + ' years</span>';
-  html += '<span class="label">Method</span><span class="value">' + method + '</span>';
-  html += '<span class="label" style="font-weight:700;">' + document.getElementById('paymentLabel').textContent + '</span><span class="value" style="font-weight:700;font-size:15px;">' + document.getElementById('monthlyPayment').textContent + '</span>';
-  html += '<span class="label">Total Interest</span><span class="value">' + document.getElementById('totalInterest').textContent + '</span>';
-  html += '<span class="label">Total Payment</span><span class="value">' + document.getElementById('totalPayment').textContent + '</span>';
-  html += '<span class="label">Loan (After Down)</span><span class="value">' + document.getElementById('loanPrincipal').textContent + '</span>';
-  html += '</div></div>';
-
-  // Amortization table (rows already have inline backgrounds)
-  html += '<hr><h2>Amortization Schedule</h2>';
-  html += '<table><thead><tr><th>#</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody>';
-  html += tableRows;
-  html += '</tbody></table>';
-  html += '<p class="footer">Generated by toolsbase.uk/loan-calculator</p>';
-  html += '<scr' + 'ipt>window.addEventListener("load",function(){setTimeout(function(){if(window.self===window.top)window.print()},250)});</scr' + 'ipt>';
-  html += '</body></html>';
-
-  // Device-aware PDF export:
-  // - Mobile: hidden-iframe printing is unreliable, so open the report in a real tab.
-  //   The report auto-prints on load and the user can use the browser's Save as PDF.
-  // - Desktop: print in place via a hidden iframe, which opens the system print dialog
-  //   (Save as PDF) directly, without opening a new tab.
-  var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
-    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (isMobile) {
-    try {
-      var blob = new Blob([html], {type:'text/html;charset=utf-8'});
-      var blobUrl = URL.createObjectURL(blob);
-      var reportWin = window.open(blobUrl, '_blank');
-      if (reportWin) {
-        setTimeout(function(){ try{URL.revokeObjectURL(blobUrl)}catch(e){} }, 60000);
-        return;
-      }
-    } catch(e) {}
+  // Footers with page numbers
+  for (var i = 0; i < pages.length; i++) {
+    pages[i] += 'BT /F1 8 Tf ' + rgb(MUTED) + ' rg ' + M + ' 24 Td (Generated by toolsbase.uk/loan-calculator) Tj ET\n';
+    var pn = 'Page ' + (i + 1) + ' of ' + pages.length;
+    pages[i] += 'BT /F1 8 Tf ' + rgb(MUTED) + ' rg ' + (PW - M - pn.length * 4) + ' 24 Td (' + pdfText(pn) + ') Tj ET\n';
   }
-  // Desktop (or mobile with popup blocked): hidden iframe prints in place.
-  var iframe = document.createElement('iframe');
-  iframe.style.cssText = 'position:fixed;top:-9999px;left:0;width:800px;height:600px;border:none';
-  iframe.id = '_pdfFrame';
-  document.body.appendChild(iframe);
-  iframe.srcdoc = html;
-  iframe.onload = function() {
-    iframe.contentWindow.focus();
-    iframe.contentWindow.print();
-    // Clean up after print
-    function cleanUp() {
-      if (document.body.contains(iframe)) {
-        document.body.removeChild(iframe);
-      }
-    }
-    iframe.contentWindow.addEventListener('afterprint', cleanUp);
-    setTimeout(cleanUp, 30000);
-  };
+
+  // Assemble PDF objects
+  var n = pages.length;
+  var objs = [];
+  var fontReg = 3 + n * 2, fontBold = fontReg + 1, fontMono = fontReg + 2;
+  var kids = [];
+  for (var i = 0; i < n; i++) kids.push((3 + i * 2) + ' 0 R');
+  objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+  objs[2] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>';
+  objs[fontReg] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[fontBold] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  objs[fontMono] = '<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>';
+  for (var i = 0; i < n; i++) {
+    var po = 3 + i * 2, co = po + 1, stream = pages[i];
+    objs[po] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ' +
+      fontReg + ' 0 R /F2 ' + fontBold + ' 0 R /F3 ' + fontMono + ' 0 R >> >> /Contents ' + co + ' 0 R >>';
+    objs[co] = '<< /Length ' + stream.length + ' >>\nstream\n' + stream + 'endstream';
+  }
+  var pdf = '%PDF-1.4\n', offsets = [0];
+  for (var i = 1; i < objs.length; i++) {
+    offsets[i] = pdf.length;
+    pdf += i + ' 0 obj\n' + objs[i] + '\nendobj\n';
+  }
+  var xrefPos = pdf.length;
+  pdf += 'xref\n0 ' + objs.length + '\n0000000000 65535 f \n';
+  for (var i = 1; i < objs.length; i++) pdf += ('0000000000' + offsets[i]).slice(-10) + ' 00000 n \n';
+  pdf += 'trailer\n<< /Size ' + objs.length + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n';
+  return new Blob([pdf], { type: 'application/pdf' });
 }
+
+function exportPDF() {
+  if (!window.confirm('Export the loan report as a PDF file?')) return;
+  var yr = parseInt(document.getElementById('loanTerm').value) || 1;
+  downloadBlob(buildLoanPDFBlob(), 'loan-report-' + yr + 'yr.pdf');
+}
+
 
 function toggleAmortization() {
   amortVisible = !amortVisible;
