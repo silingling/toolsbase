@@ -14,10 +14,15 @@ ToolsBase provides 25+ browser-based utilities across calculators, converters, c
 
 ## Tools
 
-- **Calculators:** BMI, Tip, Loan, Percentage, Age & Date, Countdown, Number Base, CRC Calculator, Hash Calculator
-- **Converters:** Base64, Units, Formats, JSON/CSV/YAML, HTML ↔ Markdown, Color Picker
-- **Text:** Word Counter, Text Diff, Line Sorter, Regex Tester, Random Picker
-- **Developer:** QR Code Generator, UUID Generator, Password Generator, Timezone Converter, JSON Viewer & Formatter
+**Calculators (7)** — BMI, Tip, Percentage, Loan, Age & Date, CRC, Hash
+
+**Converters (3)** — Unit, Time Zone, Number Base
+
+**Creative (5)** — Color Picker, Password Generator, JSON ↔ CSV ↔ YAML, Random Picker, QR Code Generator
+
+**Text (3)** — Word Counter, UUID Generator, Countdown Timer
+
+**Developer (7)** — Regex Tester, Base64 Encoder / Decoder, Formats Converter, HTML ↔ Markdown, Text Diff, Line Sorter, JSON Viewer & Formatter
 
 ## License
 
