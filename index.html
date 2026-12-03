@@ -394,7 +394,7 @@ nav .nav-links{margin-left:auto!important}
     </div>
   </div>
 </footer>
-<script>(function(){var input=document.getElementById('toolSearch'),rows=document.querySelectorAll('.tool-row'),groups=document.querySelectorAll('.group'),empty=document.getElementById('emptyState');empty.textContent='No tools match that search.';input.addEventListener('input',function(){var q=(input.value||'').toLowerCase().trim(),n=0;rows.forEach(function(r){var hit=(r.dataset.name+' '+r.dataset.desc).indexOf(q)>-1;r.style.display=hit?'':'none';if(hit)n++;});groups.forEach(function(g){var any=Array.prototype.some.call(g.querySelectorAll('.tool-row'),function(r){return r.style.display!=='none';});g.style.display=any?'':'none';});empty.style.display=n?'none':'block';});})();</script>
+<script>(function(){var input=document.getElementById('toolSearch'),rows=document.querySelectorAll('.tool-row'),groups=document.querySelectorAll('.group'),empty=document.getElementById('emptyState');input.addEventListener('input',function(){var q=(input.value||'').toLowerCase().trim(),n=0;rows.forEach(function(r){var hit=(r.dataset.name+' '+r.dataset.desc).indexOf(q)>-1;r.style.display=hit?'':'none';if(hit)n++;});groups.forEach(function(g){var any=Array.prototype.some.call(g.querySelectorAll('.tool-row'),function(r){return r.style.display!=='none';});g.style.display=any?'':'none';});if(n===0){empty.textContent='No tools match that search.';empty.style.display='block';}else{empty.textContent='';empty.style.display='none';}});})();</script>
 <script>
 /* round77: derive tool-count copy from the actual number of tool rows, so it stays in sync when tools are added */
 (function(){
