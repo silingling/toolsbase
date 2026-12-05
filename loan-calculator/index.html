@@ -637,7 +637,7 @@ aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!imp
             
             <div class="flag-select" id="flagSelect">
               <div class="fs-trigger" onclick="toggleFlagDropdown()">
-                <img src="https://flagcdn.com/20x15/gb.png" alt="Selected currency flag" id="fsFlag" width="20" height="15">
+                <img src="/assets/flags/gb.svg" alt="Selected currency flag" id="fsFlag" width="20" height="15">
                 <span id="fsLabel">£ GBP</span>
                 <span class="fs-arrow">▾</span>
               </div>
@@ -849,7 +849,7 @@ function initFlagDropdown() {
     const div = document.createElement('div');
     div.className = 'fs-option' + (code === 'GBP' ? ' selected' : '');
     div.dataset.value = code;
-    div.innerHTML = '<img src="https://flagcdn.com/20x15/' + flag + '.png" alt="Currency flag" loading="lazy"> <span>' + CURRENCY_NAMES[code] + '</span>';
+    div.innerHTML = '<img src="/assets/flags/' + flag + '.svg" alt="Currency flag" width="20" height="15" loading="lazy"> <span>' + CURRENCY_NAMES[code] + '</span>';
     div.onclick = function() { selectFlagCurrency(code); };
     container.appendChild(div);
   }
@@ -871,7 +871,7 @@ function selectFlagCurrency(code) {
   // Update hidden native select
   document.getElementById('currency').value = code;
   // Update trigger display
-  document.getElementById('fsFlag').src = 'https://flagcdn.com/20x15/' + FLAGS[code] + '.png';
+  document.getElementById('fsFlag').src = '/assets/flags/' + FLAGS[code] + '.svg';
   document.getElementById('fsLabel').textContent = CURRENCY_NAMES[code];
   // Update selected state in dropdown
   document.querySelectorAll('#fsOptions .fs-option').forEach(function(el) {
