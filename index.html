@@ -272,6 +272,13 @@ nav .nav-links{margin-left:auto!important}
 /* intro box wrapping the whole FEATURED TOOLS block */
 .intro-box{border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:0 0 24px;background:var(--surface)}
 .intro-lead{font-size:15px;color:#3D4852;line-height:1.7;margin:0 0 18px}
+/* narrative prose blocks (AITDK counts running text only inside <main>) */
+.narrative{margin:0 0 24px;text-align:left}
+.narrative h2{font-size:18px;font-weight:600;color:var(--ink);margin:20px 0 8px;letter-spacing:-.2px}
+.narrative p{font-size:15px;line-height:1.7;color:#3D4852;margin:0 0 12px}
+/* sections moved into <main>: their inner .container must not double-pad */
+main>.secondary>.container{padding:0!important;max-width:none!important}
+html.tree-ready main>.secondary>.container::before{left:0;right:0}
 /* FEATURED TOOLS: align the links into an even grid instead of ragged flex-wrap */
 .pop-list{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px 20px!important}
 .pop-list a{min-width:0!important}
@@ -375,7 +382,13 @@ nav .nav-links{margin-left:auto!important}
     </div>
   </div>
 </section>
-</main>
+
+<section class="narrative">
+  <h2>Why use browser-based tools instead of installed software?</h2>
+  <p>Every utility on ToolsBase runs directly in your browser, so there is nothing to download, install or update. You can estimate a loan payment, convert a file or generate a QR code on a work computer, a shared laptop or a phone without administrator rights, and the interface stays consistent across devices.</p>
+  <h2>How is my data handled?</h2>
+  <p>Your text and files are processed locally in the browser whenever possible. There is no account to create and no requirement to upload your input to a server before you can use a calculator, converter or generator. A few tools fetch a library or a flag icon from a public CDN, which is described in the privacy policy.</p>
+</section>
 
 <section class="secondary"><div class="container">
   <h2>COMMON USE CASES</h2>
@@ -394,6 +407,7 @@ nav .nav-links{margin-left:auto!important}
   <details><summary>Can I use the tools offline?</summary><p>Most tools work after the page has loaded. However, a few tools fetch libraries from a CDN, so full offline use is not guaranteed.</p></details>
   <details><summary>How can I request a new tool?</summary><p>Email <a href="mailto:hello@toolsbase.uk" title="Email ToolsBase at hello@toolsbase.uk">hello@toolsbase.uk</a> — we add tools based on user requests.</p></details>
 </div></section>
+</main>
 
 <footer>
   <div class="container">
