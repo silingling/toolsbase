@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hash Calculator - SHA, MD5, RIPEMD, ED2K for Files & Data | ToolsBase</title>
+  <title>Hash Calculator - SHA, MD5 & ED2K for Files | ToolsBase</title>
   <meta name="description" content="Compute SHA-1/256/384/512, MD5, RIPEMD-160, ED2K and CRC-32 hashes for files, hex bytes or text. Batch files and verify known hashes in your browser.">
   <meta name="keywords" content="hash calculator, sha256, md5, file checksum, crc32, duplicate file finder">
   <link rel="canonical" href="https://toolsbase.uk/file-hash/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
-<meta property="og:title" content="Hash Calculator - SHA, MD5, RIPEMD, ED2K for Files & Data | ToolsBase">
+<meta property="og:title" content="Hash Calculator - SHA, MD5 & ED2K for Files | ToolsBase">
   <meta property="og:description" content="Compute SHA-1/256/384/512, MD5, RIPEMD-160, ED2K and CRC-32 hashes for files, hex bytes or text. Batch files and verify known hashes in your browser.">
   <meta property="og:url" content="https://toolsbase.uk/file-hash/">
   <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Hash Calculator - SHA, MD5, RIPEMD, ED2K for Files & Data | ToolsBase">
+  <meta name="twitter:title" content="Hash Calculator - SHA, MD5 & ED2K for Files | ToolsBase">
   <meta name="twitter:description" content="Compute SHA-1/256/384/512, MD5, RIPEMD-160, ED2K and CRC-32 hashes for files, hex bytes or text. Batch files and verify known hashes in your browser.">
   <meta name="twitter:image" content="https://toolsbase.uk/assets/og-image.png">
   <style>
@@ -445,6 +445,8 @@ main.tool-section .container .fh-card{
 
       <h2>Is my data private when I use this tool?</h2>
       <p>Hashing is done in your browser with the Web Crypto API and local code. Files are read from disk but never uploaded, and no digest or filename is logged by ToolsBase. There is no account, no server round-trip and no tracking script, so you can verify internal documents safely.</p>
+
+      <h2>Which hash algorithm should I use?</h2><p>Different hash functions serve different purposes, and choosing the wrong one can give a false sense of security or waste time. The table below compares the algorithms this tool computes and suggests where each is still useful. For download verification and integrity checks, a SHA-2 hash is the practical default.</p><table><thead><tr><th>Algorithm</th><th>Output length</th><th>Current role</th></tr></thead><tbody><tr><td>SHA-256</td><td>256 bit</td><td>General integrity and downloads</td></tr><tr><td>SHA-512</td><td>512 bit</td><td>High-security applications</td></tr><tr><td>SHA-1</td><td>160 bit</td><td>Legacy systems only</td></tr><tr><td>MD5</td><td>128 bit</td><td>Non-security duplicate checks</td></tr><tr><td>CRC-32</td><td>32 bit</td><td>Accidental error detection</td></tr></tbody></table><ul><li>Avoid MD5 and SHA-1 when tamper resistance matters; both have known collisions.</li><li>Paste an expected hash to get an immediate match or mismatch indicator.</li><li>Files are read locally and never uploaded to a server.</li></ul>
 
       <h2>Frequently asked questions</h2>
       <h3>Which hash should I use?</h3>

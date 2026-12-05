@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CRC Calculator - CRC-8, 16, 32, 64 Checksum Generator | ToolsBase</title>
+  <title>CRC Calculator - CRC-8/16/32/64 Checksum | ToolsBase</title>
   <meta name="description" content="Calculate CRC checksums online: CRC-8, CRC-16 (Modbus, CCITT, X25), CRC-32, CRC-64, BCC and LRC. Hex or ASCII input, byte order control.">
   <meta name="keywords" content="CRC calculator, CRC16 Modbus, CRC-32, checksum calculator, cyclic redundancy check, BCC, LRC">
   <link rel="canonical" href="https://toolsbase.uk/crc-calculator/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
-<meta property="og:title" content="CRC Calculator - CRC-8, 16, 32, 64 Checksum Generator | ToolsBase">
+<meta property="og:title" content="CRC Calculator - CRC-8/16/32/64 Checksum | ToolsBase">
   <meta property="og:description" content="Calculate CRC checksums online: CRC-8, CRC-16 (Modbus, CCITT, X25), CRC-32, CRC-64, BCC and LRC. Hex or ASCII input, byte order control.">
   <meta property="og:url" content="https://toolsbase.uk/crc-calculator/">
   <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="CRC Calculator - CRC-8, 16, 32, 64 Checksum Generator | ToolsBase">
+  <meta name="twitter:title" content="CRC Calculator - CRC-8/16/32/64 Checksum | ToolsBase">
   <meta name="twitter:description" content="Calculate CRC checksums online: CRC-8, CRC-16 (Modbus, CCITT, X25), CRC-32, CRC-64, BCC and LRC. Hex or ASCII input, byte order control.">
   <meta name="twitter:image" content="https://toolsbase.uk/assets/og-image.png">
   <style>
@@ -464,6 +464,8 @@ nav .nav-links{margin-left:auto!important}
 
       <h2>Is my data private when I use this tool?</h2>
       <p>The entire computation runs locally with JavaScript. Your bytes, text and files never leave the browser, and ToolsBase does not keep a copy. There is no upload step, no account and no third-party script, so the tool is safe to use on proprietary firmware images or protocol frames.</p>
+
+      <h2>Which CRC algorithm should I choose?</h2><p>CRC algorithms differ in polynomial, bit width and byte order, so the right choice depends entirely on the protocol you are working with. The table below lists common variants and where they appear. Selecting the wrong variant produces a different checksum even for identical input, so always match the algorithm named in the protocol specification rather than guessing from the width alone.</p><table><thead><tr><th>Algorithm</th><th>Width</th><th>Common use</th></tr></thead><tbody><tr><td>CRC-8</td><td>8 bit</td><td>SMBus and short sensor frames</td></tr><tr><td>CRC-16/Modbus</td><td>16 bit</td><td>Modbus RTU serial links</td></tr><tr><td>CRC-16/CCITT</td><td>16 bit</td><td>X.25 and many embedded protocols</td></tr><tr><td>CRC-32</td><td>32 bit</td><td>Ethernet and ZIP files</td></tr><tr><td>CRC-64</td><td>64 bit</td><td>Large-storage integrity checks</td></tr></tbody></table><ul><li>Modbus RTU sends the low CRC byte first; the byte-order toggle changes only the frame layout.</li><li>The self-test on the page confirms the selected algorithm against a known check value.</li><li>CRC detects accidental corruption, not deliberate tampering; use a cryptographic hash for that.</li></ul>
 
       <h2>Frequently asked questions</h2>
       <h3>Does CRC detect every error?</h3>

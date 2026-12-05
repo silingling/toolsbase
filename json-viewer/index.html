@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JSON Viewer &amp; Formatter - Format, Validate &amp; Explore JSON Online | ToolsBase</title>
+  <title>JSON Viewer - Format, Validate &amp; Explore | ToolsBase</title>
   <meta name="description" content="Paste, format, validate and explore JSON locally in your browser. Tree view, syntax error location, minify, copy and download. No account.">
   <meta name="keywords" content="JSON viewer, JSON formatter, JSON validator, JSON tree, minify JSON">
   <link rel="canonical" href="https://toolsbase.uk/json-viewer/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
-<meta property="og:title" content="JSON Viewer &amp; Formatter - Format, Validate &amp; Explore JSON Online | ToolsBase">
+<meta property="og:title" content="JSON Viewer - Format, Validate &amp; Explore | ToolsBase">
   <meta property="og:description" content="Paste, format, validate and explore JSON locally in your browser. Tree view, syntax error location, minify, copy and download. No account.">
   <meta property="og:url" content="https://toolsbase.uk/json-viewer/">
   <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="JSON Viewer &amp; Formatter - Format, Validate &amp; Explore JSON Online | ToolsBase">
+  <meta name="twitter:title" content="JSON Viewer - Format, Validate &amp; Explore | ToolsBase">
   <meta name="twitter:description" content="Paste, format, validate and explore JSON locally in your browser. Tree view, syntax error location, minify, copy and download. No account.">
   <meta name="twitter:image" content="https://toolsbase.uk/assets/og-image.png">
   <style>
@@ -616,6 +616,10 @@ nav .nav-links{margin-left:auto!important}
 
       <h2>Is my data private when I use this tool?</h2>
       <p>All parsing happens locally in your browser. ToolsBase never receives, stores or logs the JSON you paste, and there is no account or third-party script. It is safe to inspect tokens, API responses or configuration that should not leave your machine.</p>
+
+      <h2>What can a JSON viewer do beyond formatting?</h2><p>Pretty-printing is only the start. A good viewer also validates syntax, locates the exact position of an error, and lets you explore a large document one branch at a time. The table below lists the tasks this tool handles and why each one matters when you are working with an unfamiliar API response or configuration file.</p><table><thead><tr><th>Task</th><th>What it gives you</th><th>When it helps</th></tr></thead><tbody><tr><td>Format</td><td>Readable indentation</td><td>Inspecting minified responses</td></tr><tr><td>Validate</td><td>Exact error position</td><td>Finding a missing comma</td></tr><tr><td>Tree view</td><td>Collapsible branches</td><td>Exploring large documents</td></tr><tr><td>Minify</td><td>No whitespace</td><td>Copying into a request body</td></tr></tbody></table><ul><li>Clicking a value in the tree copies it without manual text selection.</li><li>Formatting and minifying do not change keys, values or their order.</li><li>Parsing happens locally, so tokens and private data stay on your device.</li></ul>
+
+      <h2>Can I trust the formatting result?</h2><p>Formatting changes only the whitespace around your data, not the values themselves. Keys, numbers, strings and their order are preserved exactly, so a formatted document is safe to copy into an application or commit to version control. This makes it easy to turn a compact response into something readable for review, then minify it again when you need a small payload to send onward.</p>
 
       <h2>Frequently asked questions</h2>
       <h3>How does it report a syntax error?</h3>

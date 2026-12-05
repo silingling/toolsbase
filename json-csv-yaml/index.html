@@ -478,7 +478,7 @@ nav .nav-links{margin-left:auto!important}
       <div class="hero-inline">
         <h1>JSON ↔ CSV ↔ YAML</h1>
       </div>
-      <p class="hero-desc">Convert data between JSON, CSV, and YAML formats instantly</p>
+      <p class="hero-desc">Convert data between JSON, CSV and YAML instantly, with auto-detect, adjustable indent, line numbers and validation. Free, private and browser-based.</p>
     </div>
   </div>
 
@@ -601,6 +601,8 @@ nav .nav-links{margin-left:auto!important}
 
       <h2>Is my data private when I use this tool?</h2>
       <p>Conversion is entirely client-side. Your data is never sent to a server, logged or retained by ToolsBase. There is no sign-up and no tracking script, so you can convert customer exports, configuration files or internal reports without exposing them.</p>
+
+      <h2>Which data format should I use?</h2><p>JSON, CSV and YAML each solve a different problem, and converting between them is common when moving data between an API, a spreadsheet and a configuration file. The table below compares the three formats by the features that matter most in practice. Pick the format that matches whether your data needs types, nesting or simple tabular readability.</p><table><thead><tr><th>Format</th><th>Strengths</th><th>Weaknesses</th></tr></thead><tbody><tr><td>JSON</td><td>Types and nesting, universal API support</td><td>Verbose for flat tables</td></tr><tr><td>CSV</td><td>Compact, opens in spreadsheets</td><td>Flat only, weak typing</td></tr><tr><td>YAML</td><td>Human-readable config, comments</td><td>Whitespace-sensitive</td></tr></tbody></table><ul><li>A CSV with a header row maps cleanly to a JSON array of objects.</li><li>Sorting keys produces stable output that is easier to diff in version control.</li><li>Choose the delimiter that matches your source, especially for non-English spreadsheets.</li></ul>
 
       <h2>Frequently asked questions</h2>
       <h3>When should I use CSV instead of JSON?</h3>

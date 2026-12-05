@@ -470,7 +470,7 @@ nav .nav-links{margin-left:auto!important}
   <div class="hero-compact">
     <div class="container">
       <h1>Base64 Encoder / Decoder</h1>
-      <p class="hero-desc">Type or paste — results update instantly. Encode text to Base64 or decode it back.</p>
+      <p class="hero-desc">Encode text to Base64 or decode Base64 back to plain text in real time. Free, private and browser-based, with UTF-8 support, auto-detection and one-click copy.</p>
     </div>
   </div>
 
@@ -523,6 +523,8 @@ nav .nav-links{margin-left:auto!important}
 
       <h2>Is my data private when I use this tool?</h2>
       <p>Encoding and decoding take place entirely inside your browser. Your input is never transmitted to ToolsBase or to any third-party service, and nothing is retained after you leave the page. The tool needs no account and loads no analytics or advertising scripts, so what you paste stays private even when it contains sensitive configuration values.</p>
+
+      <h2>Where is Base64 used in practice?</h2><p>Base64 shows up in more places than most people realise. Email attachments rely on it to carry binary files through text-only channels, data URLs use it to embed images directly inside web pages, and JSON APIs use it to transport small binary values such as tokens or checksums. The table below maps each common use to the kind of data it carries, which helps you recognise when an encoded string is expected.</p><table><thead><tr><th>Context</th><th>What is encoded</th><th>Why</th></tr></thead><tbody><tr><td>Email attachments</td><td>Binary files</td><td>Safe transport as text</td></tr><tr><td>Data URLs</td><td>Images and fonts</td><td>Embed in HTML or CSS</td></tr><tr><td>JSON APIs</td><td>Tokens and hashes</td><td>Text-safe binary fields</td></tr><tr><td>Configuration files</td><td>Credentials</td><td>Portable text representation</td></tr></tbody></table><ul><li>UTF-8 text, including accented letters and emoji, round-trips correctly through this tool.</li><li>Equality signs at the end of a string are padding and are part of the standard.</li><li>Base64 is not encryption; never use it to hide a secret.</li></ul>
 
       <h2>Frequently asked questions</h2>
       <h3>Is Base64 a form of encryption?</h3>
