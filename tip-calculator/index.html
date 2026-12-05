@@ -320,9 +320,9 @@ body.has-tree{padding-left:230px}
 </style>
 
 <style>
-/* round18 tip: reduce result numbers, remove outer card border */
+/* round18 tip: reduce result numbers; outer card border restored per request */
 :root{--u-result:24px!important;--u-result-hi:26px!important}
-.tip-calculator .tool-card,body .tool-card{border:none!important}
+.tip-calculator .tool-card,body .tool-card{border:1px solid var(--line)!important;border-radius:8px!important}
 </style>
 <style>
 /* round20: kill refresh horizontal shift - padding applied at parse time, not after JS DCL */
