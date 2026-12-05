@@ -370,6 +370,14 @@ nav .nav-links{margin-left:auto!important}
  
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -507,6 +515,25 @@ nav .nav-links{margin-left:auto!important}
       </div>
       <div class="reset-btn-wrap"><button class="reset-btn" onclick="resetAll()">Reset All</button></div>
     </div>
+
+    <section class="learn-more">
+      <h2>What does the Percentage Calculator do?</h2>
+      <p>This page combines three percentage calculators. It finds what percentage a number represents of a total, measures the percentage change between an old and a new value, and compares two numbers as a percentage difference. Quick example buttons fill in common cases so you can see the method at a glance.</p>
+
+      <h2>How do I use the Percentage Calculator?</h2>
+      <p>Pick one of the three tabs and fill in its fields. For percent of, enter the percentage and the base number. For change, enter the old and new values. For difference, enter the two numbers you want to compare. Results update as you type, and the example buttons under each calculator load a worked case you can edit. Reset All clears every panel.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>All arithmetic is done locally in the browser. No value is uploaded, logged or stored by ToolsBase, and the page carries no tracking script. You can calculate margins, discounts or salary changes without the numbers leaving your device.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>How is percentage change calculated?</h3>
+      <p>Subtract the old value from the new one, divide by the old value, and multiply by 100. A positive result is an increase and a negative result is a decrease.</p>
+      <h3>What is the difference between change and difference?</h3>
+      <p>Change uses one value as a baseline, so going from 50 to 75 is a 50 percent increase. Difference treats both values symmetrically and divides by their average, which is useful when neither is a baseline.</p>
+      <h3>Can I use decimals and negative numbers?</h3>
+      <p>Yes. The fields accept standard decimal values. Negative inputs are handled by the formulas, so you can work with losses, refunds or temperatures below zero.</p>
+    </section>
   </div>
 </section>
     <section class="related">

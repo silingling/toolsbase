@@ -449,6 +449,14 @@ nav .nav-links{margin-left:auto!important}
  
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -494,6 +502,25 @@ nav .nav-links{margin-left:auto!important}
 
         <div class="format-grid" id="formatGrid"></div>
       </div>
+
+    <section class="learn-more">
+      <h2>What does the Formats Converter do?</h2>
+      <p>The Formats Converter changes the naming style of a word or phrase between camelCase, PascalCase, snake_case, kebab-case and other common conventions. It is designed for developers who move variables between languages, rename database columns, or keep a codebase consistent after a refactor. It detects the current style as you type.</p>
+
+      <h2>How do I use the Formats Converter?</h2>
+      <p>Type a phrase into the input — spaces, dashes and underscores all work — and the converted forms appear instantly below. The detected badge tells you which convention you started with. Copy the version you need and paste it into your code. Clear wipes the field so you can try another name without manually selecting everything.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>Conversion happens locally with JavaScript, so your identifiers never leave the browser. ToolsBase does not log, store or transmit what you type, and there is no account or tracking script. You can safely paste internal project names, schema fields or proprietary terminology.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Which convention should I use?</h3>
+      <p>It depends on the language. JavaScript and Java commonly use camelCase for variables, Python favours snake_case, CSS class names often use kebab-case, and C# uses PascalCase for public members. Follow the conventions of the codebase you are working in.</p>
+      <h3>How are acronyms handled?</h3>
+      <p>The tool treats consecutive capitals as part of a word, so HTTPServer becomes http_server rather than h_t_t_p_server. If a result looks odd, adding spaces between the parts usually gives a cleaner split.</p>
+      <h3>Does it handle non-English characters?</h3>
+      <p>Basic Latin letters are handled reliably. For accented or non-Latin scripts, check the output carefully, because casing rules differ between languages and may not map neatly to every convention.</p>
+    </section>
     </div>
   </div>
 

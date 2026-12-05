@@ -466,6 +466,14 @@ nav .nav-links{margin-left:auto!important}
 
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -541,6 +549,25 @@ nav .nav-links{margin-left:auto!important}
 
       <button class="btn-gen" onclick="generatePassword()">Generate Password</button>
     </div>
+
+    <section class="learn-more">
+      <h2>What does the Password Generator do?</h2>
+      <p>The Password Generator creates strong random passwords directly in your browser. You control the length and which character groups are included — uppercase, lowercase, digits and symbols — so you can satisfy different site policies while keeping entropy high.</p>
+
+      <h2>How do I use the Password Generator?</h2>
+      <p>Set your preferred length and tick the character groups you want, then press Generate Password or Generate New for another result. Copy puts the password on your clipboard without displaying extra dialogs. The tips below the tool explain what makes a password hard to guess and why reusing one is risky.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>Generation uses the browser's built-in cryptographic random source and happens entirely on your device. ToolsBase never sees, transmits or stores a generated password, and there is no account or tracking script. Nothing is retained after you leave the page.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>How long should a password be?</h3>
+      <p>Longer is better. Twelve characters is a practical minimum for an online account, and sixteen or more is preferable when the site allows it. Length usually matters more than an extra symbol.</p>
+      <h3>Are generated passwords stored anywhere?</h3>
+      <p>No. They exist only in the input box on your screen. The generator sends nothing to a server and writes nothing to storage, so close the page and the value is gone.</p>
+      <h3>Do I still need a password manager?</h3>
+      <p>Yes. A manager lets you use a different long random password for every site without memorising them. Reusing even a strong password means one breach compromises every account that shares it.</p>
+    </section>
 
     <div class="tips">
       <h2>Password Tips</h2>

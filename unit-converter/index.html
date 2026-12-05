@@ -361,6 +361,14 @@ nav .nav-links{margin-left:auto!important}
  
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -407,6 +415,25 @@ nav .nav-links{margin-left:auto!important}
         <div class="quick-grid" id="quickGrid"></div>
       </div>
     </div>
+
+    <section class="learn-more">
+      <h2>What does the Unit Converter do?</h2>
+      <p>The Unit Converter handles everyday measurements across length, weight, temperature, area, volume and speed. It converts a value from one unit to another in each category and includes a quick conversions section with common pairs so you can check a familiar result at a glance.</p>
+
+      <h2>How do I use the Unit Converter?</h2>
+      <p>Choose a category, select the source and target units from the dropdowns, and type a value into the input field. The converted value updates as you type. Use the swap button to reverse the direction without re-entering the number, and consult the quick conversions list for reference pairs such as kilometres to miles.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>Conversion runs locally in your browser. No value is uploaded, logged or stored by ToolsBase, and there is no account or tracking script. You can convert dimensions, recipes or engineering values without data leaving your machine.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Are the conversions exact?</h3>
+      <p>Conversions use standard definitions, so metric-to-metric results are exact. Imperial units are defined in terms of metric units, so those are exact too; displayed results are rounded to a practical number of decimal places.</p>
+      <h3>How does temperature conversion work?</h3>
+      <p>Celsius and Fahrenheit use offset formulas rather than a simple multiplier, which is why zero does not map to zero. The tool applies the standard formula in both directions.</p>
+      <h3>Can I convert between any two categories?</h3>
+      <p>No. Length converts to length, weight to weight, and so on. Choose the correct category first, then pick the two units within it.</p>
+    </section>
   </div>
 </section>
     <section class="related">

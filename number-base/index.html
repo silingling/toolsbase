@@ -354,6 +354,14 @@ nav .nav-links{margin-left:auto!important}
  
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -408,6 +416,25 @@ nav .nav-links{margin-left:auto!important}
         <span>Hex nibbles: <strong id="infoNibbles">-</strong></span>
       </div>
     </div>
+
+    <section class="learn-more">
+      <h2>What does the Number Base Converter do?</h2>
+      <p>The Number Base Converter translates a number between bases 2 through 62. Alongside binary, octal, decimal and hexadecimal, it supports base 36 and a custom base setting, so you can work with compact alphanumeric encodings used in URLs, short codes and some serial formats.</p>
+
+      <h2>How do I use the Number Base Converter?</h2>
+      <p>Choose the source base from the From dropdown, enter your number, and the value appears in the other bases immediately. Select Custom to set any base between 2 and 62. The panel also shows useful properties such as decimal digits, hex nibbles and binary width, and warns you when a digit is not valid for the selected base. Reset returns to the defaults.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>Conversion runs locally with JavaScript. Nothing you type is sent to ToolsBase, stored or logged, and there is no account or tracking script. Values stay in the browser tab until you close or refresh it.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>What are bases above 16 used for?</h3>
+      <p>Base 36 uses digits 0-9 and letters A-Z, which makes it a compact way to represent large integers in short strings. It is common in short URLs and ticket references.</p>
+      <h3>Why does my input show as invalid?</h3>
+      <p>Each base only allows digits below its value. Binary accepts only 0 and 1, octal 0-7, and hexadecimal 0-9 plus A-F. The tool flags characters outside the selected base as you type.</p>
+      <h3>Can I convert fractional numbers?</h3>
+      <p>This tool is designed for integers. Fractional values and signs are not part of the standard integer-base conversion it performs, so convert the whole-number part and handle any fraction separately.</p>
+    </section>
   </div>
 </section>
     <section class="related">

@@ -406,6 +406,14 @@ nav .nav-links{margin-left:auto!important}
  
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -484,6 +492,25 @@ nav .nav-links{margin-left:auto!important}
 
         <div class="tag">UUID v4 — 128-bit random identifier, ~5.3 × 10³⁶ possible values</div>
       </div>
+
+    <section class="learn-more">
+      <h2>What does the UUID Generator do?</h2>
+      <p>The UUID Generator creates version 4 universally unique identifiers from random data. A UUID v4 is a 128-bit value with roughly 5.3 times ten to the power of 36 possible combinations, which makes collisions negligible. You can generate one at a time or in bulk, and choose from several output formats.</p>
+
+      <h2>How do I use the UUID Generator?</h2>
+      <p>Set the Count for a batch, pick a Format such as standard hyphenated, uppercase, braces or URN, then press Generate. Bulk mode puts one identifier per line, and the Wrap in quotes and Append comma checkboxes adapt the output for code arrays or SQL lists. Copy or Download saves the result, and Clear empties the box.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>Generation uses your browser's cryptographic random source and happens entirely on your device. ToolsBase never receives or stores a generated identifier, and there is no account or tracking script.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>What is a UUID used for?</h3>
+      <p>It is a compact way to give records, objects or sessions an identifier that is effectively unique without a central coordinator. Databases, APIs and distributed systems use them widely.</p>
+      <h3>Are UUID v4 values predictable?</h3>
+      <p>No. Version 4 draws all available bits from a random source, so knowing one value tells you nothing about the next. Do not use older version 1 UUIDs when unpredictability matters, as they embed a timestamp and MAC address.</p>
+      <h3>Why does my format option change the length?</h3>
+      <p>The underlying 128 bits are the same; only the presentation changes. Hyphens, braces and URN prefixes are formatting, so stripping them and comparing the hex digits gives the same identifier.</p>
+    </section>
     </div>
   </div>
 

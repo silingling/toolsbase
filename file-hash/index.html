@@ -296,6 +296,14 @@ main.tool-section .container .fh-card{
 
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -427,6 +435,25 @@ main.tool-section .container .fh-card{
 
         <div class="selftest" id="selftest">Self-test: running…</div>
       </div>
+
+    <section class="learn-more">
+      <h2>What does the Hash Calculator do?</h2>
+      <p>A hash is a fixed-length fingerprint of data. This tool computes SHA-1, SHA-256, SHA-384, SHA-512, MD5, RIPEMD-160, ED2K and CRC-32 for files, pasted text or raw hex bytes. It can process several files at once, spot duplicates by comparing their digests, and check a result against a known expected hash.</p>
+
+      <h2>How do I use the Hash Calculator?</h2>
+      <p>Choose Text or Hex bytes and paste your data, or drop files into the file area, then press Calculate hashes. Each algorithm appears with its own value and a copy control. Paste an expected hash into the verify field to get an immediate match indicator — useful when confirming a download. Copy all as TSV gives you a table you can paste into a spreadsheet, and Copy as report produces a readable block.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>Hashing is done in your browser with the Web Crypto API and local code. Files are read from disk but never uploaded, and no digest or filename is logged by ToolsBase. There is no account, no server round-trip and no tracking script, so you can verify internal documents safely.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Which hash should I use?</h3>
+      <p>Use SHA-256 for general integrity checks and download verification. Avoid MD5 and SHA-1 when security matters, as both have known collision weaknesses; they remain useful for quick, non-security duplicate detection.</p>
+      <h3>What does ED2K do?</h3>
+      <p>ED2K is the hash used by the eDonkey file-sharing network. It splits large files into chunks and combines the chunk hashes. It is included here for compatibility with legacy links rather than for new applications.</p>
+      <h3>Can I compare many files at once?</h3>
+      <p>Yes. Add several files and the tool computes all selected algorithms for each one. Identical files produce identical digests, so scanning the values is a quick way to find duplicates in a folder.</p>
+    </section>
     </div>
   </main>
 

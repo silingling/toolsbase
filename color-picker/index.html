@@ -401,6 +401,14 @@ nav .nav-links{margin-left:auto!important}
  
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -508,6 +516,25 @@ nav .nav-links{margin-left:auto!important}
         </div>
       </div>
     </div>
+
+    <section class="learn-more">
+      <h2>What does the Color Picker do?</h2>
+      <p>The Color Picker lets you choose a color visually and see its value in the three formats designers and developers use most: HEX, RGB and HSL. It also builds harmonies from your chosen color and keeps a short history of recent picks, so you can compare options without losing track of a shade you liked.</p>
+
+      <h2>How do I use the Color Picker?</h2>
+      <p>Click inside the color field to pick a shade, or type a value straight into the R, G and B number boxes for an exact match. The HEX, RGB and HSL readouts update together and each has a Copy button. Use Random when you want a fresh starting point, and the harmony row to see complementary or analogous palettes. Clear resets the picker to its default state.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>All color maths happens locally in your browser. No palette, value or selection is sent to a server, and the history is kept only for the current page view. There is no sign-up and no tracking, so you can experiment with brand colors and client palettes without leaving a trail.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>What is the difference between HEX, RGB and HSL?</h3>
+      <p>HEX is a compact six-digit notation for red, green and blue channels. RGB states the same channels as numbers from 0 to 255. HSL describes hue, saturation and lightness, which is often easier when you want to lighten or darken an existing color.</p>
+      <h3>When should I use a color harmony?</h3>
+      <p>Harmonies give you a set of colors that work together by design. Complementary pairs suit call-to-action buttons, while analogous schemes produce calmer backgrounds. They are a starting point, not a rule — adjust lightness until the contrast is right.</p>
+      <h3>Are the copied values ready for CSS?</h3>
+      <p>Yes. HEX and RGB values can be pasted directly into a stylesheet, and HSL is supported by every modern browser. Check contrast against your text color before shipping, especially for small text.</p>
+    </section>
   </div>
 </section>
     <section class="related">

@@ -446,6 +446,14 @@ nav .nav-links{margin-left:auto!important}
  
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -583,6 +591,25 @@ nav .nav-links{margin-left:auto!important}
         </div>
 
       </div>
+
+    <section class="learn-more">
+      <h2>What does the JSON / CSV / YAML Converter do?</h2>
+      <p>JSON, CSV and YAML are the three most common formats for structured data. This converter moves a dataset between them while preserving field names and values. It auto-detects the input format and offers controls for indentation, CSV delimiter, headers, sorted keys and column alignment.</p>
+
+      <h2>How do I use the JSON / CSV / YAML Converter?</h2>
+      <p>Paste your data into the Input box or choose Sample to see a working example. Select the source and target formats with the From and To dropdowns, adjust the indent or delimiter options, then press Convert. The result appears on the right with line numbers, and Copy puts it on your clipboard. The swap button reverses the direction in one click.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>Conversion is entirely client-side. Your data is never sent to a server, logged or retained by ToolsBase. There is no sign-up and no tracking script, so you can convert customer exports, configuration files or internal reports without exposing them.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>When should I use CSV instead of JSON?</h3>
+      <p>CSV is compact and opens directly in spreadsheets, which suits flat tabular data. JSON keeps types and nesting, so prefer it for APIs, nested objects and anything a spreadsheet would flatten badly.</p>
+      <h3>What does sorting keys do?</h3>
+      <p>It writes object keys in alphabetical order instead of their original order. This makes diffs stable and output reproducible, which is useful when files are version-controlled.</p>
+      <h3>Can it handle arrays of objects?</h3>
+      <p>Yes. A CSV with a header row maps naturally to a JSON array of objects, and the converter reverses that on the way back. For deeply nested structures, check the result, because CSV is a flat format.</p>
+    </section>
 
     </div>
   </div>

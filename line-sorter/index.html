@@ -425,6 +425,14 @@ nav .nav-links{margin-left:auto!important}
  
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -493,6 +501,25 @@ nav .nav-links{margin-left:auto!important}
           <span id="statRemoved">Removed: 0 lines</span>
         </div>
       </div>
+
+    <section class="learn-more">
+      <h2>What does the Line Sorter do?</h2>
+      <p>The Line Sorter cleans up multi-line lists. It sorts lines alphabetically in either direction, removes duplicates, shuffles them randomly, trims leading and trailing whitespace and drops blank lines. Each operation is a button, so you can combine them without writing a script.</p>
+
+      <h2>How do I use the Line Sorter?</h2>
+      <p>Paste your list into the input box. Press A to Z or Z to A to sort, Deduplicate to remove repeated lines, and Shuffle for a random order. The checkboxes let you ignore case, remove blank lines and trim whitespace before the operation runs. Copy takes the finished list; Load Example fills in a sample and Clear empties both panels.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>Everything happens in the browser. No line, list or word is uploaded or stored by ToolsBase, and the page loads no analytics or advertising scripts. You can safely process customer names, email lists or internal identifiers.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Does sorting ignore case?</h3>
+      <p>By default uppercase and lowercase are compared as written, which can group capitalised words first. Tick Ignore case for a natural alphabetical order regardless of capitalisation.</p>
+      <h3>What does Deduplicate consider a duplicate?</h3>
+      <p>Lines are compared after the whitespace and case options are applied, so two lines that differ only in spacing or capitalisation can be treated as the same. Check the options before you run it.</p>
+      <h3>Is the shuffle cryptographically secure?</h3>
+      <p>No. It uses the browser's random number generator and is meant for ordering lists, not for security-sensitive draws. Use a dedicated secure random tool for anything that must be unpredictable.</p>
+    </section>
     </div>
   </main>
 

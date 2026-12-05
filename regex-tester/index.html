@@ -661,6 +661,14 @@ nav .nav-links{margin-left:auto!important}
  
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -773,6 +781,25 @@ IPv4: 192.168.1.1</textarea>
         </div>
 
       </div>
+
+    <section class="learn-more">
+      <h2>What does the Regex Tester do?</h2>
+      <p>The Regex Tester lets you build and debug JavaScript regular expressions with live feedback. It supports all the standard flags, highlights matches in your test string, shows capture groups and substitutions, and includes a set of ready-made patterns for emails, URLs, dates and more.</p>
+
+      <h2>How do I use the Regex Tester?</h2>
+      <p>Type a pattern into the regex field and toggle the flags you need — g for global, i for case-insensitive, m for multiline and so on. Paste a test string and matches highlight immediately. Use the pattern dropdown to load an example such as Email or IPv4, tick Show highlighted matches to see them in context, and fill Replace with to preview a substitution.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>Matching and replacement run locally in your browser. Neither the pattern nor your test text is sent to ToolsBase, and nothing is stored or logged. There is no account and no tracking script, so you can test patterns against sensitive sample data safely.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Which regex flavour does it use?</h3>
+      <p>It uses JavaScript's built-in RegExp engine, so the syntax matches what you would write in browser or Node.js code. Patterns from Python or PCRE may need small adjustments.</p>
+      <h3>What do the flags mean?</h3>
+      <p>g finds all matches rather than the first, i ignores case, m makes anchors work per line, s lets dot match newlines, u enables Unicode mode and y sticks to the last match position.</p>
+      <h3>Why does my pattern match nothing?</h3>
+      <p>Check escaping first: literal dots and brackets need a backslash. Then check the flags — a missing i or m often explains an unexpected empty result.</p>
+    </section>
 
       <!-- Copy Toast -->
       <div id="copyToast" class="copy-toast">Copied!</div>

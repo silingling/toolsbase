@@ -339,6 +339,14 @@ nav .nav-links{margin-left:auto!important}
  
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -446,6 +454,25 @@ nav .nav-links{margin-left:auto!important}
         </div>
 
       </div>
+
+    <section class="learn-more">
+      <h2>What does the CRC Calculator do?</h2>
+      <p>A cyclic redundancy check is a short checksum used to detect accidental changes to data. This calculator computes CRC-8, CRC-16, CRC-32 and CRC-64 values, including common variants such as Modbus, CCITT, X25 and Profibus, plus CAN and CAN-FD. It accepts either hex bytes or plain text and can read a small file directly from your device.</p>
+
+      <h2>How do I use the CRC Calculator?</h2>
+      <p>Pick Hex bytes or ASCII / UTF-8 as the input mode, choose the algorithm from the dropdown, and paste your data. Press Calculate to see the checksum in hex, decimal and binary, along with the CRC bytes appended to the frame. The byte-order toggle switches between low byte first and high byte first, which matters for protocols such as Modbus RTU. Load example fills in a sample, and Show lookup table reveals the polynomial's table.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>The entire computation runs locally with JavaScript. Your bytes, text and files never leave the browser, and ToolsBase does not keep a copy. There is no upload step, no account and no third-party script, so the tool is safe to use on proprietary firmware images or protocol frames.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Does CRC detect every error?</h3>
+      <p>No. A CRC is very good at catching accidental bit flips and burst errors, but it is not a cryptographic hash and can be defeated deliberately. Use a cryptographic hash when you need tamper resistance rather than simple corruption detection.</p>
+      <h3>Why does byte order matter?</h3>
+      <p>Different protocols append the two CRC bytes in different orders. Modbus RTU transmits the low byte first, while some other protocols use the high byte first. The checksum value is the same; only how you place it in the frame changes.</p>
+      <h3>How large a file can I check?</h3>
+      <p>The tool limits a single file to about 2 KB, which is roughly 6,144 hex characters. The limit keeps the browser responsive and covers typical protocol frames and configuration blocks rather than large binaries.</p>
+    </section>
     </div>
   </main>
 

@@ -418,6 +418,14 @@ nav .nav-links{margin-left:auto!important}
  
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -476,6 +484,25 @@ nav .nav-links{margin-left:auto!important}
         <button class="btn-clear" id="clearBtn" onclick="clearQR()">Clear</button>
       </div>
     </div>
+
+    <section class="learn-more">
+      <h2>What does the QR Code Generator do?</h2>
+      <p>The QR Code Generator turns a URL or any piece of text into a scannable QR code. You choose the output size from 128 to 512 pixels and download the result as a PNG. It is useful for linking from printed material, sharing Wi-Fi details or putting a contact page on a poster.</p>
+
+      <h2>How do I use the QR Code Generator?</h2>
+      <p>Type a URL or your text into the input field and the code renders as you type. Pick Small, Medium, Large or Extra Large from the size dropdown to match your printing needs, then press Download PNG to save the image. Clear resets the field. Test the code with your phone camera before printing it.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>Encoding happens in your browser and the image is drawn locally. ToolsBase does not store, upload or log what you encode, and there is no account or tracking script. The QR code contains only the text you provided — no tracking redirect is added.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>What size should I choose?</h3>
+      <p>Use 128 or 256 pixels for screens and small labels, and 384 or 512 for posters and flyers. Print at a size where each module stays crisp; poor contrast or a tiny print area makes codes hard to scan.</p>
+      <h3>Why is my code not scanning?</h3>
+      <p>Check that the text is correct, the code is not stretched, and there is enough quiet zone — the blank border — around it. Very long strings also produce denser codes that need a larger print size.</p>
+      <h3>Can I encode more than a URL?</h3>
+      <p>Yes. Plain text, phone numbers, email addresses and short notes all work. Some phones recognise specific formats such as Wi-Fi credentials, but plain URLs and text are the most reliable.</p>
+    </section>
 
     <div class="tool-card" style="margin-top:16px;">
       <h2 style="font-size:16px;color:var(--tools-dark);margin-bottom:12px;">QR Code Tips</h2>

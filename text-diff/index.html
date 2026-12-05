@@ -599,6 +599,14 @@ nav .nav-links{margin-left:auto!important}
  
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -686,6 +694,25 @@ nav .nav-links{margin-left:auto!important}
         </div>
         <div class="diff-output-split" id="diffOutputSplit"></div>
       </div>
+
+    <section class="learn-more">
+      <h2>What does the Text Diff do?</h2>
+      <p>The Text Diff tool compares two pieces of text line by line and highlights what changed. Additions, deletions and modified lines are colour-coded, and you can switch between a split side-by-side view and a unified view. It supports character-level detail, ignore-whitespace mode and a swap button to reverse the comparison.</p>
+
+      <h2>How do I use the Text Diff?</h2>
+      <p>Paste the original text into the left panel and the modified version into the right, or use Open File to load each from disk. Differences update as you type. Tick Ignore whitespace when formatting-only changes should not count, choose Unified or Split for the layout, and press Copy Diff to take the result. Swap flips the two sides.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>Comparison happens entirely in the browser. Neither text nor file contents are uploaded or stored by ToolsBase, and there is no account or tracking script. You can safely review contracts, configuration changes or unpublished drafts.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>What does ignore whitespace do?</h3>
+      <p>It treats runs of spaces and tabs as equivalent, so reindenting a block does not show as a change. Turn it off when spacing itself matters, such as in fixed-width data.</p>
+      <h3>What is the difference between split and unified view?</h3>
+      <p>Split places the two versions side by side, which is easy to read for small edits. Unified produces one stream with plus and minus lines, which suits patches and long files.</p>
+      <h3>Can I compare files?</h3>
+      <p>Yes. The Open File buttons load text files into either panel. The file is read locally and never uploaded, and the same comparison options apply.</p>
+    </section>
     </div>
   </div>
 

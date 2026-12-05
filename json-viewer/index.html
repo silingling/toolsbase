@@ -476,6 +476,14 @@ nav .nav-links{margin-left:auto!important}
 
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -598,6 +606,25 @@ nav .nav-links{margin-left:auto!important}
         <!-- whole-feature note spans both columns at the very bottom -->
         <div class="note jv-footnote">Everything runs locally in your browser — your JSON is never uploaded. Very large or deeply nested documents may slow the tree view; the formatted text and copy/download always work.</div>
       </div>
+
+    <section class="learn-more">
+      <h2>What does the JSON Viewer do?</h2>
+      <p>The JSON Viewer formats, validates and explores JSON without sending it anywhere. Paste a raw string and the tool pretty-prints it with configurable indentation, points to the exact location of a syntax error, and offers a collapsible tree view so you can expand only the branches you care about.</p>
+
+      <h2>How do I use the JSON Viewer?</h2>
+      <p>Paste JSON into the input area and press Format, or use Load example to see a sample. Choose two spaces, four spaces or a tab for indentation, or press Minify to strip whitespace. The Tree view tab turns the document into a clickable outline where clicking a value copies it. Expand all, Collapse all, Copy and Download round out the workflow.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>All parsing happens locally in your browser. ToolsBase never receives, stores or logs the JSON you paste, and there is no account or third-party script. It is safe to inspect tokens, API responses or configuration that should not leave your machine.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>How does it report a syntax error?</h3>
+      <p>The parser reports the position where it stopped, so you can jump to the problematic character. Common causes are a missing comma, a trailing comma or an unquoted key.</p>
+      <h3>What is the tree view good for?</h3>
+      <p>Large API responses are hard to read as raw text. The tree collapses arrays and objects, letting you open one branch at a time and click a value to copy it without selecting text by hand.</p>
+      <h3>Does formatting change the data?</h3>
+      <p>No. Formatting only adds whitespace and line breaks. Minifying removes them. Neither changes keys, values or order, so the result is semantically identical to the input.</p>
+    </section>
     </div>
   </main>
 

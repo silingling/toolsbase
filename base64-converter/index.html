@@ -440,6 +440,14 @@ nav .nav-links{margin-left:auto!important}
  
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -505,6 +513,25 @@ nav .nav-links{margin-left:auto!important}
 
         <!-- Mode badge is now in input panel footer -->
       </div>
+
+    <section class="learn-more">
+      <h2>What does the Base64 Encoder / Decoder do?</h2>
+      <p>Base64 is a way of representing binary data using only printable ASCII characters, which makes it safe to embed in emails, URLs, JSON and configuration files. This tool encodes ordinary text into Base64 and decodes Base64 back into readable text. It handles UTF-8 characters such as accented letters and emojis, and detects which direction you need automatically.</p>
+
+      <h2>How do I use the Base64 Encoder / Decoder?</h2>
+      <p>Type or paste your text into the Input box and the tool encodes it into the Output box immediately. Paste a Base64 string instead and it decodes back to the original text. The Encode and Decode buttons let you force a direction when auto-detection is ambiguous, and Clear and Copy help you move between steps quickly. Results update as you type, with no need to press a form submit button.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>Encoding and decoding take place entirely inside your browser. Your input is never transmitted to ToolsBase or to any third-party service, and nothing is retained after you leave the page. The tool needs no account and loads no analytics or advertising scripts, so what you paste stays private even when it contains sensitive configuration values.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Is Base64 a form of encryption?</h3>
+      <p>No. Base64 is an encoding scheme, not encryption. Anyone can decode it instantly, so never use it to protect secrets. It is only meant to make binary data safe to transport through text-only channels.</p>
+      <h3>Why do encoded strings end with equal signs?</h3>
+      <p>The equals signs are padding characters. Base64 works in groups of three bytes, and padding fills the leftover space so the encoded length is always a multiple of four. They can be removed by some decoders but are part of the standard.</p>
+      <h3>Can I decode non-English text?</h3>
+      <p>Yes. The tool uses UTF-8, so characters such as Chinese, Cyrillic and emoji round-trip correctly. If the decoded output looks garbled, the original string was probably encoded with a different character set.</p>
+    </section>
     </div>
   </div>
 

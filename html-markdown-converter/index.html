@@ -461,6 +461,14 @@ nav .nav-links{margin-left:auto!important}
  
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -518,6 +526,25 @@ nav .nav-links{margin-left:auto!important}
           </div>
         </div>
       </div>
+
+    <section class="learn-more">
+      <h2>What does the HTML / Markdown Converter do?</h2>
+      <p>HTML and Markdown are two ways of describing the same document structure. This tool converts HTML to Markdown and Markdown back to HTML in either direction, so you can move content between a website, a README file, a static site generator or a note-taking app without rewriting it by hand.</p>
+
+      <h2>How do I use the HTML / Markdown Converter?</h2>
+      <p>Paste HTML into the left box and press HTML to Markdown to get clean Markdown on the right, or write Markdown and press Markdown to HTML to generate markup. Paste fetches from your clipboard and Copy takes the result with one click. Clear empties both panels, and results update in real time as you edit.</p>
+
+      <h2>Is my data private when I use this tool?</h2>
+      <p>Everything runs in your browser. No document, snippet or URL is uploaded to ToolsBase, and nothing is stored after you leave. There is no login and no analytics script, so draft articles and unpublished content stay on your device.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>How well does complex HTML convert?</h3>
+      <p>Common elements such as headings, links, lists, tables and inline emphasis convert cleanly. Deeply nested divs, inline styles and scripts are flattened or dropped, because Markdown has no direct equivalent for them.</p>
+      <h3>Will images and links be preserved?</h3>
+      <p>Yes. Image sources and link destinations carry over in both directions. Check relative paths afterwards, because moving a document to a different folder can break links that were relative to the original page.</p>
+      <h3>Can I use the output in a static site generator?</h3>
+      <p>Yes. The Markdown is standard CommonMark-style text that works with tools such as Hugo, Jekyll and Astro, and the HTML output is plain markup you can paste into a template.</p>
+    </section>
     </div>
   </div>
 
