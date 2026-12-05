@@ -101,6 +101,20 @@ aside.tree-nav .tn-logo{font-size:17px!important}
 aside.tree-nav a.tn-home{font-size:14.5px!important}
 aside.tree-nav summary{font-size:14.5px!important}
 aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+    section.related {
+      width: min(100% - 48px, 960px); margin: 0 auto 32px;
+    }
+    .related h2 {
+      font-size: 13px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+    }
+    .related-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .related-links a {
+      display: inline-block; background: var(--bg-card); border: 1px solid #E4E9F0;
+      border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600;
+      color: var(--tools-dark); text-decoration: none; transition: all .2s;
+    }
+    .related-links a:hover { background: var(--tools-light); text-decoration: none; }
 </style>
 
 <style>
@@ -154,13 +168,18 @@ footer,.site-footer{position:relative!important;flex:0 0 auto!important;margin-t
 
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Percentage Calculator",
-    "description": "Calculate percentages, percentage change, increase and decrease.",
-    "applicationCategory": "Multimedia",
-    "operatingSystem": "All"
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Percentage Calculator",
+  "description": "Calculate percentages, percentage change, increase and decrease.",
+  "applicationCategory": "Multimedia",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
   }
+}
   </script>
 
 <style>
@@ -199,7 +218,7 @@ body.has-tree{padding-left:230px}
 <script>
 (function(){
   var TREE=[
-    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Calculators",[["/loan-calculator/","Loan calculator"],["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
     ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
     ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
     ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
@@ -361,6 +380,8 @@ nav .nav-links{margin-left:auto!important}
     </div>
   </div>
 </nav>
+
+<main>
 <section class="hero-compact">
   <div class="container">
     <div class="hero-inline">
@@ -401,7 +422,7 @@ nav .nav-links{margin-left:auto!important}
           <div class="result-line"><span class="rl-label">Result</span><span class="rl-value" id="pctOfRes">40</span></div>
         </div>
         <div class="quick-examples">
-          <h4>Quick Examples</h4>
+          <h2>Quick Examples</h2>
           <div class="quick-grid">
             <button class="quick-btn" onclick="pctOfExample(10,100)">10% of 100</button>
             <button class="quick-btn" onclick="pctOfExample(15,200)">15% of 200</button>
@@ -435,7 +456,7 @@ nav .nav-links{margin-left:auto!important}
           <div class="result-line"><span class="rl-label">Percentage</span><span class="rl-value" id="chgPct">+50%</span></div>
         </div>
         <div class="quick-examples">
-          <h4>Quick Examples</h4>
+          <h2>Quick Examples</h2>
           <div class="quick-grid">
             <button class="quick-btn" onclick="chgExample(50,75)">50 → 75</button>
             <button class="quick-btn" onclick="chgExample(80,60)">80 → 60 (drop)</button>
@@ -468,7 +489,7 @@ nav .nav-links{margin-left:auto!important}
           <div class="result-line"><span class="rl-label">Difference</span><span class="rl-value" id="diffRes">28.57%</span></div>
         </div>
         <div class="quick-examples">
-          <h4>Quick Examples</h4>
+          <h2>Quick Examples</h2>
           <div class="quick-grid">
             <button class="quick-btn" onclick="diffExample(100,150)">100 vs 150</button>
             <button class="quick-btn" onclick="diffExample(50,100)">50 vs 100</button>
@@ -482,6 +503,17 @@ nav .nav-links{margin-left:auto!important}
     </div>
   </div>
 </section>
+    <section class="related">
+        <h2>Related tools</h2>
+        <div class="related-links">
+        <a href="/tip-calculator/">Tip Calculator</a>
+        <a href="/loan-calculator/">Loan Calculator</a>
+        <a href="/bmi-calculator/">BMI Calculator</a>
+        </div>
+    </section>
+
+</main>
+
 <footer>
   <div class="container">
     <div class="foot-links">

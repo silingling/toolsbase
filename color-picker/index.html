@@ -14,7 +14,19 @@
   <meta property="og:description" content="Pick colors, copy HEX, RGB, HSL values.">
   <meta property="og:url" content="https://toolsbase.uk/color-picker/">
   <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Color Picker","description":"Pick colors and copy HEX, RGB, HSL values","applicationCategory":"Utility","operatingSystem":"All"}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Color Picker",
+  "description": "Pick colors and copy HEX, RGB, HSL values",
+  "applicationCategory": "Utility",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+  }
+}</script>
   <style>
     :root{--tools-red:#185FA5;--tools-dark:#0C447C;--tools-light:#E6F1FB;--gold:#185FA5;--bg:#F7F8FA;--bg-card:#fff;--text:#2c2c2c;--text-light:#666;--text-muted:#999;--radius:16px;--shadow:0 4px 20px rgba(0,0,0,.06);--border-light:#eee;--nav-bg:var(--bg-card);--nav-border:#eee;--foot-bg:var(--bg-card);--foot-border:#eee}
     body.dark{--tools-light:#182B45;--bg:#0d0d18;--bg-card:#16162a;--text:#dddef0;--text-light:#adadc8;--text-muted:#7a7a9a;--shadow:0 4px 20px rgba(0,0,0,.4);--border-light:#2a2a48;--nav-bg:#111124;--nav-border:#282848;--foot-bg:#111124;--foot-border:#282848}
@@ -148,6 +160,20 @@ aside.tree-nav .tn-logo{font-size:17px!important}
 aside.tree-nav a.tn-home{font-size:14.5px!important}
 aside.tree-nav summary{font-size:14.5px!important}
 aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+    section.related {
+      width: min(100% - 48px, 960px); margin: 0 auto 32px;
+    }
+    .related h2 {
+      font-size: 13px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+    }
+    .related-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .related-links a {
+      display: inline-block; background: var(--bg-card); border: 1px solid #E4E9F0;
+      border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600;
+      color: var(--tools-dark); text-decoration: none; transition: all .2s;
+    }
+    .related-links a:hover { background: var(--tools-light); text-decoration: none; }
 </style>
 
 <style>
@@ -227,7 +253,7 @@ body.has-tree{padding-left:230px}
 <script>
 (function(){
   var TREE=[
-    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Calculators",[["/loan-calculator/","Loan calculator"],["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
     ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
     ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
     ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
@@ -385,6 +411,8 @@ nav .nav-links{margin-left:auto!important}
     </div>
   </div>
 </nav>
+
+<main>
 <section class="hero-compact">
   <div class="container">
     <div class="hero-inline">
@@ -476,6 +504,17 @@ nav .nav-links{margin-left:auto!important}
     </div>
   </div>
 </section>
+    <section class="related">
+        <h2>Related tools</h2>
+        <div class="related-links">
+        <a href="/qr-code-generator/">QR Code Generator</a>
+        <a href="/password-generator/">Password Generator</a>
+        <a href="/random-picker/">Random Picker</a>
+        </div>
+    </section>
+
+</main>
+
 <footer>
   <div class="container">
     <div class="foot-links">

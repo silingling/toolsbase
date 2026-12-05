@@ -17,6 +17,23 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="About & Contact - ToolsBase">
   <meta name="twitter:description" content="About ToolsBase - a collection of free online tools. Contact us at hello@toolsbase.uk.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About ToolsBase",
+    "description": "About ToolsBase, a collection of free online tools that run entirely in your browser, with methodology, sources, and contact information.",
+    "url": "https://toolsbase.uk/about",
+    "inLanguage": "en",
+    "dateModified": "2026-12-05",
+    "publisher": {
+      "@type": "Organization",
+      "name": "ToolsBase",
+      "url": "https://toolsbase.uk/",
+      "email": "hello@toolsbase.uk"
+    }
+  }
+  </script>
   <style>
     :root {
       --tools-red: #185FA5;
@@ -188,7 +205,7 @@ body.has-tree{padding-left:230px}
 <script>
 (function(){
   var TREE=[
-    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Calculators",[["/loan-calculator/","Loan calculator"],["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
     ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
     ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
     ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
@@ -273,11 +290,11 @@ nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
     <div class="container">
       <div class="card">
         <h1>About ToolsBase</h1>
-        <p class="updated">Last updated: December 2, 2026</p>
+        <p class="updated">Last updated: December 5, 2026</p>
 
         <p>ToolsBase is a collection of simple, fast, and free online tools for everyone — built to solve everyday problems. No sign-ups, no bloat — just tools that work. Simple Tools. Everyday Solutions.</p>
 
-        <p>Our mission is to provide high-quality web-based tools that are fast, easy to use, and process your input locally in the browser. Each tool is a self-contained HTML file; a few load a JavaScript library from a public CDN. The site has no ads. See our <a href="/privacy">Privacy Policy</a> for details.</p>
+        <p>Our mission is to provide high-quality web-based tools that are fast, easy to use, and process your input locally in the browser. Each tool is a self-contained HTML file; a few load a JavaScript library from a public CDN. See our <a href="/privacy">Privacy Policy</a> for details.</p>
 
         <h2>What We Offer</h2>
         <p>We currently host <strong>25 free tools</strong> across 5 categories:</p>
@@ -289,7 +306,22 @@ nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
           <li> Developer — Regex Tester, Base64, Formats, HTML ↔ Markdown, Text Diff, Line Sorter, JSON Viewer &amp; Formatter</li>
         </ul>
 
-        <h2>Contact</h2>
+        <h2>How Our Tools Work</h2>
+        <p>Every tool on ToolsBase runs entirely in your browser. We do not operate servers that receive your input, and we do not store the numbers, text, or files you enter. This is not a marketing claim — it is how the code is written: each tool is a self-contained HTML page whose calculations are performed by JavaScript on your own device.</p>
+
+        <h2>Methodology and sources</h2>
+        <p>Our calculators use published, standard formulas rather than proprietary or hidden methods:</p>
+        <ul>
+          <li> <strong>Loan calculator</strong> — uses the standard fixed-rate amortization formula, monthly payment = P &times; r(1+r)<sup>n</sup> / ((1+r)<sup>n</sup> &minus; 1), where r is the annual rate divided by 12 and n is the number of payments. The equal-principal method divides the principal evenly and charges interest on the remaining balance each period. The amortization schedule is generated from the same formula.</li>
+          <li> <strong>BMI calculator</strong> — uses the standard definition: body weight in kilograms divided by the square of height in metres, with the conventional underweight / normal / overweight / obese bands.</li>
+          <li> <strong>Converters</strong> — use published conversion constants and the IANA time-zone database through the browser's built-in internationalisation API.</li>
+        </ul>
+        <p>Results are general-purpose estimates. For financial, legal, or tax decisions, always confirm the figures with the institution providing the product. Nothing on ToolsBase constitutes financial, legal, or tax advice.</p>
+
+        <h2>Updates and corrections</h2>
+        <p>We review our tools when formulas, standards, or browser APIs change. If you find a result that looks wrong, email us with the tool name, the inputs you used, and the result you expected. We treat accuracy reports as a priority and correct them when confirmed.</p>
+
+        <h2 id="contact">Contact</h2>
         <p>Have a question, suggestion, or found a bug? We'd love to hear from you.</p>
         <div style="margin-top: 16px;">
           <div class="contact-item"> <span class="label">Email</span>

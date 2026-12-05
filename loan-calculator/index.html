@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Loan Calculator - Free Monthly Payment Estimator</title>
   <meta name="description" content="Calculate your loan monthly payment, total interest, and total cost. Free calculator for mortgages, auto loans, and personal loans in USD, EUR, GBP and more.">
-  <meta name="keywords" content="loan calculator, mortgage calculator, monthly payment, interest calculator, amortization, equal installment, equal principal">
+  <meta name="keywords" content="loan calculator, mortgage calculator, monthly payment, amortization, interest calculator">
   <link rel="canonical" href="https://toolsbase.uk/loan-calculator/">
 
   <meta property="og:type" content="website">
@@ -18,14 +18,19 @@
 
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Loan Calculator",
-    "description": "Calculate monthly loan payments, total interest, and amortization schedule. Supports equal installment and equal principal methods.",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
-    "browserRequirements": "Requires JavaScript"
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Loan Calculator",
+  "description": "Calculate monthly loan payments, total interest, and amortization schedule. Supports equal installment and equal principal methods.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "GBP"
   }
+}
   </script>
 
   <style>
@@ -281,14 +286,32 @@
     .amortization-table tr:nth-child(even) td { background: #EEF2F7; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .amortization-table tr:last-child td { font-weight: 700; color: var(--tools-dark); }
 
+    .tool-explainer {
+      max-width: 760px; margin: 24px 0; padding: 20px 24px;
+      background: var(--bg-card); border-radius: var(--radius);
+      border: 1px solid #f0e8e0;
+    }
+    .tool-explainer h2 { font-size: 17px; color: var(--tools-dark); margin-bottom: 12px; }
+    .tool-explainer p { font-size: 15px; color: var(--text-light); line-height: 1.7; margin-bottom: 12px; }
+    .tool-explainer p:last-child { margin-bottom: 0; }
     .tips {
       max-width: 760px; margin: 18px 0; padding: 20px 24px;
       background: var(--bg-card); border-radius: var(--radius);
       border: 1px solid #f0e8e0;
     }
-    .tips h3 { font-size: 16px; color: var(--tools-dark); margin-bottom: 12px; }
+    .tips h2 { font-size: 16px; color: var(--tools-dark); margin-bottom: 12px; }
     .tips ul { padding-left: 22px; }
     .tips li { font-size: 15px; color: var(--text-light); margin-bottom: 7px; line-height: 1.6; }
+    .why-use {
+      max-width: 760px; margin: 18px 0; padding: 20px 24px;
+      background: var(--bg-card); border-radius: var(--radius);
+      border: 1px solid #f0e8e0;
+    }
+    .why-use h2 { font-size: 17px; color: var(--tools-dark); margin-bottom: 12px; }
+    .why-use ul { padding-left: 22px; }
+    .why-use li { font-size: 15px; color: var(--text-light); margin-bottom: 9px; line-height: 1.6; }
+    .why-use li:last-child { margin-bottom: 0; }
+    .why-use strong { color: var(--tools-dark); }
 
     footer {
       margin-top: auto; background: var(--bg-card); border-top: 1px solid #eee;
@@ -309,7 +332,7 @@
       .results-grid { grid-template-columns: 1fr; }
       .method-group { flex-direction: column; }
       .row-duo { flex-direction: column; gap: 10px; }
-      .tips { padding: 14px 16px; }
+      .tips, .why-use { padding: 14px 16px; }
     }
   
 /* round87: nav wordmark on the left + menu right-aligned with main content */
@@ -331,6 +354,20 @@ aside.tree-nav .tn-logo{font-size:17px!important}
 aside.tree-nav a.tn-home{font-size:14.5px!important}
 aside.tree-nav summary{font-size:14.5px!important}
 aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+    section.related {
+      width: min(100% - 48px, 960px); margin: 0 auto 32px;
+    }
+    .related h2 {
+      font-size: 13px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+    }
+    .related-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .related-links a {
+      display: inline-block; background: var(--bg-card); border: 1px solid #E4E9F0;
+      border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600;
+      color: var(--tools-dark); text-decoration: none; transition: all .2s;
+    }
+    .related-links a:hover { background: var(--tools-light); text-decoration: none; }
 </style>
 
 <style>
@@ -412,7 +449,7 @@ body.has-tree{padding-left:230px}
 <script>
 (function(){
   var TREE=[
-    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Calculators",[["/loan-calculator/","Loan calculator"],["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
     ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
     ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
     ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
@@ -562,6 +599,7 @@ aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!imp
   </div>
 </nav>
 
+<main>
 <section class="hero-compact">
   <div class="container">
     <div class="hero-inline">
@@ -579,7 +617,7 @@ aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!imp
         <div class="input-group">
           <label for="loanAmount">Loan Amount</label>
           <div class="input-wrap">
-            <span class="prefix" id="amountPrefix">$</span>
+            <span class="prefix" id="amountPrefix">£</span>
             <input type="number" id="loanAmount" value="300000" min="1" max="9999999999" oninput="calculateLoan()">
           </div>
         </div>
@@ -589,8 +627,8 @@ aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!imp
             
             <div class="flag-select" id="flagSelect">
               <div class="fs-trigger" onclick="toggleFlagDropdown()">
-                <img src="https://flagcdn.com/20x15/us.png" alt="Selected currency flag" id="fsFlag">
-                <span id="fsLabel">$ USD</span>
+                <img src="https://flagcdn.com/20x15/gb.png" alt="Selected currency flag" id="fsFlag" width="20" height="15">
+                <span id="fsLabel">£ GBP</span>
                 <span class="fs-arrow">▾</span>
               </div>
               <div class="fs-options" id="fsOptions"></div>
@@ -598,7 +636,7 @@ aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!imp
             <select id="currency" style="display:none">
               <option value="USD">$ USD</option>
               <option value="EUR">€ EUR</option>
-              <option value="GBP">£ GBP</option>
+              <option value="GBP" selected>£ GBP</option>
               <option value="CNY">¥ CNY</option>
               <option value="JPY">¥ JPY</option>
               <option value="KRW">₩ KRW</option>
@@ -635,7 +673,7 @@ aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!imp
       <div class="input-group">
         <label for="downPayment">Down Payment (optional)</label>
         <div class="input-wrap">
-          <span class="prefix" id="downPrefix">$</span>
+          <span class="prefix" id="downPrefix">£</span>
           <input type="number" id="downPayment" value="0" min="0" max="9999999999" oninput="calculateLoan()">
         </div>
       </div>
@@ -701,19 +739,48 @@ aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!imp
       </div>
     </div>
 
+    <div class="tool-explainer">
+      <h2>How this loan calculator works</h2>
+      <p>This free loan calculator estimates your monthly repayment, total interest and total cost for a loan. Enter the amount you want to borrow, an annual interest rate and the term in years. You can optionally add a down payment and choose between two repayment methods. All results update instantly in your browser, and nothing you type is sent to a server.</p>
+      <p>The equal installment method keeps your monthly payment fixed for the whole term: each payment covers interest first, then principal. It is easy to budget for, but costs more interest overall. The equal principal method pays the same amount of principal every month, so payments start higher and gradually fall, while the total interest is lower. The amortization schedule below the results shows the principal and interest split for every payment, along with the remaining balance.</p>
+      <p>You can use this tool as a mortgage calculator, car finance calculator or personal loan estimator. It supports 12 currencies (GBP, USD, EUR, CNY, JPY, KRW, INR, CAD, AUD, HKD, SGD and CHF). Results are estimates for planning only — your lender's actual terms, fees and compounding rules may differ, so always confirm the final figures with the institution providing the loan.</p>
+    </div>
+
+    <div class="why-use">
+      <h2>Why use this loan calculator?</h2>
+      <ul>
+        <li><strong>Everything runs in your browser.</strong> Your loan amount, rate and term never leave your device — there is no account, no upload and no tracking. Results update instantly as you type.</li>
+        <li><strong>Two repayment methods to compare.</strong> Switch between equal installment (a fixed monthly payment) and equal principal (payments that gradually fall), and see how much interest each one costs over the full term.</li>
+        <li><strong>A complete amortization schedule.</strong> Every month is broken down into principal, interest and remaining balance, so you can see exactly where your money goes instead of relying on a single headline figure.</li>
+        <li><strong>12 currencies, with GBP as the default.</strong> Change the currency at any time — symbols, decimal places and the CSV and PDF exports all follow your choice automatically.</li>
+        <li><strong>Take the numbers with you.</strong> Copy a short summary, export the schedule as a CSV file for a spreadsheet, or download a print-ready PDF report containing the full repayment table.</li>
+        <li><strong>Plan with a deposit in mind.</strong> Add a down payment to see how it reduces your monthly repayment and total interest, and set any term from 1 to 50 years.</li>
+      </ul>
+    </div>
+
     <div class="tips">
-      <h3>Loan Tips</h3>
+      <h2>Loan Tips</h2>
       <ul>
         <li><strong>Lower interest rate</strong> = significantly less total interest over the loan term</li>
         <li>A <strong>larger down payment</strong> reduces your monthly payment and total interest</li>
         <li><strong>Shorter terms</strong> (15 vs 30 years) have higher monthly payments but much less total interest</li>
         <li><strong>Equal Installment</strong>: Fixed monthly payment, higher interest cost. Best for stable income.</li>
         <li><strong>Equal Principal</strong>: Decreasing monthly payments, lower total interest. Best if you can handle higher early payments.</li>
-        <li>All calculations are done in your browser — nothing is sent to any server</li>
+        <li><strong>Compare total cost, not just the monthly figure.</strong> A longer term lowers your monthly payment but increases the interest you pay over the life of the loan</li>
       </ul>
     </div>
   </div>
 </section>
+
+    <section class="related">
+        <h2>Related tools</h2>
+        <div class="related-links">
+        <a href="/percentage-calculator/">Percentage Calculator</a>
+        <a href="/tip-calculator/">Tip Calculator</a>
+        <a href="/age-calculator/">Age Calculator</a>
+        </div>
+    </section>
+</main>
 
 <footer>
   <div class="container">
@@ -763,7 +830,7 @@ function initFlagDropdown() {
   container.innerHTML = '';
   for (const [code, flag] of Object.entries(FLAGS)) {
     const div = document.createElement('div');
-    div.className = 'fs-option' + (code === 'USD' ? ' selected' : '');
+    div.className = 'fs-option' + (code === 'GBP' ? ' selected' : '');
     div.dataset.value = code;
     div.innerHTML = '<img src="https://flagcdn.com/20x15/' + flag + '.png" alt="Currency flag" loading="lazy"> <span>' + CURRENCY_NAMES[code] + '</span>';
     div.onclick = function() { selectFlagCurrency(code); };
@@ -880,10 +947,11 @@ function calculateLoan() {
 }
 
 function clearResults() {
-  document.getElementById('monthlyPayment').textContent = '$0';
-  document.getElementById('totalInterest').textContent = '$0';
-  document.getElementById('totalPayment').textContent = '$0';
-  document.getElementById('loanPrincipal').textContent = '$0';
+  const sym = getCurrencyConfig().sym;
+  document.getElementById('monthlyPayment').textContent = sym + '0';
+  document.getElementById('totalInterest').textContent = sym + '0';
+  document.getElementById('totalPayment').textContent = sym + '0';
+  document.getElementById('loanPrincipal').textContent = sym + '0';
   document.getElementById('paymentRange').style.display = 'none';
 }
 

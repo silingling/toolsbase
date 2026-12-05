@@ -18,13 +18,18 @@
 
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Random Picker",
-    "description": "Pick random items or names from a list. Spin the wheel or draw randomly.",
-    "applicationCategory": "Utility",
-    "operatingSystem": "All"
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Random Picker",
+  "description": "Pick random items or names from a list. Spin the wheel or draw randomly.",
+  "applicationCategory": "Utility",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
   }
+}
   </script>
 
   <style>
@@ -172,6 +177,20 @@ aside.tree-nav .tn-logo{font-size:17px!important}
 aside.tree-nav a.tn-home{font-size:14.5px!important}
 aside.tree-nav summary{font-size:14.5px!important}
 aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+    section.related {
+      width: min(100% - 48px, 960px); margin: 0 auto 32px;
+    }
+    .related h2 {
+      font-size: 13px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+    }
+    .related-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .related-links a {
+      display: inline-block; background: var(--bg-card); border: 1px solid #E4E9F0;
+      border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600;
+      color: var(--tools-dark); text-decoration: none; transition: all .2s;
+    }
+    .related-links a:hover { background: var(--tools-light); text-decoration: none; }
 </style>
 
 <style>
@@ -250,7 +269,7 @@ body.has-tree{padding-left:230px}
 <script>
 (function(){
   var TREE=[
-    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Calculators",[["/loan-calculator/","Loan calculator"],["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
     ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
     ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
     ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
@@ -432,6 +451,8 @@ nav .nav-links{margin-left:auto!important}
   </div>
 </nav>
 
+<main>
+
 <section class="hero-compact">
   <div class="container">
     <div class="hero-inline">
@@ -476,7 +497,7 @@ Eve</textarea>
       </div>
 
       <div class="history-box" id="historyBox" style="display:none">
-        <div class="history-head"><h4>History</h4><button class="btn-history-clear" id="historyClearBtn" onclick="clearHistory()" title="Clear history">Clear</button></div>
+        <div class="history-head"><h2>History</h2><button class="btn-history-clear" id="historyClearBtn" onclick="clearHistory()" title="Clear history">Clear</button></div>
         <div class="history-list" id="historyList"></div>
       </div>
     </div>
@@ -709,6 +730,17 @@ document.head.appendChild(style);
 updateItemCount();
 drawWheel();
 </script>
+
+    <section class="related">
+        <h2>Related tools</h2>
+        <div class="related-links">
+        <a href="/password-generator/">Password Generator</a>
+        <a href="/uuid-generator/">UUID Generator</a>
+        <a href="/color-picker/">Color Picker</a>
+        </div>
+    </section>
+
+</main>
 
 <footer>
   <div class="container">

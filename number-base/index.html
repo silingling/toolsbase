@@ -14,7 +14,19 @@
   <meta property="og:description" content="Convert numbers between binary, octal, decimal, hexadecimal and more.">
   <meta property="og:url" content="https://toolsbase.uk/number-base/">
   <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Number Base Converter","description":"Convert numbers between binary, octal, decimal, hexadecimal","applicationCategory":"Utility","operatingSystem":"All"}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Number Base Converter",
+  "description": "Convert numbers between binary, octal, decimal, hexadecimal",
+  "applicationCategory": "Utility",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+  }
+}</script>
   <style>
     :root { --tools-red: #185FA5; --tools-dark: #0C447C; --tools-light: #E6F1FB; --bg: #F7F8FA; --bg-card: #fff; --text: #2c2c2c; --text-light: #666; --text-muted: #999; --radius: 16px; --shadow: 0 4px 20px rgba(0,0,0,.06); }
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -99,6 +111,20 @@ aside.tree-nav .tn-logo{font-size:17px!important}
 aside.tree-nav a.tn-home{font-size:14.5px!important}
 aside.tree-nav summary{font-size:14.5px!important}
 aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+    section.related {
+      width: min(100% - 48px, 960px); margin: 0 auto 32px;
+    }
+    .related h2 {
+      font-size: 13px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+    }
+    .related-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .related-links a {
+      display: inline-block; background: var(--bg-card); border: 1px solid #E4E9F0;
+      border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600;
+      color: var(--tools-dark); text-decoration: none; transition: all .2s;
+    }
+    .related-links a:hover { background: var(--tools-light); text-decoration: none; }
 </style>
 
 <style>
@@ -179,7 +205,7 @@ body.has-tree{padding-left:230px}
 <script>
 (function(){
   var TREE=[
-    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Calculators",[["/loan-calculator/","Loan calculator"],["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
     ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
     ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
     ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
@@ -338,6 +364,8 @@ nav .nav-links{margin-left:auto!important}
     </div>
   </div>
 </nav>
+
+<main>
 <section class="hero-compact">
   <div class="container">
     <div class="hero-inline">
@@ -376,6 +404,17 @@ nav .nav-links{margin-left:auto!important}
     </div>
   </div>
 </section>
+    <section class="related">
+        <h2>Related tools</h2>
+        <div class="related-links">
+        <a href="/unit-converter/">Unit Converter</a>
+        <a href="/base64-converter/">Base64 Converter</a>
+        <a href="/json-csv-yaml/">JSON / CSV / YAML</a>
+        </div>
+    </section>
+
+</main>
+
 <footer>
   <div class="container">
     <div class="foot-links">

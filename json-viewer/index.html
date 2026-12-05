@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JSON Viewer &amp; Formatter - Format, Validate &amp; Explore JSON Online</title>
   <meta name="description" content="Paste, format, validate and explore JSON locally in your browser. Tree view, syntax error location, minify, copy and download. No account.">
-  <meta name="keywords" content="JSON viewer, JSON formatter, JSON validator, JSON tree, minify JSON, pretty print JSON, JSON online tool">
+  <meta name="keywords" content="JSON viewer, JSON formatter, JSON validator, JSON tree, minify JSON">
   <link rel="canonical" href="https://toolsbase.uk/json-viewer/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
@@ -54,6 +54,20 @@ aside.tree-nav .tn-logo{font-size:17px!important}
 aside.tree-nav a.tn-home{font-size:14.5px!important}
 aside.tree-nav summary{font-size:14.5px!important}
 aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+    section.related {
+      width: min(100% - 48px, 960px); margin: 0 auto 32px;
+    }
+    .related h2 {
+      font-size: 13px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+    }
+    .related-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .related-links a {
+      display: inline-block; background: var(--bg-card); border: 1px solid #E4E9F0;
+      border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600;
+      color: var(--tools-dark); text-decoration: none; transition: all .2s;
+    }
+    .related-links a:hover { background: var(--tools-light); text-decoration: none; }
 </style>
 
 <style>
@@ -93,13 +107,18 @@ footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!im
 
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "JSON Viewer & Formatter",
-    "description": "Format, validate and explore JSON locally in your browser with a collapsible tree view and syntax error location.",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "All"
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JSON Viewer & Formatter",
+  "description": "Format, validate and explore JSON locally in your browser with a collapsible tree view and syntax error location.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
   }
+}
   </script>
 
 <style>
@@ -132,7 +151,7 @@ body.has-tree{padding-left:230px}
 <script>
 (function(){
   var TREE=[
-    ["Calculators",[["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/loan-calculator/","Loan calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Calculators",[["/loan-calculator/","Loan calculator"],["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
     ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time zone converter"],["/number-base/","Number base converter"]]],
     ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
     ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
@@ -576,7 +595,16 @@ nav .nav-links{margin-left:auto!important}
     </div>
   </main>
 
-  <footer>
+      <section class="related">
+        <h2>Related tools</h2>
+        <div class="related-links">
+        <a href="/json-csv-yaml/">JSON / CSV / YAML</a>
+        <a href="/formats-converter/">Formats Converter</a>
+        <a href="/regex-tester/">Regex Tester</a>
+        </div>
+    </section>
+
+<footer>
     <div class="container">
         <div class="foot-links">
             <a href="/">Tools</a>
