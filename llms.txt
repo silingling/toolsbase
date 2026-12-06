@@ -1,0 +1,52 @@
+# ToolsBase
+
+> ToolsBase is a collection of 25 free online tools and calculators that run entirely in your browser. No sign-up, no download, no paywall, and no tool inputs are sent to a server. Everything is built for everyday personal and professional tasks.
+
+ToolsBase was launched in 2026 and is maintained as a small, privacy-focused utility site. All calculators use published standard formulas, and all data conversion happens client-side. Tool pages include methodology notes, FAQ sections and worked examples.
+
+## Overview
+
+- [Homepage](https://toolsbase.uk/): Start page with search and the full tool directory.
+
+## Calculators
+
+- [Loan Calculator](https://toolsbase.uk/loan-calculator/): Estimate monthly payments, total interest and full loan cost for mortgages, auto loans and personal loans. Supports equal-installment and equal-principal repayment methods, a full amortization schedule, 12 currencies with GBP as default, three export formats and PDF output.
+- [BMI Calculator](https://toolsbase.uk/bmi-calculator/): Calculate body mass index from weight and height with standard underweight, normal, overweight and obese bands, plus the formula, limitations and FAQ.
+- [Tip Calculator](https://toolsbase.uk/tip-calculator/): Compute tip amounts, total bill and split the bill between people, with a tip percentage reference table.
+- [Percentage Calculator](https://toolsbase.uk/percentage-calculator/): Work out percentages, percentage change, increases and decreases.
+- [Age Calculator](https://toolsbase.uk/age-calculator/): Find exact age in years, months and days from a birth date, or the precise interval between any two dates.
+
+## Converters
+
+- [Unit Converter](https://toolsbase.uk/unit-converter/): Convert between length, weight, temperature, area, volume and speed units.
+- [Time Zone Converter](https://toolsbase.uk/timezone-converter/): See the current time in 30 cities and convert time zones using the browser's built-in IANA time-zone database.
+- [Number Base Converter](https://toolsbase.uk/number-base/): Convert numbers between binary, octal, decimal, hexadecimal and other bases.
+- [JSON CSV YAML Converter](https://toolsbase.uk/json-csv-yaml/): Convert data between JSON, CSV and YAML with auto-detection, line numbers and validation.
+- [Base64 Encoder / Decoder](https://toolsbase.uk/base64-converter/): Encode and decode Base64 text in real time with UTF-8 support and auto-detection.
+- [HTML to Markdown Converter](https://toolsbase.uk/html-markdown-converter/): Convert HTML to Markdown and Markdown to HTML in real time.
+- [Case Converter](https://toolsbase.uk/formats-converter/): Convert naming conventions including camelCase, PascalCase, snake_case and kebab-case.
+- [Color Picker](https://toolsbase.uk/color-picker/): Pick colors and copy HEX, RGB and HSL values, with a palette explorer.
+
+## Developer and data tools
+
+- [CRC Calculator](https://toolsbase.uk/crc-calculator/): Calculate CRC-8, CRC-16 (Modbus, CCITT, X25), CRC-32, CRC-64, BCC and LRC checksums from hex or ASCII input with byte-order control.
+- [Hash Calculator](https://toolsbase.uk/file-hash/): Compute SHA-1, SHA-256, SHA-384, SHA-512, MD5, RIPEMD-160, ED2K and CRC-32 hashes for files, hex bytes or text, with batch hashing and verification.
+- [JSON Viewer](https://toolsbase.uk/json-viewer/): Paste, format, validate and explore JSON locally with a tree view, error locations, minify, copy and download.
+- [Regex Tester](https://toolsbase.uk/regex-tester/): Test and debug JavaScript regular expressions with all JS flags, match highlighting, capture groups and substitution.
+- [UUID Generator](https://toolsbase.uk/uuid-generator/): Generate random UUID v4 identifiers in batches, copy them to the clipboard or download as a text file.
+- [Text Diff](https://toolsbase.uk/text-diff/): Compare two texts line by line with highlighted differences, character-level diffing, split view and whitespace options.
+
+## Text and everyday tools
+
+- [Word Counter](https://toolsbase.uk/word-counter/): Count words, characters, sentences, paragraphs and reading time.
+- [Line Sorter](https://toolsbase.uk/line-sorter/): Sort lines A to Z or Z to A, remove duplicates, shuffle lines and trim blank lines.
+- [Password Generator](https://toolsbase.uk/password-generator/): Generate strong random passwords with configurable length, symbols and numbers.
+- [Random Picker](https://toolsbase.uk/random-picker/): Pick a random item from a list with a spinning wheel, for giveaways, raffles and decisions.
+- [Countdown Timer](https://toolsbase.uk/countdown-timer/): Set countdown timers and track elapsed time with a stopwatch and presets.
+- [QR Code Generator](https://toolsbase.uk/qr-code-generator/): Turn text or a URL into a QR code and download it as a PNG, with adjustable size.
+
+## Optional
+
+- [About ToolsBase](https://toolsbase.uk/about): Site purpose, methodology, sources, update policy and contact information.
+- [Privacy Policy](https://toolsbase.uk/privacy): How data is handled, cookie-free Cloudflare Web Analytics, local storage and third-party services.
+- [Terms of Service](https://toolsbase.uk/terms): Terms governing use of the tools.
