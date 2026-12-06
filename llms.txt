@@ -2,7 +2,7 @@
 
 > ToolsBase is a collection of 25 free online tools and calculators that run entirely in your browser. No sign-up, no download, no paywall, and no tool inputs are sent to a server. Everything is built for everyday personal and professional tasks.
 
-ToolsBase was launched in 2026 and is maintained as a small, privacy-focused utility site. All calculators use published standard formulas, and all data conversion happens client-side. Tool pages include methodology notes, FAQ sections and worked examples.
+ToolsBase was launched in 2026 and is maintained as a small, privacy-focused utility site. Calculators use established mathematical formulas and clearly documented calculation methods. All data conversion happens client-side, and tool pages include methodology notes, FAQ sections and worked examples.
 
 ## Overview
 
@@ -50,3 +50,9 @@ ToolsBase was launched in 2026 and is maintained as a small, privacy-focused uti
 - [About ToolsBase](https://toolsbase.uk/about): Site purpose, methodology, sources, update policy and contact information.
 - [Privacy Policy](https://toolsbase.uk/privacy): How data is handled, cookie-free Cloudflare Web Analytics, local storage and third-party services.
 - [Terms of Service](https://toolsbase.uk/terms): Terms governing use of the tools.
+
+## Maintenance
+
+- Site launched: 2026
+- Last reviewed: 2026-12-06
+- Tool directory: 25 tools
