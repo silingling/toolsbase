@@ -620,7 +620,7 @@ nav .nav-links{margin-left:auto!important}
       <p>Paste JSON into the input area and press Format, or use Load example to see a sample. Choose two spaces, four spaces or a tab for indentation, or press Minify to strip whitespace. The Tree view tab turns the document into a clickable outline where clicking a value copies it. Expand all, Collapse all, Copy and Download round out the workflow.</p>
 
       <h2>Is my data private when I use this tool?</h2>
-      <p>All parsing happens locally in your browser. ToolsBase never receives, stores or logs the JSON you paste, and there is no account or third-party script. It is safe to inspect tokens, API responses or configuration that should not leave your machine.</p>
+      <p>All parsing happens locally in your browser. ToolsBase never receives, stores or logs the JSON you paste. It is safe to inspect tokens, API responses or configuration that should not leave your machine.</p>
 
       <h2>What can a JSON viewer do beyond formatting?</h2><p>Pretty-printing is only the start. A good viewer also validates syntax, locates the exact position of an error, and lets you explore a large document one branch at a time. The table below lists the tasks this tool handles and why each one matters when you are working with an unfamiliar API response or configuration file.</p><table><thead><tr><th>Task</th><th>What it gives you</th><th>When it helps</th></tr></thead><tbody><tr><td>Format</td><td>Readable indentation</td><td>Inspecting minified responses</td></tr><tr><td>Validate</td><td>Exact error position</td><td>Finding a missing comma</td></tr><tr><td>Tree view</td><td>Collapsible branches</td><td>Exploring large documents</td></tr><tr><td>Minify</td><td>No whitespace</td><td>Copying into a request body</td></tr></tbody></table><ul><li>Clicking a value in the tree copies it without manual text selection.</li><li>Formatting and minifying do not change keys, values or their order.</li><li>Parsing happens locally, so tokens and private data stay on your device.</li></ul>
 
@@ -707,7 +707,7 @@ nav .nav-links{margin-left:auto!important}
       return true;
     }
 
-    var EXAMPLE = '{\n  "name": "ToolsBase",\n  "free": true,\n  "toolCount": 25,\n  "tags": ["utility", "local", "fast"],\n  "meta": {\n    "version": "1.0",\n    "ads": false,\n    "account": null\n  }\n}';
+    var EXAMPLE = '{\n  "name": "ToolsBase",\n  "free": true,\n  "toolCount": 25,\n  "tags": ["utility", "local", "fast"],\n  "meta": {\n    "version": "1.0",\n    "local": true,\n    "account": null\n  }\n}';
 
     function esc(s){
       return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
