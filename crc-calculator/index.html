@@ -913,6 +913,14 @@ main{padding-top:0!important}
 .learn-more .ref-table:not(.example-table) td:nth-child(7){width:17%}
 .learn-more .example-table{min-width:760px}
 .learn-more .example-table td:first-child{white-space:normal;min-width:220px}
+/* round78: theme-green outline on the Input/Output data boxes */
+.crc-card textarea#inputArea,
+.crc-card .output-data-box{
+  border:1.5px solid var(--accent)!important;
+  border-radius:8px!important;
+  box-shadow:0 0 0 2px rgba(14,124,123,.10)!important
+}
+.crc-card textarea#inputArea:focus{border-color:var(--accent-dark)!important;box-shadow:0 0 0 3px rgba(14,124,123,.18)!important}
 </style>
 </body>
 </html>
