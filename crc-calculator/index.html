@@ -432,13 +432,6 @@ nav .nav-links{margin-left:auto!important}
           <div class="result-main">
             <div class="result-value" id="resultValue">—</div>
           </div>
-          <div class="result-grid">
-            <div class="cell"><span class="k">Hex</span><span class="v" id="outHex">—</span></div>
-            <div class="cell"><span class="k">Decimal</span><span class="v" id="outDec">—</span></div>
-            <div class="cell"><span class="k">Binary</span><span class="v" id="outBin">—</span></div>
-            <div class="cell"><span class="k" id="bytesLabel">Bytes (low first)</span><span class="v" id="outBytes">—</span></div>
-          </div>
-          <div class="result-note" id="resultNote">Byte order changes only how the CRC bytes are appended to the frame, not the CRC value itself. Modbus RTU transmits the low CRC byte first.</div>
           <div class="output-data-field">
             <div class="output-data-head">
               <label>Output data</label>
@@ -446,6 +439,13 @@ nav .nav-links{margin-left:auto!important}
             </div>
             <div class="output-data-box" id="frameHex">—</div>
           </div>
+          <div class="result-grid">
+            <div class="cell"><span class="k">Hex</span><span class="v" id="outHex">—</span></div>
+            <div class="cell"><span class="k">Decimal</span><span class="v" id="outDec">—</span></div>
+            <div class="cell"><span class="k">Binary</span><span class="v" id="outBin">—</span></div>
+            <div class="cell"><span class="k" id="bytesLabel">Bytes (low first)</span><span class="v" id="outBytes">—</span></div>
+          </div>
+          <div class="result-note" id="resultNote">Byte order changes only how the CRC bytes are appended to the frame, not the CRC value itself. Modbus RTU transmits the low CRC byte first.</div>
         </div>
 
         <div class="info-box">
@@ -760,5 +760,37 @@ nav .nav-links{margin-left:auto!important}
   else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
 })();
 </script>
+<style>
+/* round71: compact vertical rhythm — bring Output data into the first screen */
+main{padding-top:0!important}
+.hero-compact{padding:14px 0 8px!important}
+.hero-compact .hero-desc{margin-top:5px!important;line-height:1.5!important}
+.crc-card .crc-top{margin-bottom:8px!important}
+.crc-card .field{margin-bottom:9px!important}
+.crc-card label,.crc-card .field-label{margin-bottom:5px!important}
+.crc-card textarea#inputArea{height:76px!important;line-height:1.6!important}
+.crc-card .field-hint{margin-top:3px!important;line-height:1.3!important}
+.crc-card .crc-file{margin-bottom:8px!important}
+.crc-card .crc-file-row input[type=text],
+.crc-card .crc-file-row .btn-copy-sm{padding:7px 12px!important}
+.crc-actions{margin:2px 0 8px!important}
+.crc-actions .btn{padding:7px 20px!important}
+.result-box{padding:12px 14px!important}
+.crc-card .result-head{margin-bottom:8px!important}
+.result-grid{margin-top:9px!important;padding-top:9px!important;gap:5px 20px!important}
+.result-note{margin-top:8px!important;line-height:1.4!important}
+.crc-card .result-box .output-data-field{margin:8px 0 0!important}
+.crc-card .output-data-head{margin-bottom:6px!important}
+.crc-card .output-data-box{min-height:80px!important;line-height:1.6!important;padding:8px 10px!important}
+/* round72: Output data sits directly under the result value; trim remaining vertical space */
+.crc-card .result-box .output-data-field{margin:8px 0 10px!important}
+.hero-compact{padding:10px 0 5px!important}
+.crc-card textarea#inputArea{height:58px!important}
+.crc-card .output-data-box{min-height:70px!important}
+/* round73: final 20px trim so the output frame clears short viewports */
+.result-value{line-height:1.15!important}
+.hero-compact{padding:7px 0 3px!important}
+.crc-card .field{margin-bottom:7px!important}
+</style>
 </body>
 </html>
