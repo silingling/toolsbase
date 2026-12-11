@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -124,6 +124,20 @@ footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!im
     "priceCurrency": "USD"
   }
 }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"What does the CRC Calculator do?","acceptedAnswer":{"@type":"Answer","text":"A cyclic redundancy check is a short checksum used to detect accidental changes to data. This calculator computes CRC-8, CRC-16, CRC-32 and CRC-64 values, including common variants such as Modbus, CCITT, X25 and Profibus, plus CAN and CAN-FD. It accepts either hex bytes or plain text and can read a small file directly from your device."}},
+      {"@type":"Question","name":"How do I use the CRC Calculator?","acceptedAnswer":{"@type":"Answer","text":"Pick Hex bytes or ASCII / UTF-8 as the input mode, choose the algorithm from the dropdown, and paste your data. Press Calculate to see the checksum in hex, decimal and binary, along with the CRC bytes appended to the frame. The byte-order toggle switches between low byte first and high byte first, which matters for protocols such as Modbus RTU."}},
+      {"@type":"Question","name":"Is my data private when I use this tool?","acceptedAnswer":{"@type":"Answer","text":"The entire computation runs locally with JavaScript. Your bytes, text and files never leave the browser, and ToolsBase does not keep a copy. There is no upload step and no account, so the tool is safe to use on proprietary firmware images or protocol frames."}},
+      {"@type":"Question","name":"Does CRC detect every error?","acceptedAnswer":{"@type":"Answer","text":"No. A CRC is very good at catching accidental bit flips and burst errors, but it is not a cryptographic hash and can be defeated deliberately. Use a cryptographic hash when you need tamper resistance rather than simple corruption detection."}},
+      {"@type":"Question","name":"Why does byte order matter?","acceptedAnswer":{"@type":"Answer","text":"Different protocols append the two CRC bytes in different orders. Modbus RTU transmits the low byte first, while some other protocols use the high byte first. The checksum value is the same; only how you place it in the frame changes."}},
+      {"@type":"Question","name":"How large a file can I check?","acceptedAnswer":{"@type":"Answer","text":"The tool limits a single file to about 2 KB, which is roughly 6,144 hex characters. The limit keeps the browser responsive and covers typical protocol frames and configuration blocks rather than large binaries."}}
+    ]
+  }
   </script>
 
 <style>
@@ -472,6 +486,59 @@ nav .nav-links{margin-left:auto!important}
 
       <h2>Which CRC algorithm should I choose?</h2><p>CRC algorithms differ in polynomial, bit width and byte order, so the right choice depends entirely on the protocol you are working with. The table below lists common variants and where they appear. Selecting the wrong variant produces a different checksum even for identical input, so always match the algorithm named in the protocol specification rather than guessing from the width alone.</p><table><thead><tr><th>Algorithm</th><th>Width</th><th>Common use</th></tr></thead><tbody><tr><td>CRC-8</td><td>8 bit</td><td>SMBus and short sensor frames</td></tr><tr><td>CRC-16/Modbus</td><td>16 bit</td><td>Modbus RTU serial links</td></tr><tr><td>CRC-16/CCITT</td><td>16 bit</td><td>X.25 and many embedded protocols</td></tr><tr><td>CRC-32</td><td>32 bit</td><td>Ethernet and ZIP files</td></tr><tr><td>CRC-64</td><td>64 bit</td><td>Large-storage integrity checks</td></tr></tbody></table><ul><li>Modbus RTU sends the low CRC byte first; the byte-order toggle changes only the frame layout.</li><li>The self-test on the page confirms the selected algorithm against a known check value.</li><li>CRC detects accidental corruption, not deliberate tampering; use a cryptographic hash for that.</li></ul>
 
+      <h2>CRC algorithm reference</h2>
+      <p>Every parameter below is cross-checked against the <a href="https://reveng.sourceforge.io/crc-catalogue/all.htm" target="_blank" rel="noopener noreferrer">RevEng CRC Catalogue</a>. The check value is the CRC of the ASCII string <code>123456789</code> — the standard verification vector used to confirm an implementation is correct. Ref in/out is abbreviated to Y/N for input/output reflection.</p>
+      <div class="ref-table-wrap">
+      <table class="ref-table">
+      <thead><tr><th>Algorithm</th><th>Width</th><th>Polynomial</th><th>Init</th><th>Ref I/O</th><th>XORout</th><th>Check</th></tr></thead>
+      <tbody>
+<tr><td>CRC-8</td><td>8</td><td>0x07</td><td>0x00</td><td>N/N</td><td>0x00</td><td>0xf4</td></tr>
+<tr><td>CRC-8/MAXIM</td><td>8</td><td>0x31</td><td>0x00</td><td>Y/Y</td><td>0x00</td><td>0xa1</td></tr>
+<tr><td>CRC-8/ITU</td><td>8</td><td>0x07</td><td>0x00</td><td>N/N</td><td>0x55</td><td>0xa1</td></tr>
+<tr><td>CRC-16/ARC</td><td>16</td><td>0x8005</td><td>0x0000</td><td>Y/Y</td><td>0x0000</td><td>0xbb3d</td></tr>
+<tr><td>CRC-16/MODBUS</td><td>16</td><td>0x8005</td><td>0xffff</td><td>Y/Y</td><td>0x0000</td><td>0x4b37</td></tr>
+<tr><td>CRC-16/CCITT-FALSE</td><td>16</td><td>0x1021</td><td>0xffff</td><td>N/N</td><td>0x0000</td><td>0x29b1</td></tr>
+<tr><td>CRC-16/XMODEM</td><td>16</td><td>0x1021</td><td>0x0000</td><td>N/N</td><td>0x0000</td><td>0x31c3</td></tr>
+<tr><td>CRC-16/KERMIT</td><td>16</td><td>0x1021</td><td>0x0000</td><td>Y/Y</td><td>0x0000</td><td>0x2189</td></tr>
+<tr><td>CRC-16/X-25</td><td>16</td><td>0x1021</td><td>0xffff</td><td>Y/Y</td><td>0xffff</td><td>0x906e</td></tr>
+<tr><td>CRC-16/SPI-FUJITSU</td><td>16</td><td>0x1021</td><td>0x1d0f</td><td>N/N</td><td>0x0000</td><td>0xe5cc</td></tr>
+<tr><td>CRC-16/DNP</td><td>16</td><td>0x3d65</td><td>0x0000</td><td>Y/Y</td><td>0xffff</td><td>0xea82</td></tr>
+<tr><td>CRC-16/GENIBUS</td><td>16</td><td>0x1021</td><td>0xffff</td><td>N/N</td><td>0xffff</td><td>0xd64e</td></tr>
+<tr><td>CRC-16/MCRF4XX</td><td>16</td><td>0x1021</td><td>0xffff</td><td>Y/Y</td><td>0x0000</td><td>0x6f91</td></tr>
+<tr><td>CRC-32</td><td>32</td><td>0x04c11db7</td><td>0xffffffff</td><td>Y/Y</td><td>0xffffffff</td><td>0xcbf43926</td></tr>
+<tr><td>CRC-32/BZIP2</td><td>32</td><td>0x04c11db7</td><td>0xffffffff</td><td>N/N</td><td>0xffffffff</td><td>0xfc891918</td></tr>
+<tr><td>CRC-64/ECMA-182</td><td>64</td><td>0x42f0e1eba9ea3693</td><td>0x0000000000000000</td><td>N/N</td><td>0x0000000000000000</td><td>0x6c40df5f0b497347</td></tr>
+<tr><td>CRC-64/XZ</td><td>64</td><td>0x42f0e1eba9ea3693</td><td>0xffffffffffffffff</td><td>Y/Y</td><td>0xffffffffffffffff</td><td>0x995dc9bbdf1939fa</td></tr>
+<tr><td>CRC-16/EN-13757</td><td>16</td><td>0x3d65</td><td>0x0000</td><td>N/N</td><td>0xffff</td><td>0xc2b7</td></tr>
+<tr><td>CRC-16/PROFIBUS</td><td>16</td><td>0x1dcf</td><td>0xffff</td><td>N/N</td><td>0xffff</td><td>0xa819</td></tr>
+<tr><td>CRC-16/USB</td><td>16</td><td>0x8005</td><td>0xffff</td><td>Y/Y</td><td>0xffff</td><td>0xb4c8</td></tr>
+<tr><td>CRC-32C (ISCSI)</td><td>32</td><td>0x1edc6f41</td><td>0xffffffff</td><td>Y/Y</td><td>0xffffffff</td><td>0xe3069283</td></tr>
+<tr><td>CRC-15/CAN</td><td>15</td><td>0x4599</td><td>0x0000</td><td>N/N</td><td>0x0000</td><td>0x059e</td></tr>
+<tr><td>CRC-17/CAN-FD</td><td>17</td><td>0x1685b</td><td>0x00000</td><td>N/N</td><td>0x00000</td><td>0x04f03</td></tr>
+<tr><td>CRC-21/CAN-FD</td><td>21</td><td>0x102899</td><td>0x000000</td><td>N/N</td><td>0x000000</td><td>0x0ed841</td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      <h2>How is a Modbus RTU CRC calculated?</h2>
+      <p>Modbus RTU appends a CRC-16/MODBUS checksum to every request and response frame. Take the read-holding-registers request <code>01 03 00 00 00 0A</code>: the slave address and function code come first, followed by the start address and register count. Running those six bytes through CRC-16/MODBUS (polynomial <code>0x8005</code>, initial value <code>0xFFFF</code>, both input and output reflected) gives <code>0xCDC5</code>. Modbus RTU transmits the low byte first, so the frame on the wire ends with <code>C5 CD</code>. The byte-order toggle below the result switches this to <code>CD C5</code> — the checksum value never changes, only the order in which its bytes are appended.</p>
+      <p>The table below collects real protocol frames and standard check strings. Click any CRC value to load the exact input, algorithm and byte order into the calculator above.</p>
+      <div class="ref-table-wrap">
+      <table class="ref-table example-table">
+      <thead><tr><th>Scenario</th><th>Algorithm</th><th>Input data (hex)</th><th>CRC</th><th>CRC bytes appended</th></tr></thead>
+      <tbody>
+<tr><td>Modbus RTU — read holding registers (slave 1, addr 0, 10 regs)</td><td>CRC-16/MODBUS</td><td><code>01 03 00 00 00 0A</code></td><td><a href="/crc-calculator/?algo=crc16modbus&amp;data=01+03+00+00+00+0A&amp;mode=hex&amp;order=low" title="Load this example into the calculator">0xCDC5</a></td><td><code>C5 CD</code></td></tr>
+<tr><td>Modbus RTU — write single register (slave 1, addr 1, value 42)</td><td>CRC-16/MODBUS</td><td><code>01 06 00 01 00 2A</code></td><td><a href="/crc-calculator/?algo=crc16modbus&amp;data=01+06+00+01+00+2A&amp;mode=hex&amp;order=low" title="Load this example into the calculator">0xD559</a></td><td><code>59 D5</code></td></tr>
+<tr><td>Modbus RTU — read input registers (slave 7, addr 25, 35 regs)</td><td>CRC-16/MODBUS</td><td><code>07 03 00 19 00 23</code></td><td><a href="/crc-calculator/?algo=crc16modbus&amp;data=07+03+00+19+00+23&amp;mode=hex&amp;order=low" title="Load this example into the calculator">0xB2D5</a></td><td><code>D5 B2</code></td></tr>
+<tr><td>Ethernet / ZIP — standard check string</td><td>CRC-32</td><td><code>31 32 33 34 35 36 37 38 39</code></td><td><a href="/crc-calculator/?algo=crc32&amp;data=31+32+33+34+35+36+37+38+39&amp;mode=hex&amp;order=low" title="Load this example into the calculator">0xCBF43926</a></td><td><code>26 39 F4 CB</code></td></tr>
+<tr><td>X.25 / HDLC — standard check string</td><td>CRC-16/X-25</td><td><code>31 32 33 34 35 36 37 38 39</code></td><td><a href="/crc-calculator/?algo=crc16x25&amp;data=31+32+33+34+35+36+37+38+39&amp;mode=hex&amp;order=low" title="Load this example into the calculator">0x906E</a></td><td><code>6E 90</code></td></tr>
+<tr><td>1-Wire / Maxim — standard check string</td><td>CRC-8/MAXIM</td><td><code>31 32 33 34 35 36 37 38 39</code></td><td><a href="/crc-calculator/?algo=crc8maxim&amp;data=31+32+33+34+35+36+37+38+39&amp;mode=hex&amp;order=low" title="Load this example into the calculator">0xA1</a></td><td><code>A1</code></td></tr>
+<tr><td>Profibus DP — standard check string</td><td>CRC-16/PROFIBUS</td><td><code>31 32 33 34 35 36 37 38 39</code></td><td><a href="/crc-calculator/?algo=crc16profibus&amp;data=31+32+33+34+35+36+37+38+39&amp;mode=hex&amp;order=low" title="Load this example into the calculator">0xA819</a></td><td><code>19 A8</code></td></tr>
+<tr><td>CAN bus — standard check string</td><td>CRC-15/CAN</td><td><code>31 32 33 34 35 36 37 38 39</code></td><td><a href="/crc-calculator/?algo=crc15can&amp;data=31+32+33+34+35+36+37+38+39&amp;mode=hex&amp;order=low" title="Load this example into the calculator">0x059E</a></td><td><code>9E 05</code></td></tr>
+      </tbody>
+      </table>
+      </div>
+
       <h2>Frequently asked questions</h2>
       <h3>Does CRC detect every error?</h3>
       <p>No. A CRC is very good at catching accidental bit flips and burst errors, but it is not a cryptographic hash and can be defeated deliberately. Use a cryptographic hash when you need tamper resistance rather than simple corruption detection.</p>
@@ -699,6 +766,24 @@ nav .nav-links{margin-left:auto!important}
 
   buildSelect();
   restoreState();
+  // Preload an exact example from the query string, e.g.
+  // ?algo=crc16modbus&data=01%2003%2000%2000%2000%200A&mode=hex&order=low
+  // Canonical always points to /crc-calculator/, so these never create indexable variants.
+  function prefillFromQuery(){
+    try{
+      var p=new URLSearchParams(window.location.search);
+      if(!p.toString())return;
+      var algo=p.get('algo');
+      if(algo && ALGOS.some(function(a){return a.id===algo}))algoSelect.value=algo;
+      var mode=p.get('mode');
+      if(mode==='hex'||mode==='text')setMode(mode,true);
+      var order=p.get('order');
+      if(order==='low'||order==='high')setOrder(order,true);
+      var data=p.get('data');
+      if(data!==null)inputArea.value=data;
+    }catch(e){}
+  }
+  prefillFromQuery();
   fillInfo(getAlgo());
   selfTest();
   calculate();
@@ -797,6 +882,37 @@ main{padding-top:0!important}
 .hero-compact{padding:20px 0 6px!important}
 .crc-card textarea#inputArea{height:90px!important}
 .crc-card .output-data-box{min-height:100px!important}
+/* round75: algorithm reference + protocol example tables */
+.learn-more .ref-table-wrap{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--line);border-radius:8px}
+.learn-more .ref-table{width:100%;border-collapse:collapse;font-size:10.5px;font-family:var(--mono);min-width:0}
+.learn-more .ref-table th,.learn-more .ref-table td{border-bottom:1px solid var(--line-soft);padding:4px 6px;text-align:left;white-space:nowrap}
+.learn-more .ref-table th{background:var(--tools-light);color:var(--accent);font-weight:600;font-size:10px;letter-spacing:.2px;text-transform:uppercase}
+.learn-more .ref-table tbody tr:nth-child(2n){background:#FAFCFC}
+.learn-more .ref-table tbody tr:last-child td{border-bottom:0}
+.learn-more .ref-table a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.learn-more .ref-table a:hover{border-bottom-style:solid}
+.learn-more .ref-table code{font-size:10px}
+/* round76b: pin the 7-column algorithm table to its container; long 64-bit
+   hex wraps inside the cell instead of pushing CHECK out of view. */
+.learn-more .ref-table:not(.example-table){table-layout:fixed}
+.learn-more .ref-table:not(.example-table) th,
+.learn-more .ref-table:not(.example-table) td{white-space:normal;word-break:break-all;vertical-align:top}
+.learn-more .ref-table:not(.example-table) th:nth-child(1),
+.learn-more .ref-table:not(.example-table) td:nth-child(1){width:21%}
+.learn-more .ref-table:not(.example-table) th:nth-child(2),
+.learn-more .ref-table:not(.example-table) td:nth-child(2){width:6%}
+.learn-more .ref-table:not(.example-table) th:nth-child(3),
+.learn-more .ref-table:not(.example-table) td:nth-child(3){width:16%}
+.learn-more .ref-table:not(.example-table) th:nth-child(4),
+.learn-more .ref-table:not(.example-table) td:nth-child(4){width:16%}
+.learn-more .ref-table:not(.example-table) th:nth-child(5),
+.learn-more .ref-table:not(.example-table) td:nth-child(5){width:9%}
+.learn-more .ref-table:not(.example-table) th:nth-child(6),
+.learn-more .ref-table:not(.example-table) td:nth-child(6){width:15%}
+.learn-more .ref-table:not(.example-table) th:nth-child(7),
+.learn-more .ref-table:not(.example-table) td:nth-child(7){width:17%}
+.learn-more .example-table{min-width:760px}
+.learn-more .example-table td:first-child{white-space:normal;min-width:220px}
 </style>
 </body>
 </html>
