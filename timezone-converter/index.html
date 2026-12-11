@@ -481,6 +481,8 @@ nav .nav-links{margin-left:auto!important}
 
       <h2>What should I know about world time?</h2><p>Time zones are offsets from a global reference, and many regions shift that offset seasonally for daylight saving. This clock reads the time zone data built into your browser, so it reflects those rules without manual updates. The table below shows the controls available and what each one does.</p><table><thead><tr><th>Control</th><th>What it does</th><th>When to use</th></tr></thead><tbody><tr><td>Search city</td><td>Finds a location to add</td><td>Building your clock list</td></tr><tr><td>Now</td><td>Refreshes immediately</td><td>After a long idle period</td></tr><tr><td>Auto</td><td>Keeps clocks ticking</td><td>Continuous display</td></tr><tr><td>Light / Dark</td><td>Switches the theme</td><td>Day or night viewing</td></tr></tbody></table><ul><li>Daylight saving changes are reflected from the browser time zone database.</li><li>You can add as many cities as you need and read them together.</li><li>No search term or location is sent to ToolsBase.</li></ul>
 
+      <h2>Working-hours time zone reference</h2><p>The offsets below are the standard ones used by the IANA time zone database in your browser. The UK and the US shift by one hour during daylight saving, while Beijing stays on the same offset all year. The last column shows what time it is in each city when it is 09:00 in London.</p><table><thead><tr><th>City</th><th>IANA zone</th><th>Standard offset</th><th>Daylight offset</th><th>09:00 London equals</th></tr></thead><tbody><tr><td>London</td><td>Europe/London</td><td>UTC+0 (GMT)</td><td>UTC+1 (BST)</td><td>09:00</td></tr><tr><td>New York</td><td>America/New_York</td><td>UTC-5 (EST)</td><td>UTC-4 (EDT)</td><td>04:00 in winter / 04:00 in summer</td></tr><tr><td>Beijing</td><td>Asia/Shanghai</td><td>UTC+8 (CST)</td><td>UTC+8 (no DST)</td><td>17:00 in winter / 16:00 in summer</td></tr></tbody></table><ul><li>The table uses standard offsets; daylight saving dates are applied by your browser automatically.</li><li>China has not observed daylight saving since 1991, so Beijing is UTC+8 all year.</li><li>Use this page to check the live time before you rely on a meeting slot.</li></ul>
+
       <h2>Frequently asked questions</h2>
       <h3>Does it handle daylight saving automatically?</h3>
       <p>Yes. Times are derived from the browser's time zone database, which includes daylight saving rules, so clock changes are reflected without manual adjustment.</p>
@@ -488,6 +490,10 @@ nav .nav-links{margin-left:auto!important}
       <p>Yes. Add as many cities as you need from the searchable list and read them together. There is no fixed limit to the number of clocks on screen.</p>
       <h3>Why might a time differ from another website?</h3>
       <p>Sources occasionally disagree when a region changes its rules or when a site caches old data. The browser database is updated with the operating system, so keeping your system current gives the most reliable result.</p>
+      <h3>What is 9:00 am UK time in New York and Beijing?</h3>
+      <p>In winter (GMT/EST) it is 04:00 in New York and 17:00 in Beijing. In summer (BST/EDT) New York stays at 04:00 because both regions shift by one hour, while Beijing moves to 16:00. The live clocks above apply the current rules for the date.</p>
+      <h3>Does China observe daylight saving time?</h3>
+      <p>No. China stopped observing daylight saving in 1991, so Beijing stays at UTC+8 throughout the year. The one-hour seasonal shift you see elsewhere applies to the UK and US, not to China.</p>
     </section>
   </div>
 </section>
