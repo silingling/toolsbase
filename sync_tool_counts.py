@@ -126,7 +126,7 @@ entries = {}
 for m in ENTRY_RE.finditer(sm):
     entries[m.group(1)] = m.group(0).rstrip()
 
-hrefs = re.findall(r'<a class="name" href="([^"]+)">', html, re.S)
+hrefs = re.findall(r'<a class="name" href="([^"]+)"', html, re.S)
 tool_locs = [urljoin(SITE + "/", href) for href in hrefs]
 
 # Warn if a tool page canonical disagrees with its homepage href.

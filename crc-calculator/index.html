@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CRC Calculator - CRC-8/16/32/64 Checksum | ToolsBase</title>
-  <meta name="description" content="Calculate CRC checksums online: CRC-8, CRC-16 (Modbus, CCITT, X25), CRC-32, CRC-64, BCC and LRC. Hex or ASCII input, byte order control.">
+  <meta name="description" content="Calculate CRC checksums online: CRC-8, CRC-16 (Modbus, CCITT), CRC-32, CRC-64, BCC and LRC. Hex or ASCII input with byte order control. Free and private.">
   <meta name="keywords" content="CRC calculator, CRC16 Modbus, CRC-32, checksum calculator, cyclic redundancy check, BCC, LRC">
   <link rel="canonical" href="https://toolsbase.uk/crc-calculator/">
   <meta property="og:type" content="website">
@@ -133,7 +133,7 @@ footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!im
       {"@type":"Question","name":"What does the CRC Calculator do?","acceptedAnswer":{"@type":"Answer","text":"A cyclic redundancy check is a short checksum used to detect accidental changes to data. This calculator computes CRC-8, CRC-16, CRC-32 and CRC-64 values, including common variants such as Modbus, CCITT, X25 and Profibus, plus CAN and CAN-FD. It accepts either hex bytes or plain text and can read a small file directly from your device."}},
       {"@type":"Question","name":"How do I use the CRC Calculator?","acceptedAnswer":{"@type":"Answer","text":"Pick Hex bytes or ASCII / UTF-8 as the input mode, choose the algorithm from the dropdown, and paste your data. Press Calculate to see the checksum in hex, decimal and binary, along with the CRC bytes appended to the frame. The byte-order toggle switches between low byte first and high byte first, which matters for protocols such as Modbus RTU."}},
       {"@type":"Question","name":"Is my data private when I use this tool?","acceptedAnswer":{"@type":"Answer","text":"The entire computation runs locally with JavaScript. Your bytes, text and files never leave the browser, and ToolsBase does not keep a copy. There is no upload step and no account, so the tool is safe to use on proprietary firmware images or protocol frames."}},
-      {"@type":"Question","name":"Does CRC detect every error?","acceptedAnswer":{"@type":"Answer","text":"No. A CRC is very good at catching accidental bit flips and burst errors, but it is not a cryptographic hash and can be defeated deliberately. Use a cryptographic <a class="ctx-filehash" href="/file-hash/" title="Hash Calculator - SHA, MD5, RIPEMD, ED2K for Files &amp; Data">hash calculator</a> when you need tamper resistance rather than simple corruption detection."}},
+      {"@type":"Question","name":"Does CRC detect every error?","acceptedAnswer":{"@type":"Answer","text":"No. A CRC is very good at catching accidental bit flips and burst errors, but it is not a cryptographic hash and can be defeated deliberately. Use a cryptographic <a class=\"ctx-filehash\" href=\"/file-hash/\" title=\"Hash Calculator - SHA, MD5, RIPEMD, ED2K for Files &amp; Data\">hash calculator</a> when you need tamper resistance rather than simple corruption detection."}},
       {"@type":"Question","name":"Why does byte order matter?","acceptedAnswer":{"@type":"Answer","text":"Different protocols append the two CRC bytes in different orders. Modbus RTU transmits the low byte first, while some other protocols use the high byte first. The checksum value is the same; only how you place it in the frame changes."}},
       {"@type":"Question","name":"How large a file can I check?","acceptedAnswer":{"@type":"Answer","text":"The tool limits a single file to about 2 KB, which is roughly 6,144 hex characters. The limit keeps the browser responsive and covers typical protocol frames and configuration blocks rather than large binaries."}}
     ]
@@ -171,10 +171,10 @@ body.has-tree{padding-left:230px}
 (function(){
   var TREE=[
     ["Calculators",[["/loan-calculator/","Loan calculator"],["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
-    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time Zone Converter"],["/number-base/","Number base converter"]]],
-    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time Zone Converter"],["/number-base/","Number base converter"],["/timestamp-converter/","Timestamp converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"],["/image-resizer/","Image resizer"],["/image-compressor/","Image compressor"],["/ico-maker/","ICO maker"],["/aspect-ratio-calculator/","Aspect ratio calculator"]]],
     ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
-    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"],["/robots-txt-generator/","Robots.txt generator"],["/utm-generator/","UTM generator"],["/jwt-decoder/","JWT decoder"]]]
   ];
   function build(){
     if(document.querySelector('aside.tree-nav'))return;
@@ -346,7 +346,7 @@ nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-heig
 nav .nav-links{margin-left:auto!important}
 @media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
 /* mobile: brand left-aligned, links inline (match Hash Calculator) */
-@media(max-width:640px){nav .container{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}nav .nav-brand{flex:none!important;white-space:nowrap!important}nav .nav-links{justify-content:flex-end!important;flex-wrap:nowrap!important;margin-left:auto!important;flex:none!important}}
+@media(max-width:640px){nav .container{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}nav .nav-brand{flex:none!important;white-space:nowrap!important;font-size:15px!important}nav .nav-links{justify-content:flex-end!important;flex-wrap:wrap!important;flex:1 1 0!important;min-width:0!important;margin-left:auto!important;gap:4px 10px!important}nav .nav-links a{font-size:12.5px!important;padding:2px 0!important}}
 /* round89: wrap long hero copy to the same 760px width as the tool card below */
 .hero-compact .container h1,
 .hero-compact .container .hero-desc{max-width:760px!important}
@@ -374,7 +374,7 @@ nav .nav-links{margin-left:auto!important}
     <div class="container">
         <a class="nav-brand" href="/" title="ToolsBase home"><img src="/assets/logo.svg" alt="ToolsBase" width="22" height="22"> ToolsBase</a>
         <div class="nav-links">
-            <a href="/" title="All 25 free online tools on ToolsBase">Tools</a>
+            <a href="/" title="All 33 free online tools on ToolsBase">Tools</a>
             <a href="/about" title="About ToolsBase and our methodology">About</a>
       <a href="/about#contact" title="Contact ToolsBase">Contact</a>
             <a href="/privacy" title="Privacy Policy for ToolsBase">Privacy</a>
@@ -385,7 +385,7 @@ nav .nav-links{margin-left:auto!important}
 
   <div class="hero-compact">
     <div class="container">
-      <h1>CRC Calculator</h1>
+      <h1>CRC Calculator — CRC-8/16/32/64 Checksum</h1>
       <p class="hero-desc">Compute CRC-8, 16, 32 and 64-bit checksums, plus CAN and CAN-FD — Modbus, CCITT, X25, Profibus and more. Runs locally in your browser.</p>
     </div>
   </div>
@@ -561,6 +561,14 @@ nav .nav-links{margin-left:auto!important}
                 <a href="/regex-tester/" title="Regex Tester - Test Regular Expressions | ToolsBase">Regex tester</a>
         <a href="/text-diff/" title="Text Diff - Compare Two Texts Side by Side | ToolsBase">Text diff</a>
         <a href="/line-sorter/" title="Line Sorter - Sort, Deduplicate &amp; Shuffle Lines | ToolsBase">Line sorter</a>
+        <a href="/image-resizer/" title="Resize and crop images to exact pixel sizes, including social media presets">Image Resizer</a>
+        <a href="/image-compressor/" title="Compress an image to an exact KB size in your browser">Image Compressor</a>
+        <a href="/ico-maker/" title="ICO Maker - Create icons and favicons in your browser">ICO Maker</a>
+<a href="/timestamp-converter/" title="Timestamp Converter - Convert Unix timestamps to dates and back">Timestamp Converter</a>      <a href="/aspect-ratio-calculator/" title="Aspect Ratio Calculator - Image &amp; Screen Ratio Calculator">Aspect ratio calculator</a>
+      <a href="/robots-txt-generator/" title="Robots.txt Generator - Free Online Creator">Robots.txt generator</a>
+      <a href="/utm-generator/" title="UTM Generator - Campaign Tracking URLs">UTM generator</a>
+      <a href="/jwt-decoder/" title="JWT Decoder - Decode JSON Web Token">JWT decoder</a>
+
 </div>
         </div>
     </section>
@@ -568,8 +576,9 @@ nav .nav-links{margin-left:auto!important}
 <footer>
     <div class="container">
         <div class="foot-links">
-            <a href="/" title="All 25 free online tools on ToolsBase">Tools</a>
+            <a href="/" title="All 33 free online tools on ToolsBase">Tools</a>
             <a href="/about" title="About ToolsBase and our methodology">About</a>
+            <a href="/about#contact" title="Contact ToolsBase">Contact</a>
             <a href="/privacy" title="Privacy Policy for ToolsBase">Privacy</a>
             <a href="/terms" title="Terms of Service for ToolsBase">Terms</a>
             <span>© 2026 ToolsBase</span>

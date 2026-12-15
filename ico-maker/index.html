@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free ICO Maker - Create ICO Icons &amp; Favicons from Images | ToolsBase</title>
+  <meta name="description" content="Make an ICO icon from any image in your browser. Crop to square, set a transparent background, export sizes 16-256px in one .ico. No upload or watermark.">
+  <meta name="keywords" content="ico maker, png to ico, favicon generator, create ico file, image to icon, ico converter, favicon maker, website icon generator, transparent ico, multiple size ico, jpg to ico, make favicon online, browser icon creator, ico vs png favicon, favicon png sizes, apple touch icon, pwa icon generator, icon crop zoom position">
+  <link rel="canonical" href="https://toolsbase.uk/ico-maker/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+  <meta property="og:title" content="Free ICO Maker - Create Icons &amp; Favicons from Images | ToolsBase">
+  <meta property="og:description" content="Turn any image into a multi-size .ico icon file in your browser. Square crop, transparent background, rounded corners and padding. No upload.">
+  <meta property="og:url" content="https://toolsbase.uk/ico-maker/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free ICO Maker - Create Icons &amp; Favicons | ToolsBase">
+  <meta name="twitter:description" content="Make a multi-size .ico icon or favicon from any image, locally in your browser with no upload.">
+  <meta name="twitter:image" content="https://toolsbase.uk/assets/og-image.png">
+  <style>
+  @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+  :root{--ink:#171717;--muted:#3D4852;--faint:#6B7785;--accent:#0E7C7B;--accent-dark:#0A5F5E;--bg:#F5F7F9;--surface:#FFFFFF;--line:#D8E0E8;--line-soft:#E8EDF2;--chip:#E7F2F1;--mono:ui-monospace,'SF Mono',Consolas,monospace}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+  h1,h2,h3,h4{font-weight:600}
+  body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,#1D5B8C 55%,var(--accent) 100%);z-index:200}
+  .container{max-width:1140px;margin:0 auto;padding:0 32px}
+  nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:100}
+  nav .container{display:flex;align-items:center;gap:14px}
+  .nav-brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;color:var(--ink)}
+  .nav-brand:hover{color:var(--ink);text-decoration:none}
+  .logo{width:26px;height:26px;border-radius:6px;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .nav-links{display:flex;gap:24px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{font-size:15px;font-weight:500;color:var(--muted)}
+  .nav-links a:hover{color:var(--accent)}
+  .hero-compact{padding:26px 0 16px}
+  .hero-compact h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.6px;line-height:1.25;margin:0}
+  .hero-compact .hero-desc{font-size:14px;color:#333;margin-top:8px;line-height:1.6;max-width:820px}
+  .hero-spotlight{display:inline-flex;align-items:flex-start;gap:8px;margin-top:12px;padding:9px 14px;background:#EAF6F4;border:1px solid #B8DFD9;border-radius:7px;font-size:13px;font-weight:600;color:#0A5F5E;line-height:1.45;max-width:100%}
+  main{flex:1 0 auto;padding:6px 0 34px}
+  .tool-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px;max-width:820px}
+  footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface);margin-top:auto}
+  footer .foot-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px}
+  footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+  @media(max-width:640px){.container{padding:0 20px}.hero-compact h1{font-size:24px}.tool-card{padding:18px}}
+
+  aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+  aside.tree-nav::-webkit-scrollbar{width:6px}
+  aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+  aside.tree-nav .tn-brand{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3;background:#FFFFFF}
+  aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+  aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+  aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+  body.has-tree nav .nav-brand{display:none}
+  aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+  aside.tree-nav details{border:none;margin:0}
+  aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+  aside.tree-nav summary::-webkit-details-marker{display:none}
+  aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+  aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+  aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+  aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+  aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+  body.has-tree{padding-left:230px}
+  @media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:14px;font-weight:600;color:#171717;margin-bottom:6px}
+  .hint{font-size:11.5px;color:var(--faint);margin-top:4px;line-height:1.45}
+  .drop{border:1.5px dashed var(--accent);border-radius:8px;background:var(--chip);padding:22px;text-align:center;cursor:pointer;transition:.15s}
+  .drop:hover,.drop.drag{background:#D8EFEB}
+  .drop .dh{font-size:14px;font-weight:600;color:var(--accent-dark)}
+  .drop .ds{font-size:12px;color:var(--muted);margin-top:4px}
+  input[type=file]{display:none}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  input[type=number],select{width:100%;border:1px solid var(--line);border-radius:6px;padding:9px 11px;font-size:14px;color:#171717;background:#fff;font-family:inherit}
+  .slider-row{display:flex;align-items:center;gap:10px}
+  input[type=range]{flex:1;accent-color:var(--accent)}
+  .val{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent-dark);min-width:46px;text-align:right}
+  .checks{display:flex;flex-wrap:wrap;gap:14px;padding:10px 12px;background:var(--bg);border:1px solid var(--line-soft);border-radius:6px}
+  .check{display:flex;align-items:center;gap:6px;font-size:13px;color:#171717;cursor:pointer;user-select:none}
+  .check input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .sw{width:30px;height:30px;border-radius:6px;border:2px solid var(--line);cursor:pointer}
+  .sw:hover{border-color:var(--accent)}
+  .sw.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(14,124,123,.25)}
+  .sw.transparent{background:repeating-conic-gradient(#D8E0E8 0% 25%,#fff 0% 50%) 50%/10px 10px}
+  .size-picks{display:flex;flex-wrap:wrap;gap:8px}
+  .size-picks label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:7px 11px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;background:#fff}
+  .size-picks label:has(input:checked){border-color:var(--accent);background:var(--chip);color:var(--accent-dark)}
+  .size-picks input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+  .btn{padding:9px 20px;border:1.5px solid var(--accent);border-radius:7px;font-size:13.5px;font-weight:600;background:transparent;color:var(--accent);cursor:pointer}
+  .btn:hover{background:var(--accent);color:#fff}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .err{color:#B23A2B;font-size:13px;min-height:18px;margin:2px 0}
+  .src-pre{display:none;margin-top:12px;border:1px solid var(--line);border-radius:7px;padding:10px;background:#fff}
+  .src-pre.show{display:block}
+  .src-pre img{display:block;max-width:100%;max-height:220px;margin:0 auto;border-radius:4px}
+  .out{display:none;border-top:1px solid var(--line-soft);padding-top:16px;margin-top:6px}
+  .out.show{display:block}
+  .preview-grid{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+  .preview-cell{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;min-width:94px}
+  .preview-cell .pv-label{font-size:11px;font-weight:700;color:var(--faint);letter-spacing:.3px}
+  .preview-cell .pv-canvas{width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#EDF1F3 0% 25%,#FFFFFF 0% 50%) 50%/12px 12px;border-radius:4px;overflow:hidden}
+  .preview-cell .pv-dl{margin-top:1px;border:1px solid var(--line);background:#fff;color:var(--accent);border-radius:5px;padding:3px 8px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
+  .preview-cell .pv-dl:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .dl-group{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+  .dl-sub{font-size:11px;color:var(--faint);padding-left:2px;min-height:14px;line-height:1.4}
+  .note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.55}
+  .learn-more{width:100%;max-width:820px;margin:18px 0 32px;text-align:left}
+  .learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+  .learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+  .learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+  .learn-more ul{margin:8px 0 14px;padding-left:22px;color:#3D4852;font-size:14px;line-height:1.7}
+  .learn-more li{margin:0 0 6px;font-size:14px}
+  .related{margin:-44px 0 32px}
+  .related .container>*{max-width:820px}
+  .related h2{font-size:18px;font-weight:600;color:#1F2A33;margin:0 0 12px}
+  .related p{font-size:15px;color:var(--muted);margin:0 0 14px}
+  .related-links{display:flex;gap:10px;flex-wrap:wrap}
+  .related-links a{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--accent-dark);text-decoration:none}
+  .related-links a:hover{background:var(--chip)}
+  </style>
+  <script type="application/ld+json">
+  {
+  "@context":"https://schema.org","@type":"WebApplication",
+  "publisher":{"@type":"Organization","@id":"https://toolsbase.uk/#organization","name":"ToolsBase","url":"https://toolsbase.uk/"},
+  "name":"ICO Maker",
+  "description":"Create a multi-size ICO icon or favicon from any image in the browser. Square crop, transparent or solid background, rounded corners, padding and export at 16-256px, entirely local.",
+  "applicationCategory":"MultimediaApplication","operatingSystem":"All",
+  "featureList":["Create a real .ico file from PNG, JPEG or WebP","Multiple icon sizes 16, 32, 48, 64, 128 and 256 px in one file","Square crop with zoom and offset controls","Transparent, white or custom background colour","Rounded corners and adjustable padding","Live preview of every selected size","Save any selected size as its own standalone favicon PNG","Runs locally in the browser - no upload, no watermark, no sign-up"],
+  "offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"BreadcrumbList",
+    "itemListElement":[
+      {"@type":"ListItem","position":1,"name":"ToolsBase","item":"https://toolsbase.uk/"},
+      {"@type":"ListItem","position":2,"name":"ICO Maker","item":"https://toolsbase.uk/ico-maker/"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"What does the ICO Maker do?","acceptedAnswer":{"@type":"Answer","text":"It turns any image into a real .ico icon file. Upload a PNG, JPEG or WebP, crop it to a square with zoom and offset, choose a transparent or solid background, add rounded corners and padding, select the sizes you need (16 to 256 px) and download one .ico file containing them all. You can also save any selected size as its own standalone favicon PNG — each preview has a Save PNG button. Everything runs locally in your browser."}},
+      {"@type":"Question","name":"Which sizes should I include in an ICO file?","acceptedAnswer":{"@type":"Answer","text":"Include 16, 32, 48 and 256 px for a typical website favicon: browsers and operating systems pick the closest size for tabs, bookmarks and shortcuts. 64 and 128 px add sharpness on high-DPI displays. This tool bundles every size you tick into a single .ico, so one file covers all of them."}},
+      {"@type":"Question","name":"Can I make an ICO with a transparent background?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose the Transparent background option and the areas outside your artwork stay transparent. You can also pick white, black or any custom colour, and add rounded corners with the corner slider."}},
+      {"@type":"Question","name":"Will a non-square image be stretched?","acceptedAnswer":{"@type":"Answer","text":"No. The tool fits your image into a square using a cover crop, so it keeps the original proportions. Use the zoom and offset sliders to decide which part of the image is kept inside the square."}},
+      {"@type":"Question","name":"Do I need to install software or upload my image?","acceptedAnswer":{"@type":"Answer","text":"No. The ICO file is built entirely in your browser with the Canvas API. Your image never leaves your device, nothing is uploaded, and there is no watermark, account or sign-up."}},
+      {"@type":"Question","name":"How do I use the generated .ico file?","acceptedAnswer":{"@type":"Answer","text":"Save the .ico in your website root and add a link tag in your page head, such as link rel=icon href=/favicon.ico. Browsers will use it for the tab icon and bookmarks. For platforms that prefer PNG icons, use the Save PNG button under each size preview to download that exact size as a standalone PNG — the filename includes the dimensions, so you always know which one you have."}},
+      {"@type":"Question","name":"Why does my 256 px icon show as 0 in the file header?","acceptedAnswer":{"@type":"Answer","text":"That is correct. The ICO format stores dimensions 256 as a zero byte because a single byte cannot hold 256. The image data is still a full 256 by 256 PNG and every modern browser reads it correctly."}},
+      {"@type":"Question","name":"What do the zoom and position sliders do when making an ICO?","acceptedAnswer":{"@type":"Answer","text":"The first three controls work as a group. Zoom enlarges the image after a cover fit to the square, and the horizontal and vertical position sliders slide that enlarged image inside the frame. How far they can move depends entirely on how much zoom overflows the frame — at 1.00× with an already-square image there is no overflow, so position appears to do nothing. Increase zoom first, then centre your subject with the position sliders. Padding and rounded corners are independent of zoom and work at any setting."}},
+      {"@type":"Question","name":"What is the difference between an ICO and a favicon PNG?","acceptedAnswer":{"@type":"Answer","text":"An ICO is one file containing several resolutions — 16, 32, 48, 64, 128 and 256 px in this tool — and the browser or operating system picks the best size for each context. A favicon PNG is a single PNG used as an icon, one file per size, which is why mobile and PWA setups declare several PNGs. Both support transparency. ICO has the strongest Windows desktop and browser-tab support, while PNG is preferred for Apple touch icons and PWA manifests. That is why this tool downloads the .ico with every ticked size inside it, and lets you save each size separately as its own PNG via the Save PNG button under each preview."}}
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <meta name="theme-color" content="#0E7C7B"></head>
+<body>
+  <nav><div class="container">
+    <a class="nav-brand" href="/" title="ToolsBase home"><img src="/assets/logo.svg" alt="ToolsBase" width="22" height="22"> ToolsBase</a>
+    <div class="nav-links">
+      <a href="/">Tools</a><a href="/about">About</a><a href="/about#contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+    </div>
+  </div></nav>
+
+  <div class="hero-compact"><div class="container">
+    <h1>Free ICO Maker — Create Icons &amp; Favicons from Images</h1>
+    <p class="hero-desc">Turn any image into a real .ico file. Crop to a square, choose a transparent or solid background, add rounded corners and padding, then export 16–256px sizes in one click. Runs locally in your browser — no upload, no watermark.</p>
+    <div class="hero-spotlight"><span aria-hidden="true">&#10024;</span><span>Building a website? Make a favicon that looks sharp in every browser tab — pick your sizes and download a ready-to-use .ico.</span></div>
+  </div></div>
+
+  <main><div class="container">
+    <div class="tool-card">
+      <div class="field">
+        <label>Choose an image</label>
+        <div class="drop" id="drop"><div class="dh">Click to select or drag &amp; drop an image</div><div class="ds">PNG, JPEG or WebP — any shape, it will be cropped to a square</div></div>
+        <input type="file" id="file" accept="image/*">
+        <div class="err" id="err"></div>
+        <div class="src-pre" id="srcPre"><img id="srcPreviewImg" alt="source preview"></div>
+      </div>
+
+      <div class="field">
+        <label>Square crop — zoom</label>
+        <div class="slider-row"><input type="range" id="zoom" min="100" max="300" value="100"><span class="val" id="zoomVal">1.00×</span></div>
+        <div class="hint">Your image is fitted into a square without stretching. Zoom in to choose which part stays.</div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Position — horizontal</label>
+          <div class="slider-row"><input type="range" id="offsetX" min="-100" max="100" value="0"><span class="val" id="offsetXVal">0</span></div>
+        </div>
+        <div class="field">
+          <label>Position — vertical</label>
+          <div class="slider-row"><input type="range" id="offsetY" min="-100" max="100" value="0"><span class="val" id="offsetYVal">0</span></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Padding</label>
+          <div class="slider-row"><input type="range" id="padding" min="0" max="30" value="6"><span class="val" id="paddingVal">6%</span></div>
+          <div class="hint">Breathing room around the artwork inside the icon.</div>
+        </div>
+        <div class="field">
+          <label>Rounded corners</label>
+          <div class="slider-row"><input type="range" id="radius" min="0" max="50" value="22"><span class="val" id="radiusVal">22%</span></div>
+          <div class="hint">0% is a sharp square; 50% is a circle.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Background</label>
+        <div class="swatches" id="swatches">
+          <div class="sw transparent active" data-c="transparent" title="Transparent"></div>
+          <div class="sw" data-c="#ffffff" style="background:#ffffff" title="White"></div>
+          <div class="sw" data-c="#000000" style="background:#000000" title="Black"></div>
+          <div class="sw" data-c="#0e7c7b" style="background:#0e7c7b" title="Teal"></div>
+          <div class="sw" data-c="#1d5b8c" style="background:#1d5b8c" title="Blue"></div>
+          <input type="color" id="customColor" value="#ffffff" title="Custom colour" style="width:30px;height:30px;border:2px solid var(--line);border-radius:6px;cursor:pointer;padding:1px;background:#fff">
+        </div>
+        <div class="hint">Transparent keeps the area outside your artwork see-through. A colour fills it in.</div>
+      </div>
+
+      <div class="field">
+        <label>Icon sizes to include</label>
+        <div class="size-picks" id="sizePicks">
+          <label><input type="checkbox" value="16" checked> 16</label>
+          <label><input type="checkbox" value="32" checked> 32</label>
+          <label><input type="checkbox" value="48" checked> 48</label>
+          <label><input type="checkbox" value="64" checked> 64</label>
+          <label><input type="checkbox" value="128" checked> 128</label>
+          <label><input type="checkbox" value="256" checked> 256</label>
+        </div>
+        <div class="hint">All ticked sizes are packed into one .ico file, and each one gets its own PNG download button in the preview below. 16–256px covers tabs, bookmarks, shortcuts and high-DPI screens.</div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="makeBtn" disabled>Create icon</button>
+        <button type="button" class="btn" id="resetBtn">Reset</button>
+      </div>
+
+      <div class="out" id="out">
+        <div class="preview-grid" id="previewGrid"></div>
+        <div class="note" id="note"></div>
+        <div class="actions" style="justify-content:flex-start;margin:16px 0 0">
+          <div class="dl-group">
+            <button type="button" class="btn primary" id="dlIcoBtn">Download .ICO</button>
+            <div class="dl-sub" id="icoSizes"></div>
+          </div>
+          <div class="dl-group">
+            <button type="button" class="btn" id="dlPngBtn">Download 32×32 PNG</button>
+            <div class="dl-sub" id="pngSizeNote">Quick favicon size — more sizes below</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="learn-more">
+      <h2>What does the ICO Maker do?</h2>
+      <p>It builds a real Windows <b>.ico</b> icon file from any image you upload. The tool fits your picture into a square without stretching it, lets you zoom and reposition the crop, fills or clears the surrounding area, adds rounded corners and padding, then writes every size you select into a single ICO file. A PNG favicon is offered as well. Everything happens locally with the Canvas API — your image is never uploaded.</p>
+
+      <h2>Why do I need an ICO file?</h2>
+      <p>Browsers use a favicon in the tab, the bookmarks bar and the shortcut on a desktop. Windows still prefers the classic <b>.ico</b> format because one file can hold several resolutions — a tiny 16×16 version for a tab and a crisp 256×256 version for a shortcut. Supplying all of them avoids a blurry or pixelated icon. Modern browsers also accept PNG favicons, which is why this tool gives you both.</p>
+
+      <h2>ICO vs favicon PNG — what is the difference?</h2>
+      <p>An <b>ICO</b> packs several resolutions into one file. The browser or operating system picks the best fit for each place the icon appears, so one 16–256 px file serves both a tiny browser tab and a crisp desktop shortcut. A <b>favicon PNG</b> is a single ordinary PNG used as an icon — one file, one size — so covering high-DPI screens means exporting a separate PNG for each size (32, 64, 180 and so on). Both formats support a transparent background.</p>
+      <ul>
+        <li><b>ICO</b> — the classic Windows format with the strongest support for desktop shortcuts, taskbars and browser tabs. This tool writes every size you tick into a single .ico file.</li>
+        <li><b>favicon PNG</b> — supported by all modern browsers and the usual choice for Apple touch icons and PWA manifests, where each size is declared separately. Use the <b>Save PNG</b> button under any preview to download that exact size as a standalone PNG — the filename includes the dimensions (for example <code>icon-32.png</code>), so you always know which one you have.</li>
+      </ul>
+      <p>There is no single winner, which is why this tool gives you <b>both</b>: one .ico containing every ticked size (use it for Windows shortcuts and browser tabs), plus a separate PNG for each size you want to keep for mobile and progressive web apps. To reference both from one page, declare them together in the document head:</p>
+      <p><code>&lt;link rel="icon" href="/favicon.ico" sizes="any"&gt;</code><br>
+      <code>&lt;link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"&gt;</code><br>
+      <code>&lt;link rel="icon" type="image/png" sizes="180x180" href="/favicon-180.png"&gt;</code></p>
+
+      <h2>Which sizes should I include?</h2>
+      <ul>
+        <li><b>16 and 32 px</b> — browser tabs and the bookmarks bar.</li>
+        <li><b>48 px</b> — Windows taskbar and older system icons.</li>
+        <li><b>64 and 128 px</b> — high-DPI displays and large shortcut icons.</li>
+        <li><b>256 px</b> — desktop shortcuts and retina screens; the sharpest version.</li>
+      </ul>
+      <p>Ticking all six is a safe default — the extra sizes barely increase the file size and cover every device.</p>
+
+      <h2>What do the crop and style controls do?</h2>
+      <p>The five controls split into two jobs: the first three decide <b>which part of your image ends up in the square</b>, the last two decide <b>how the finished icon is presented</b>.</p>
+      <ul>
+        <li><b>Square crop — zoom</b> (1.00×–3.00×, default 1.00×) fits the image to the square with a cover crop, then scales it up. Anything pushed beyond the frame is cut off.</li>
+        <li><b>Position — horizontal / vertical</b> (−100 to +100, 0 = centred) slides that enlarged image inside the frame so you can bring the part that matters back to the middle.</li>
+        <li><b>Padding</b> (0–30%, default 6%) leaves a margin inside the icon, shrinking the artwork away from the edges.</li>
+        <li><b>Rounded corners</b> (0–50%, default 22%) rounds the icon's outer frame — 0% is a sharp square, 50% is a circle. It shapes the frame, not the artwork inside it.</li>
+      </ul>
+      <p><b>Zoom and position work as a pair.</b> How far the position sliders can move the image depends entirely on how much zoom has enlarged it beyond the frame. At 1.00× with an already-square image there is no overflow, so dragging position does nothing — the control is not broken, there is simply no room to move. Set a larger zoom first (1.5× or 2× works well), then use the two position sliders to centre your subject. Padding and rounded corners are independent of zoom and take effect at any setting.</p>
+      <p>Finally choose a <b>Background</b>: <b>Transparent</b> keeps the area around your artwork see-through — ideal for a logo on any page colour — while white, black or a custom colour flattens it. Every change is previewed live at all selected sizes before you download.</p>
+
+      <h2>How do I put the icon on my website?</h2>
+      <p>Save the .ico in your site root as <code>favicon.ico</code> and add <code>&lt;link rel="icon" href="/favicon.ico"&gt;</code> inside the page <code>&lt;head&gt;</code>. Clear your browser cache if the old icon lingers. If a platform asks for PNG icons instead, use the <b>Save PNG</b> button under each preview to grab exactly the sizes it needs — each file is named with its dimensions, so there is no guessing which is which.</p>
+
+      <h2>Getting the source image ready</h2>
+      <p>If your picture is the wrong shape or too heavy, prepare it first with the <a href="/image-resizer/" title="Resize an image to exact pixels">Image Resizer</a> or the <a href="/image-compressor/" title="Compress an image to a target KB">Image Compressor</a>. For an exact brand colour, the <a href="/color-picker/" title="Pick a HEX, RGB or HSL colour">Color Picker</a> gives you the hex value to paste into the custom background field.</p>
+
+      <h2>Is my image private?</h2>
+      <p>Yes. Cropping, compositing and ICO encoding all run in your own browser. Nothing is uploaded, no account is needed and ToolsBase keeps no copy of your image.</p>
+    </section>
+  </div></main>
+
+  <section class="related"><div class="container">
+    <h2>Related tools</h2>
+    <p>Looking for another tool? These free, browser-based utilities need no sign-up.</p>
+    <div class="related-links">
+      <a href="/image-resizer/" title="Image Resizer">Image Resizer</a>
+      <a href="/image-compressor/" title="Image Compressor">Image Compressor</a>
+      <a href="/color-picker/" title="Color Picker">Color Picker</a>
+<a href="/timestamp-converter/" title="Timestamp Converter - Convert Unix timestamps to dates and back">Timestamp Converter</a>      <a href="/aspect-ratio-calculator/" title="Aspect Ratio Calculator - Image &amp; Screen Ratio Calculator">Aspect ratio calculator</a>
+      <a href="/robots-txt-generator/" title="Robots.txt Generator - Free Online Creator">Robots.txt generator</a>
+      <a href="/utm-generator/" title="UTM Generator - Campaign Tracking URLs">UTM generator</a>
+      <a href="/jwt-decoder/" title="JWT Decoder - Decode JSON Web Token">JWT decoder</a>
+
+    </div>
+  </div></section>
+
+  <footer><div class="container">
+<div class="foot-links">
+    <a href="/">Tools</a><a href="/about">About</a>
+    <a href="/about#contact" title="Contact ToolsBase">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+    <span>© 2026 ToolsBase</span>
+  </div></div></footer>
+
+  <script>
+  (function(){
+    var TREE=[
+      ["Calculators",[["/loan-calculator/","Loan calculator"],["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+      ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time Zone Converter"],["/number-base/","Number base converter"],["/timestamp-converter/","Timestamp converter"]]],
+      ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"],["/image-resizer/","Image resizer"],["/image-compressor/","Image compressor"],["/ico-maker/","ICO maker"],["/aspect-ratio-calculator/","Aspect ratio calculator"]]],
+      ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+      ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"],["/robots-txt-generator/","Robots.txt generator"],["/utm-generator/","UTM generator"],["/jwt-decoder/","JWT decoder"]]]
+    ];
+    function build(){
+      if(document.querySelector('aside.tree-nav'))return;
+      var h='<aside class="tree-nav">';
+      h+='<div class="tn-brand"><div class="tn-logo">TB</div><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+      h+='<a class="tn-home" href="/">All tools</a>';
+      for(var i=0;i<TREE.length;i++){
+        h+='<details open><summary>'+TREE[i][0]+'</summary>';
+        var items=TREE[i][1];
+        for(var j=0;j<items.length;j++){h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>';}
+        h+='</details>';
+      }
+      h+='</aside>';
+      document.body.insertAdjacentHTML('afterbegin',h);
+      document.body.classList.add('has-tree');
+      var cur=location.pathname.replace(/index\.html$/,'');
+      var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+      for(var k=0;k<links.length;k++){
+        var href=links[k].getAttribute('href');
+        if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+          links[k].classList.add('active');
+          var d=links[k].parentNode;if(d&&d.tagName==='DETAILS')d.open=true;
+        }
+      }
+      var nav=document.querySelector('aside.tree-nav'),a=nav.querySelector('a.tn-item.active');
+      if(a){var brand=nav.querySelector('.tn-brand'),reserve=brand?brand.getBoundingClientRect().height+8:10,aTop=a.offsetTop,aBot=aTop+a.offsetHeight,top=nav.scrollTop,bot=top+nav.clientHeight;if(aTop<top+reserve||aBot>bot-6)nav.scrollTop=Math.max(0,aTop-reserve-4);}
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+  })();
+  </script>
+
+  <script>
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  var S={bitmap:null,srcUrl:'',name:'',icoBlob:null,pngBlob:null,pngSize:32,pngBlobs:{},bg:'transparent'};
+
+  function loadFile(f){
+    $('err').textContent='';
+    if(!f||!/^image\//.test(f.type)){$('err').textContent='Please choose an image file.';return}
+    var url=URL.createObjectURL(f);
+    function accept(src){
+      S.bitmap=src;S.srcUrl=url;S.name=f.name;
+      $('srcPreviewImg').src=url;
+      $('srcPre').classList.add('show');
+      $('makeBtn').disabled=false;
+      $('out').classList.remove('show');
+      S.icoBlob=null;S.pngBlob=null;S.pngBlobs={};
+      $('icoSizes').textContent='';
+      renderPreview();
+    }
+    function fallback(){
+      var img=new Image();img.onload=function(){accept(img)};
+      img.onerror=function(){$('err').textContent='Could not read this image.'};img.src=url;
+    }
+    if(window.createImageBitmap){createImageBitmap(f,{imageOrientation:'from-image'}).then(accept,fallback)}
+    else fallback();
+  }
+
+  function getSizes(){
+    var out=[];
+    [].forEach.call($('sizePicks').querySelectorAll('input'),function(c){if(c.checked)out.push(parseInt(c.value,10))});
+    out.sort(function(a,b){return a-b});
+    return out;
+  }
+
+  // Draw one icon at an exact pixel size. Keeps the source proportions using a
+  // cover crop, applies zoom + offset, then clips to a rounded square and fills
+  // the surrounding area with the chosen background.
+  function renderSize(size){
+    var cv=document.createElement('canvas');cv.width=size;cv.height=size;
+    var ctx=cv.getContext('2d');
+    var bg=S.bg;
+    if(bg!=='transparent'){ctx.fillStyle=bg;ctx.fillRect(0,0,size,size)}
+    else ctx.clearRect(0,0,size,size);
+    if(!S.bitmap)return cv;
+    var padPct=parseInt($('padding').value,10);
+    var radPct=parseInt($('radius').value,10);
+    var zoom=parseInt($('zoom').value,10)/100;
+    var offX=parseInt($('offsetX').value,10)/100;
+    var offY=parseInt($('offsetY').value,10)/100;
+    var pad=size*padPct/100;
+    var box=size-pad*2;
+    if(box<=0)return cv;
+    var cx=size/2,cy=size/2,r=box*radPct/100;
+    ctx.save();
+    ctx.beginPath();
+    if(r<=0){ctx.rect(cx-box/2,cy-box/2,box,box)}
+    else{
+      var x=cx-box/2,y=cy-box/2;
+      r=Math.min(r,box/2);
+      ctx.moveTo(x+r,y);
+      ctx.arcTo(x+box,y,x+box,y+box,r);
+      ctx.arcTo(x+box,y+box,x,y+box,r);
+      ctx.arcTo(x,y+box,x,y,r);
+      ctx.arcTo(x,y,x+box,y,r);
+      ctx.closePath();
+    }
+    ctx.clip();
+    var sw=S.bitmap.width||S.bitmap.naturalWidth,sh=S.bitmap.height||S.bitmap.naturalHeight;
+    var scale=Math.max(box/sw,box/sh)*zoom;
+    var dw=sw*scale,dh=sh*scale;
+    var dx=cx-dw/2+offX*((dw-box)/2);
+    var dy=cy-dh/2+offY*((dh-box)/2);
+    ctx.drawImage(S.bitmap,dx,dy,dw,dh);
+    ctx.restore();
+    return cv;
+  }
+
+  function renderPreview(){
+    if(!S.bitmap)return;
+    // any parameter change invalidates previously encoded PNGs
+    S.pngBlobs={};S.pngBlob=null;
+    var grid=$('previewGrid');grid.innerHTML='';
+    var chosen=getSizes();
+    var quick=chosen.indexOf(32)>=0?32:(chosen[0]||32);
+    S.pngSize=quick;
+    $('dlPngBtn').textContent='Download '+quick+'×'+quick+' PNG';
+    chosen.forEach(function(s){
+      var cell=document.createElement('div');cell.className='preview-cell';
+      var label=document.createElement('div');label.className='pv-label';label.textContent=s+'\u00D7'+s;
+      var host=document.createElement('div');host.className='pv-canvas';
+      var disp=document.createElement('canvas');disp.width=72;disp.height=72;
+      disp.getContext('2d').drawImage(renderSize(s),0,0,72,72);
+      host.appendChild(disp);cell.appendChild(label);cell.appendChild(host);
+      var dl=document.createElement('button');dl.type='button';dl.className='pv-dl';
+      dl.dataset.s=s;dl.textContent='Save PNG';dl.title='Download '+s+'×'+s+' PNG';
+      cell.appendChild(dl);grid.appendChild(cell);
+    });
+  }
+
+  function canvasPng(cv){
+    return new Promise(function(res){cv.toBlob(function(b){res(b)},'image/png')});
+  }
+
+  function buildOutputs(){
+    if(!S.bitmap){$('err').textContent='Choose an image first.';return}
+    var sizes=getSizes();
+    if(!sizes.length){$('err').textContent='Select at least one icon size.';return}
+    $('err').textContent='';
+    $('makeBtn').disabled=true;
+    $('makeBtn').textContent='Creating...';
+    var parts=[];
+    (function next(i){
+      if(i>=sizes.length){pack();return}
+      canvasPng(renderSize(sizes[i])).then(function(blob){
+        return blob.arrayBuffer();
+      }).then(function(buf){
+        parts.push({s:sizes[i],bytes:new Uint8Array(buf)});
+        next(i+1);
+      }).catch(function(){
+        $('err').textContent='Could not encode the icon. Try again.';
+        $('makeBtn').disabled=false;$('makeBtn').textContent='Create icon';
+      });
+    })(0);
+
+    function pack(){
+      var head=6+16*parts.length,total=head;
+      parts.forEach(function(p){total+=p.bytes.length});
+      var out=new Uint8Array(total),dv=new DataView(out.buffer);
+      dv.setUint16(0,0,true);
+      dv.setUint16(2,1,true);
+      dv.setUint16(4,parts.length,true);
+      var off=head;
+      parts.forEach(function(p,i){
+        var e=6+16*i;
+        out[e]=p.s>=256?0:p.s;
+        out[e+1]=p.s>=256?0:p.s;
+        out[e+2]=0;out[e+3]=0;
+        dv.setUint16(e+4,1,true);
+        dv.setUint16(e+6,32,true);
+        dv.setUint32(e+8,p.bytes.length,true);
+        dv.setUint32(e+12,off,true);
+        out.set(p.bytes,off);
+        off+=p.bytes.length;
+      });
+      S.icoBlob=new Blob([out],{type:'image/x-icon'});
+      // every size already encoded for the .ico is also a standalone PNG — keep one per size
+      S.pngBlobs={};
+      parts.forEach(function(p){S.pngBlobs[p.s]=new Blob([p.bytes],{type:'image/png'})});
+      S.pngBlob=S.pngBlobs[S.pngSize]||S.pngBlobs[parts[0].s];
+      $('icoSizes').textContent='Includes '+parts.length+' sizes: '+sizes.join(', ')+' px';
+      $('pngSizeNote').textContent=S.pngSize+'×'+S.pngSize+' quick save · Save PNG on each preview below';
+      $('note').textContent='Built '+parts.length+' sizes ('+sizes.join(', ')+') into one .ico, '+(out.length/1024).toFixed(1)+' KB. Save the .ico (all sizes), or Save PNG under any preview for a single size.';
+      $('out').classList.add('show');
+      $('makeBtn').disabled=false;
+      $('makeBtn').textContent='Create icon';
+    }
+  }
+
+  function bindSlider(id,valId,fmt){
+    $(id).addEventListener('input',function(){$(valId).textContent=fmt(this.value);renderPreview()});
+  }
+  bindSlider('zoom','zoomVal',function(v){return (v/100).toFixed(2)+'\u00D7'});
+  bindSlider('offsetX','offsetXVal',function(v){return v});
+  bindSlider('offsetY','offsetYVal',function(v){return v});
+  bindSlider('padding','paddingVal',function(v){return v+'%'});
+  bindSlider('radius','radiusVal',function(v){return v+'%'});
+
+  $('swatches').addEventListener('click',function(e){
+    var sw=e.target.closest('.sw');if(!sw)return;
+    [].forEach.call(this.querySelectorAll('.sw'),function(x){x.classList.toggle('active',x===sw)});
+    S.bg=sw.dataset.c;renderPreview();
+  });
+  $('customColor').addEventListener('input',function(){
+    [].forEach.call($('swatches').querySelectorAll('.sw'),function(x){x.classList.remove('active')});
+    S.bg=this.value;renderPreview();
+  });
+  $('sizePicks').addEventListener('change',renderPreview);
+
+  $('file').addEventListener('change',function(e){if(e.target.files[0])loadFile(e.target.files[0])});
+  $('drop').addEventListener('click',function(){$('file').click()});
+  $('drop').addEventListener('dragover',function(e){e.preventDefault();this.classList.add('drag')});
+  $('drop').addEventListener('dragleave',function(){this.classList.remove('drag')});
+  $('drop').addEventListener('drop',function(e){e.preventDefault();this.classList.remove('drag');if(e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0])});
+  $('makeBtn').addEventListener('click',buildOutputs);
+
+  function download(blob,name){
+    if(!blob)return;
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  }
+  function baseName(){return S.name.replace(/\.[^.]+$/,'')||'icon'}
+  // save one size as PNG: reuse the cached blob if current, else encode what is previewed now
+  function downloadPngSize(s){
+    if(!S.bitmap)return;
+    var name=baseName()+'-'+s+'x'+s+'.png';
+    if(S.pngBlobs[s]){download(S.pngBlobs[s],name);return}
+    canvasPng(renderSize(s)).then(function(b){download(b,name)});
+  }
+  $('dlIcoBtn').addEventListener('click',function(){
+    download(S.icoBlob,baseName()+'.ico');
+  });
+  $('dlPngBtn').addEventListener('click',function(){downloadPngSize(S.pngSize)});
+  // one Save PNG button per preview cell (event delegation — cells are rebuilt on every parameter change)
+  $('previewGrid').addEventListener('click',function(e){
+    var b=e.target.closest('.pv-dl');if(!b)return;
+    downloadPngSize(+b.dataset.s);
+  });
+
+  $('resetBtn').addEventListener('click',function(){
+    $('file').value='';
+    S.bitmap=null;S.srcUrl='';S.icoBlob=null;S.pngBlob=null;S.pngBlobs={};S.pngSize=32;S.bg='transparent';
+    $('err').textContent='';$('out').classList.remove('show');$('srcPre').classList.remove('show');
+    $('srcPreviewImg').removeAttribute('src');
+    $('makeBtn').disabled=true;$('makeBtn').textContent='Create icon';
+    $('previewGrid').innerHTML='';$('note').textContent='';
+    $('icoSizes').textContent='';$('pngSizeNote').textContent='Quick favicon size — more sizes below';
+    $('dlPngBtn').textContent='Download 32×32 PNG';
+    $('zoom').value=100;$('zoomVal').textContent='1.00\u00D7';
+    $('offsetX').value=0;$('offsetXVal').textContent='0';
+    $('offsetY').value=0;$('offsetYVal').textContent='0';
+    $('padding').value=6;$('paddingVal').textContent='6%';
+    $('radius').value=22;$('radiusVal').textContent='22%';
+    [].forEach.call($('swatches').querySelectorAll('.sw'),function(x){x.classList.remove('active')});
+    $('swatches').querySelector('.sw.transparent').classList.add('active');
+    [].forEach.call($('sizePicks').querySelectorAll('input'),function(c){c.checked=true});
+  });
+  </script>
+</body>
+</html>

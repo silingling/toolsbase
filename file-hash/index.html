@@ -120,10 +120,10 @@ aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
   (function(){
     var TREE=[
       ["Calculators",[["/loan-calculator/","Loan calculator"],["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
-      ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time Zone Converter"],["/number-base/","Number base converter"]]],
-      ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+      ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time Zone Converter"],["/number-base/","Number base converter"],["/timestamp-converter/","Timestamp converter"]]],
+      ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"],["/image-resizer/","Image resizer"],["/image-compressor/","Image compressor"],["/ico-maker/","ICO maker"],["/aspect-ratio-calculator/","Aspect ratio calculator"]]],
       ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
-      ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+      ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"],["/robots-txt-generator/","Robots.txt generator"],["/utm-generator/","UTM generator"],["/jwt-decoder/","JWT decoder"]]]
     ];
     function build(){
       if(document.querySelector('aside.tree-nav'))return;
@@ -311,13 +311,16 @@ main.tool-section .container .fh-card{
 
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
-<meta name="theme-color" content="#0E7C7B"></head>
+<meta name="theme-color" content="#0E7C7B"><style>/* nav-mobile-fix */
+@media(max-width:640px){nav .container{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}nav .nav-brand{flex:none!important;white-space:nowrap!important;font-size:15px!important}nav .nav-links{justify-content:flex-end!important;flex-wrap:wrap!important;flex:1 1 0!important;min-width:0!important;margin-left:auto!important;gap:4px 10px!important}nav .nav-links a{font-size:12.5px!important;padding:2px 0!important}}
+</style>
+</head>
 <body>
   <nav>
     <div class="container">
       <a class="nav-brand" href="/" title="ToolsBase home"><img src="/assets/logo.svg" alt="ToolsBase" width="22" height="22"> ToolsBase</a>
       <div class="nav-links">
-        <a href="/" title="All 25 free online tools on ToolsBase">Tools</a>
+        <a href="/" title="All 33 free online tools on ToolsBase">Tools</a>
         <a href="/about" title="About ToolsBase and our methodology">About</a>
       <a href="/about#contact" title="Contact ToolsBase">Contact</a>
         <a href="/privacy" title="Privacy Policy for ToolsBase">Privacy</a>
@@ -328,7 +331,7 @@ main.tool-section .container .fh-card{
 
   <div class="hero-compact">
     <div class="container">
-      <h1>Hash Calculator</h1>
+      <h1>Hash Calculator — SHA, MD5 &amp; ED2K for Files</h1>
       <p class="hero-desc">Compute SHA-1/256/384/512, MD5, RIPEMD-160, ED2K and CRC-32 hashes for files, hex bytes or text — entirely in your browser. Batch files, spot duplicates, verify a checksum.</p>
     </div>
   </div>
@@ -475,6 +478,14 @@ main.tool-section .container .fh-card{
                 <a href="/uuid-generator/" title="UUID Generator - Free Online UUID v4 Generator | ToolsBase">UUID generator</a>
         <a href="/json-viewer/" title="JSON Viewer - Format, Validate &amp; Explore | ToolsBase">JSON viewer &amp; formatter</a>
         <a href="/text-diff/" title="Text Diff - Compare Two Texts Side by Side | ToolsBase">Text diff</a>
+        <a href="/image-resizer/" title="Resize and crop images to exact pixel sizes, including social media presets">Image Resizer</a>
+        <a href="/image-compressor/" title="Compress an image to an exact KB size in your browser">Image Compressor</a>
+        <a href="/ico-maker/" title="ICO Maker - Create icons and favicons in your browser">ICO Maker</a>
+<a href="/timestamp-converter/" title="Timestamp Converter - Convert Unix timestamps to dates and back">Timestamp Converter</a>      <a href="/aspect-ratio-calculator/" title="Aspect Ratio Calculator - Image &amp; Screen Ratio Calculator">Aspect ratio calculator</a>
+      <a href="/robots-txt-generator/" title="Robots.txt Generator - Free Online Creator">Robots.txt generator</a>
+      <a href="/utm-generator/" title="UTM Generator - Campaign Tracking URLs">UTM generator</a>
+      <a href="/jwt-decoder/" title="JWT Decoder - Decode JSON Web Token">JWT decoder</a>
+
 </div>
         </div>
     </section>
@@ -482,8 +493,9 @@ main.tool-section .container .fh-card{
 <footer>
     <div class="container">
       <div class="foot-links">
-        <a href="/" title="All 25 free online tools on ToolsBase">Tools</a>
+        <a href="/" title="All 33 free online tools on ToolsBase">Tools</a>
         <a href="/about" title="About ToolsBase and our methodology">About</a>
+        <a href="/about#contact" title="Contact ToolsBase">Contact</a>
         <a href="/privacy" title="Privacy Policy for ToolsBase">Privacy</a>
         <a href="/terms" title="Terms of Service for ToolsBase">Terms</a>
         <span>© 2026 ToolsBase</span>

@@ -1,6 +1,6 @@
 # ToolsBase
 
-> ToolsBase is a collection of 25 free online tools and calculators that run entirely in your browser. No sign-up, no download, no paywall, and no tool inputs are sent to a server. Everything is built for everyday personal and professional tasks.
+> ToolsBase is a collection of 33 free online tools and calculators that run entirely in your browser. No sign-up, no download, no paywall, and no tool inputs are sent to a server. Everything is built for everyday personal and professional tasks.
 
 ToolsBase was launched in 2026 and is maintained as a small, privacy-focused utility site. Calculators use established mathematical formulas and clearly documented calculation methods. All data conversion happens client-side, and tool pages include methodology notes, FAQ sections and worked examples.
 
@@ -17,6 +17,7 @@ ToolsBase was launched in 2026 and is maintained as a small, privacy-focused uti
 - [Age Calculator](https://toolsbase.uk/age-calculator/): Find exact age in years, months and days from a birth date, or the precise interval between any two dates.
 
 ## Converters
+- Timestamp Converter (https://toolsbase.uk/timestamp-converter/) — Convert Unix timestamps to dates and back, with batch mode.
 
 - [Unit Converter](https://toolsbase.uk/unit-converter/): Convert between length, weight, temperature, area, volume and speed units.
 - [Time Zone Converter](https://toolsbase.uk/timezone-converter/): See the current time in 30 cities and convert time zones using the browser's built-in IANA time-zone database.
@@ -26,6 +27,12 @@ ToolsBase was launched in 2026 and is maintained as a small, privacy-focused uti
 - [HTML to Markdown Converter](https://toolsbase.uk/html-markdown-converter/): Convert HTML to Markdown and Markdown to HTML in real time.
 - [Case Converter](https://toolsbase.uk/formats-converter/): Convert naming conventions including camelCase, PascalCase, snake_case and kebab-case.
 - [Color Picker](https://toolsbase.uk/color-picker/): Pick colors and copy HEX, RGB and HSL values, with a palette explorer.
+
+## Image tools
+
+- [Image Resizer](https://toolsbase.uk/image-resizer/): Resize and crop photos to exact pixel dimensions — 512×512 avatars, 200×200, 1080×1080 or custom sizes — with Fit, Fill, Custom crop and Stretch modes. Includes one-click social media presets for X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest that fill in the exact pixel size, fit mode and file-size limit, plus a live check that the exported file fits the platform's MB limit.
+- [Image Compressor](https://toolsbase.uk/image-compressor/): Compress JPG, PNG and WebP images down to an exact target size in KB such as 100 KB or 500 KB. Searches for the highest quality that fits, optionally reducing resolution when needed, for upload forms, email attachments and faster web pages. Runs locally with no upload.
+- [ICO Maker](https://toolsbase.uk/ico-maker/): Turn any image into a real multi-size .ico file (16, 32, 48, 64, 128 and 256 px) with square cropping, transparent or solid background, rounded corners and padding. Preview every size and download each favicon PNG individually. Everything runs in the browser.
 
 ## Developer and data tools
 
@@ -54,5 +61,11 @@ ToolsBase was launched in 2026 and is maintained as a small, privacy-focused uti
 ## Maintenance
 
 - Site launched: 2026
-- Last reviewed: 2026-12-06
-- Tool directory: 25 tools
+- Last reviewed: 2026-12-15
+- Tool directory: 33 tools
+
+## Recently added
+- Aspect Ratio Calculator (https://toolsbase.uk/aspect-ratio-calculator/) — Simplify image ratios and resize to 16:9, 4:3 and more.
+- Robots.txt Generator (https://toolsbase.uk/robots-txt-generator/) — Build robots.txt with user-agents, Allow/Disallow and sitemap rules.
+- UTM Generator (https://toolsbase.uk/utm-generator/) — Build campaign tracking URLs with source, medium and campaign.
+- JWT Decoder (https://toolsbase.uk/jwt-decoder/) — Decode JSON Web Tokens and inspect header, payload and claims.

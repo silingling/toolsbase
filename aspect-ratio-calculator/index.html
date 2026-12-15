@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aspect Ratio Calculator — Image & Screen Ratios | ToolsBase</title>
+  <meta name="description" content="Find the aspect ratio of any image: upload it or enter width and height, simplify the ratio, and get 16:9, 4:3, 1:1 sizes. Free, private, in-browser.">
+  <meta name="keywords" content="aspect ratio calculator,image aspect ratio,calculate aspect ratio,aspect ratio converter,resize to aspect ratio,16:9 calculator,ratio calculator,width height ratio,photo ratio calculator,screen aspect ratio,simplify ratio,free aspect ratio tool,aspect ratio finder,image ratio calculator,upload image aspect ratio,photo dimensions finder,detect image ratio">
+  <link rel="canonical" href="https://toolsbase.uk/aspect-ratio-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+  <meta property="og:title" content="Aspect Ratio Calculator — Image & Screen Ratios | ToolsBase">
+  <meta property="og:description" content="Find the aspect ratio of any image: upload it or enter width and height, simplify the ratio, and get 16:9, 4:3, 1:1 sizes. Free, private, in-browser.">
+  <meta property="og:url" content="https://toolsbase.uk/aspect-ratio-calculator/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Aspect Ratio Calculator — Image & Screen Ratios | ToolsBase">
+  <meta name="twitter:description" content="Find the aspect ratio of any image: upload it or enter width and height, simplify the ratio, and get 16:9, 4:3, 1:1 sizes. Free, private, in-browser.">
+  <meta name="twitter:image" content="https://toolsbase.uk/assets/og-image.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://toolsbase.uk/#organization",
+    "name": "ToolsBase",
+    "url": "https://toolsbase.uk/"
+  },
+  "name": "Aspect Ratio Calculator",
+  "description": "Find the aspect ratio of any image: upload it or enter width and height, simplify the ratio, and get 16:9, 4:3, 1:1 sizes. Free, private, in-browser.",
+  "applicationCategory": "Utility",
+  "operatingSystem": "All",
+  "featureList": [
+    "Upload or drop an image to detect its width and height locally",
+    "Simplify any width and height to lowest terms",
+    "Detect the nearest standard ratio (16:9, 4:3, 1:1 and more)",
+    "Compute a missing dimension from a target ratio",
+    "Decimal, fraction and percentage outputs",
+    "One-click presets for photo, video and screen sizes",
+    "Runs locally in the browser — no upload, no sign-up"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+  }
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ToolsBase",
+      "item": "https://toolsbase.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Aspect Ratio Calculator",
+      "item": "https://toolsbase.uk/aspect-ratio-calculator/"
+    }
+  ]
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is an aspect ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An aspect ratio describes the proportional relationship between an image's width and height, written as W:H. It tells you the shape, not the pixel size — for example 16:9 is widescreen and 1:1 is square."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate an aspect ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide both the width and the height by their greatest common divisor (GCD). For a 1920 × 1080 image the GCD is 120, giving 16:9. This tool does the simplification for you and also shows the decimal and percentage forms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I upload an image to find its aspect ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Drop an image into the upload box or click to browse, and its pixel dimensions are read locally in your browser — the file is never uploaded. The width and height fill in automatically and the ratio is calculated instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the most common aspect ratios?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1:1 (square, social posts), 4:3 (classic photos and presentations), 3:2 (DSLR photos), 16:9 (video and most screens), 16:10 (laptops), 21:9 (ultrawide), 9:16 (vertical stories) and 4:5 (Instagram portraits). Presets for all of these are included."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I resize an image to a specific aspect ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the Ratio to size tab: enter the target ratio (for example 16:9), choose whether you know the width or the height, type that dimension, and the tool computes the other one exactly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is aspect ratio the same as resolution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Resolution is the exact pixel count (such as 1920 × 1080), while aspect ratio is only the shape (16:9). Many different resolutions share the same ratio. This tool converts between the two."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does cropping change the aspect ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cropping removes pixels from one or both axes, which changes the width-to-height proportion. To keep a ratio while making an image smaller, scale both dimensions by the same factor instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every calculation runs locally with JavaScript in your browser. Nothing you enter is uploaded, stored or logged by ToolsBase."
+      }
+    }
+  ]
+}</script>
+  <style>
+    :root { --tools-red: #185FA5; --tools-dark: #0C447C; --tools-light: #E6F1FB; --bg: #F7F8FA; --bg-card: #fff; --text: #2c2c2c; --text-light: #666; --text-muted: #999; --radius: 16px; --shadow: 0 4px 20px rgba(0,0,0,.06); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace; color: var(--text); background: var(--bg); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+    body, input, select, button { font-family: inherit; }
+    a { color: var(--tools-red); text-decoration: none; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    nav { background: var(--bg-card); border-bottom: 1px solid #eee; padding: 14px 0; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-brand .brand-icon { font-size: 28px; }
+    .nav-brand { font-size: 20px; font-weight: 800; color: var(--tools-dark); display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a { padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text); transition: all .2s; }
+    .nav-links a:hover { background: var(--tools-light); color: var(--tools-dark); text-decoration: none; }
+        .hero-compact { padding: 24px 0 12px; text-align: center; }
+    .hero-compact .hero-inline { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .hero-compact .hero-icon { font-size: 32px; display: inline; }
+    .hero-compact h1 { font-size: 22px; font-weight: 800; color: var(--tools-dark); margin: 0; }
+    .hero-compact .hero-desc { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+    .tool-section { padding: 16px 0 40px; }
+    .tool-card { background: var(--bg-card); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); border: 1px solid #f0e8e0; }
+    footer {
+      margin-top: auto; background: var(--bg-card); border-top: 1px solid #eee;
+      padding: 24px 0; text-align: center;
+    }
+    footer a { color: var(--tools-red); font-weight: 600; }
+    footer .foot-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+    footer .foot-links a { font-size: 15px; color: #3D4852; font-weight: 450; }
+    footer .foot-links a:hover { color: var(--tools-dark); text-decoration: none; }
+    @media (max-width: 640px) {
+      nav .container { flex-direction: column; gap: 8px; }
+      .nav-links { justify-content: center; flex-wrap: wrap; }
+      .hero-compact .hero-icon { font-size: 28px; }
+      .tool-card { padding: 16px; }
+    }
+  
+/* round88: align top menu right edge with the 760px content card (menu was pinned to the 1140px nav container). calc() tracks container width so it stays aligned at any viewport. */
+nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
+
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+    section.related {margin:-44px 0 32px;}
+    section.related .container > *{max-width:760px}
+    .related h2 {
+      font-size: 18px; font-weight: 600; color: #1F2A33;
+      text-transform: none; letter-spacing: normal; margin: 0 0 12px; line-height: 1.35;
+    }
+    .related p { font-size:15px; color:var(--text-light); line-height:1.7; margin:0 0 14px; }
+    .related-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .related-links a {
+      display: inline-block; background: var(--bg-card); border: 1px solid #E4E9F0;
+      border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600;
+      color: var(--tools-dark); text-decoration: none; transition: all .2s;
+    }
+    .related-links a:hover { background: var(--tools-light); text-decoration: none; }
+</style>
+
+<style>
+/* ToolsBase · scientific aesthetic + Inter typography (2026-11-30) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{--tools-red:#0E7C7B;--tools-dark:#0A5F5E;--tools-light:#E7F2F1;--accent:#0E7C7B;--accent-dark:#0A5F5E;--accent-2:#1D5B8C;--ink:#171717;--body:#171717;--muted:#3D4852;--faint:#6B7785;--bg:#F5F7F9;--bg-card:#FFFFFF;--surface:#FFFFFF;--text:#171717;--text-light:#3D4852;--text-muted:#6B7785;--line:#D8E0E8;--line-soft:#E8EDF2;--chip:#E7F2F1;--radius:8px;--shadow:none;--shadow-hover:none;--mono:ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;position:relative;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-weight:600}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%);z-index:200}
+* { box-shadow: none !important; }
+nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:100;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav .container{max-width:1140px}
+.hero-shell{width:100%}
+.nav-brand{font-size:16px;font-weight:650;color:var(--ink);letter-spacing:-.2px}
+.nav-brand .brand-icon,.nav-brand [class*=icon]{display:none!important}
+.nav-links{gap:24px}
+.nav-links a{font-size:14px;font-weight:500;padding:4px 0;border-radius:0;color:var(--muted);background:transparent!important}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);text-decoration:none;background:transparent!important}
+.container{max-width:1140px}
+.hero-compact{padding:28px 0 18px;text-align:left}
+.hero-compact .hero-inline{justify-content:flex-start;gap:0}
+.hero-compact .hero-icon{display:none!important}
+.hero-compact h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.6px;line-height:1.25;margin:0}
+    .hero-compact .hero-desc{font-size:14px;font-weight:400;color:#333;margin-top:8px;line-height:1.6}
+    .hero-compact .hero-spotlight{display:inline-flex;align-items:center;gap:7px;margin-top:11px;padding:7px 13px;background:var(--chip);border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--accent-dark);font-weight:600;line-height:1.4}
+    .hero-compact .hero-spotlight svg{width:15px;height:15px;flex:none}
+    .tool-section{padding:6px 0 34px;flex:1}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;max-width:760px;margin:0}
+.btn-calc,.btn-primary{border-radius:8px;font-weight:600}
+input,select,textarea,button{font-family:inherit}
+label{font-size:14px;font-weight:500;color:#171717}
+footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface)}
+footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+@media(max-width:640px){.container{padding:0 20px}.hero-compact{padding:22px 0 14px}.hero-compact h1{font-size:24px}.tool-card{padding:20px}}
+
+/* round3 typography normalization */
+nav,.container,.nav-brand,.nav-links,.nav-links a{font-family:"Inter",system-ui,sans-serif!important}
+html,body{height:auto}
+body{min-height:100vh;display:flex;flex-direction:column}
+.tool-section{flex:1 0 auto}
+footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!important}
+</style>
+
+<style>
+/* round4 bright theme + tree nav */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+body:not(.dark){background:#FFFFFF!important}
+
+/* ---- tree nav ---- */
+aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+aside.tree-nav::-webkit-scrollbar{width:6px}
+aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+/* brand lives in the tree rail now: hide the duplicate in the top bar */
+body.has-tree nav .nav-brand{display:none!important}
+aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+aside.tree-nav details{border:none;margin:0}
+aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+aside.tree-nav summary::-webkit-details-marker{display:none}
+aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+body.has-tree{padding-left:230px}
+@media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+</style>
+<script>
+(function(){
+  var TREE=[
+    ["Calculators",[["/loan-calculator/","Loan calculator"],["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time Zone Converter"],["/number-base/","Number base converter"],["/timestamp-converter/","Timestamp converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"],["/image-resizer/","Image resizer"],["/image-compressor/","Image compressor"],["/ico-maker/","ICO maker"],["/aspect-ratio-calculator/","Aspect ratio calculator"]]],
+    ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"],["/robots-txt-generator/","Robots.txt generator"],["/utm-generator/","UTM generator"],["/jwt-decoder/","JWT decoder"]]]
+  ];
+  function build(){
+    if(document.querySelector('aside.tree-nav'))return;
+    var h='<aside class="tree-nav">';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt="ToolsBase"><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<a class="tn-home" href="/">All tools</a>';
+    for(var i=0;i<TREE.length;i++){
+      h+='<details open><summary>'+TREE[i][0]+'</summary>';
+      var items=TREE[i][1];
+      for(var j=0;j<items.length;j++){
+        h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>';
+      }
+      h+='</details>';
+    }
+    h+='</aside>';
+    document.body.insertAdjacentHTML('afterbegin',h);
+    document.body.classList.add('has-tree');
+    var cur=location.pathname.replace(/index\.html$/,'');
+    var home=document.querySelector('aside.tree-nav a.tn-home');
+    if(home&&(cur==='/'||cur===''))home.classList.add('active');
+    var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+    for(var k=0;k<links.length;k++){
+      var href=links[k].getAttribute('href');
+      if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+        links[k].classList.add('active');
+        var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+  else build();
+})();
+</script>
+<style>
+/* round7 unified inner scale */
+/* shared scale tokens */
+:root{--u-pad:28px;--u-label:14px;--u-result:30px;--u-result-hi:32px;--u-gap:16px}
+
+/* 1) Consistent card padding + width on the primary tool card only. */
+.tool-section .container>.tool-card{padding:var(--u-pad)!important;box-sizing:border-box}
+
+/* 2) Labels: one size, one weight across every tool page. */
+.tool-card label,
+.tool-card .input-label,
+.tool-card .field-label,
+.tool-card .form-label,
+.tool-card .input-field label,
+.tool-card .input-group label{
+  font-size:var(--u-label)!important;font-weight:600!important;
+  color:#171717!important;line-height:1.45!important;margin-bottom:7px!important
+}
+
+/* 5) info-box: same width as the card, left aligned, same padding/font scale */
+.info-box{
+  width:100%!important;max-width:760px!important;margin:18px 0 0!important;
+  padding:var(--u-pad)!important;text-align:left!important;
+  box-sizing:border-box;border:1px solid var(--line)!important;
+  border-radius:8px!important;background:var(--surface)!important
+}
+.info-box h3{font-size:16px!important;font-weight:600!important;margin:0 0 14px!important}
+.info-box table,.info-box th,.info-box td{font-size:14px!important}
+.info-box th,.info-box td{padding:9px 12px!important}
+.info-box .note{font-size:13px!important;margin-top:14px!important}
+</style>
+<style>
+/* round20: kill refresh horizontal shift - padding applied at parse time, not after JS DCL */
+html.tree-ready body{padding-left:230px}
+@media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+</style>
+<script>document.documentElement.classList.add('tree-ready');</script>
+<style>
+/* round20b: reserve scrollbar gutter to stop 15px width jump on refresh */
+html{scrollbar-gutter:stable}
+</style>
+
+<style>
+/* round22-fix: footer stays in normal document flow so it can never cover tool results.
+   body is a flex column (min-height:100vh) with .tool-section flex:1 and footer margin-top:auto,
+   so the footer still rests at the bottom when content is short, and follows the content
+   when the page is long. The old position:fixed version overlaid the ISO/UTC/Local result
+   rows and their Copy buttons on short viewports, blocking text selection and clicks. */
+footer,.site-footer{position:relative!important;right:auto!important;bottom:auto!important;left:auto!important;margin:0!important;z-index:auto!important;opacity:1!important}
+body{padding-bottom:0!important}
+</style>
+<style>
+/* round57: sticky brand + reveal active tree item */
+aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important}
+
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+/* mobile: brand left-aligned, links inline */
+@media(max-width:640px){nav .container{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}nav .nav-brand{flex:none!important;white-space:nowrap!important;font-size:15px!important}nav .nav-links{justify-content:flex-end!important;flex-wrap:wrap!important;flex:1 1 0!important;min-width:0!important;margin-left:auto!important;gap:4px 10px!important}nav .nav-links a{font-size:12.5px!important;padding:2px 0!important}}
+ 
+/* mobile: remove default blue tap-highlight flash on tap */
+*{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+.learn-more table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:14px}
+.learn-more th,.learn-more td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);color:#3D4852;font-size:14px}
+.learn-more th{font-weight:600;color:#1F2A33;background:#F7F9FA}
+.learn-more ul{margin:8px 0 14px;padding-left:22px;color:#3D4852;font-size:14px;line-height:1.7}
+.learn-more li{margin:0 0 6px;font-size:14px}
+.learn-more code{font-family:inherit;font-size:inherit}
+
+/* ---- timestamp tool styles ---- */
+.tc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;border-bottom:1px solid var(--line-soft);padding-bottom:12px}
+.tc-tabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+.tc-tabs button:hover{border-color:var(--accent);color:var(--accent)}
+.tc-tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tc-panel .field-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tc-panel .field-row label{flex:0 0 auto}
+.tc-panel input[type=text],.tc-panel input[type=datetime-local],.tc-panel select{
+  padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--surface);color:var(--ink);outline:none;min-width:0
+}
+.tc-panel input[type=text]:focus,.tc-panel input[type=datetime-local]:focus,.tc-panel select:focus{border-color:var(--accent)}
+.tc-panel input[type=text]{flex:1;min-width:220px}
+.tc-btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.tc-btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.tc-btn.ghost{background:var(--surface);color:var(--accent)}
+.tc-btn.ghost:hover{background:var(--chip)}
+.tc-detect{font-size:12px;color:var(--faint);margin:-4px 0 12px;min-height:16px}
+.tc-detect b{color:var(--accent-dark)}
+.tc-results{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.tc-out{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:8px;background:var(--bg);border:1px solid var(--line-soft);flex-wrap:wrap}
+.tc-out.primary{background:var(--chip);border-color:var(--accent)}
+.tc-out.sel-choice{cursor:pointer;transition:background .15s,border-color .15s}
+.tc-out.sel-choice:hover{border-color:var(--accent);background:var(--chip)}
+.tc-out.sel-choice.primary{background:var(--chip);border-color:var(--accent);border-left:3px solid var(--accent)}
+.tc-out.sel-choice.primary .tc-k{color:var(--accent-dark)}
+.tc-out .tc-k{flex:0 0 118px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--faint)}
+.tc-out .tc-v{flex:1;font-size:15px;font-weight:600;color:var(--ink);word-break:break-all;min-width:180px}
+.tc-out .tc-c{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.tc-out .tc-c:hover{border-color:var(--accent);color:var(--accent)}
+.tc-out .tc-c.ok{border-color:#2e7d32;color:#2e7d32;background:#e8f5e9}
+.tc-err{color:#C0392B;font-size:13px;margin-top:8px;display:none}
+.tc-err.show{display:block}
+.tc-panel textarea{
+  width:100%;min-height:150px;padding:12px;border:1px solid var(--line);border-radius:8px;
+  font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--surface);outline:none;resize:vertical;line-height:1.6
+}
+.tc-panel textarea:focus{border-color:var(--accent)}
+.tc-batch-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.tc-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.tc-table th,.tc-table td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);word-break:break-word}
+.tc-table th{font-weight:600;color:var(--faint);background:#F7F9FA;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+.tc-table td.in{color:var(--muted);font-family:var(--mono)}
+.tc-table td.out{color:var(--accent-dark);font-weight:600}
+.tc-table tr.bad td.out{color:#C0392B}
+@media(max-width:640px){
+  .tc-tabs button{padding:7px 12px;font-size:12px}
+  .tc-panel input[type=text]{min-width:0;width:100%}
+  .tc-out .tc-k{flex:0 0 100px}
+  .tc-out .tc-v{font-size:14px}
+  .tc-table th,.tc-table td{padding:6px 8px;font-size:12px}
+}
+
+/* ---- shared additions for new tools ---- */
+.tc-presets{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.tc-presets button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+.tc-presets button:hover{border-color:var(--accent);color:var(--accent)}
+.tc-pre{width:100%;min-height:190px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-family:var(--mono);font-size:13px;line-height:1.65;color:var(--ink);white-space:pre-wrap;word-break:break-word;resize:vertical;outline:none}
+.tc-pre:focus{border-color:var(--accent)}
+.tc-warn{margin:12px 0;padding:12px 14px;border:1px solid #E6C200;background:#FFF9E6;border-radius:8px;font-size:13px;color:#6B5600;line-height:1.6}
+.rule-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.rule-row input,.rule-row select{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:var(--surface);color:var(--ink);outline:none}
+.rule-row input:focus,.rule-row select:focus{border-color:var(--accent)}
+.tc-claims{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:12px}
+.tc-claim{border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;background:var(--bg)}
+.tc-claim b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.3px;color:var(--faint);margin-bottom:3px}
+.tc-claim span{font-size:13px;color:var(--ink);word-break:break-word}
+@media(max-width:640px){.rule-row input,.rule-row select{width:100%}}
+/* image upload / drop zone */
+.ar-upload{margin:0 0 16px}
+.ar-drop{border:1.5px dashed var(--accent);border-radius:8px;background:var(--chip);padding:22px;text-align:center;cursor:pointer;transition:.15s}
+.ar-drop:hover,.ar-drop.dragover{background:#D8EFEB}
+.ar-drop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ar-drop-h{font-size:14px;font-weight:600;color:var(--accent-dark)}
+.ar-drop-s{font-size:12px;color:var(--muted);margin-top:4px}
+.ar-file{display:none;margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface)}
+.ar-file.show{display:block}
+.ar-preview{display:block;max-width:100%;max-height:220px;margin:0 auto;border-radius:5px;background:var(--bg)}
+.ar-file-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:9px}
+.ar-file-meta{flex:1;min-width:0}
+.ar-file-meta b{display:block;font-size:12.5px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar-file-meta span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.ar-file-remove{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.ar-file-remove:hover{border-color:#C0392B;color:#C0392B}
+.ar-uperr{color:#C0392B;font-size:12px;margin-top:7px;display:none}
+.ar-uperr.show{display:block}
+@media(max-width:640px){.ar-drop{padding:18px 14px}}
+
+</style>
+<style>/* newtools: keep long tokens from forcing horizontal scroll */
+.learn-more td,.learn-more th,.learn-more code{overflow-wrap:anywhere;word-break:break-word}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="nav-brand" href="/" title="ToolsBase home"><img src="/assets/logo.svg" alt="ToolsBase" width="22" height="22"> ToolsBase</a>
+    <div class="nav-links">
+      <a href="/" title="All 33 free online tools on ToolsBase">Tools</a>
+      <a href="/about" title="About ToolsBase and our methodology">About</a>
+      <a href="/about#contact" title="Contact ToolsBase">Contact</a>
+      <a href="/privacy" title="Privacy Policy for ToolsBase">Privacy</a>
+      <a href="/terms" title="Terms of Service for ToolsBase">Terms</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero-compact">
+  <div class="container">
+    <div class="hero-inline"><h1>Aspect Ratio Calculator — Image &amp; Screen Ratios</h1></div>
+    <p class="hero-desc">Upload an image to find its ratio instantly, or enter any width and height to simplify it, find the nearest standard format, or solve for a missing dimension. Free and private.</p>
+    <div class="hero-spotlight"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5h-2v6l5 3 1-1.7-4-2.3V7z"/></svg><span>Drop in a photo to read its ratio, or type a width and height — results are instant.</span></div>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container">
+    <div class="tool-card">
+
+      <div class="ar-upload">
+        <div class="ar-drop" id="arDrop" role="button" tabindex="0" aria-label="Upload or drop an image to find its aspect ratio">
+          <div class="ar-drop-h">Click to select or drag &amp; drop an image</div>
+          <div class="ar-drop-s">JPG, PNG, WebP or GIF · read locally, never uploaded</div>
+          <input type="file" id="arFile" accept="image/*" hidden>
+        </div>
+        <div class="ar-file" id="arFileInfo">
+          <img class="ar-preview" id="arThumb" alt="Uploaded image preview">
+          <div class="ar-file-foot">
+            <span class="ar-file-meta"><b id="arFileName"></b><span id="arFileDims"></span></span>
+            <button type="button" class="ar-file-remove" id="arRemove">Remove</button>
+          </div>
+        </div>
+        <div class="ar-uperr" id="arUpErr">Could not read that image. Please try a JPG, PNG, WebP or GIF file.</div>
+      </div>
+
+      <div class="tc-tabs" id="arTabs">
+        <button type="button" data-mode="s2r" class="active">Size → Ratio</button>
+        <button type="button" data-mode="r2s">Ratio → Size</button>
+      </div>
+
+      <div class="tc-panel" id="panelS2R">
+        <div class="field-row">
+          <label for="arW">Width</label>
+          <input type="text" id="arW" value="1920" inputmode="numeric" autocomplete="off" spellcheck="false">
+          <label for="arH">Height</label>
+          <input type="text" id="arH" value="1080" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="tc-presets" id="arPresets">
+          <button type="button" data-w="1" data-h="1">1:1</button>
+          <button type="button" data-w="4" data-h="3">4:3</button>
+          <button type="button" data-w="3" data-h="2">3:2</button>
+          <button type="button" data-w="16" data-h="9">16:9</button>
+          <button type="button" data-w="16" data-h="10">16:10</button>
+          <button type="button" data-w="21" data-h="9">21:9</button>
+        </div>
+        <div class="tc-detect" id="arDetect"></div>
+        <div class="tc-results" id="arResults"></div>
+        <div class="tc-err" id="arErr">Enter a positive whole number for both width and height.</div>
+      </div>
+
+      <div class="tc-panel" id="panelR2S" style="display:none">
+        <div class="field-row">
+          <label for="rrW">Ratio width</label>
+          <input type="text" id="rrW" value="16" inputmode="numeric" autocomplete="off" spellcheck="false">
+          <label for="rrH">Ratio height</label>
+          <input type="text" id="rrH" value="9" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field-row">
+          <label for="rrSolve">Solve for</label>
+          <select id="rrSolve"><option value="height">Height (I know the width)</option><option value="width">Width (I know the height)</option></select>
+          <input type="text" id="rrTarget" value="1920" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="tc-detect" id="rrDetect"></div>
+        <div class="tc-results" id="rrResults"></div>
+        <div class="tc-err" id="rrErr">Enter positive whole numbers for the ratio and the known dimension.</div>
+      </div>
+
+    </div>
+
+    <section class="learn-more">
+
+      <h2>What does the Aspect Ratio Calculator do?</h2>
+      <p>It finds the ratio of an image you upload, and reduces any width and height pair to its simplest whole-number ratio. It tells you which standard format the size is closest to, and can go the other way — given a ratio and one dimension, it calculates the other. All work happens in your browser.</p>
+
+      <h2>How do I use it?</h2>
+      <p>The fastest way: <b>drop an image</b> into the upload box (or click to browse) and its pixel width and height fill in automatically. You can also type a width and height by hand, or tap a preset ratio. The tool shows the simplified ratio, decimal, fraction, percentage and nearest standard format. In <b>Ratio → Size</b>, enter the target ratio, choose whether you know the width or height, type that value, and the matching dimension is calculated. Every result row is selectable — click a row or focus it and press Enter or Space to highlight and copy it.</p>
+
+      <h2>Common aspect ratios</h2>
+      <table>
+        <thead><tr><th>Ratio</th><th>Typical use</th><th>Example resolution</th></tr></thead>
+        <tbody>
+          <tr><td>1:1</td><td>Square social posts, avatars</td><td>1080 × 1080</td></tr>
+          <tr><td>4:3</td><td>Presentations, classic TV</td><td>1024 × 768</td></tr>
+          <tr><td>3:2</td><td>DSLR and mirrorless photos</td><td>6000 × 4000</td></tr>
+          <tr><td>16:9</td><td>HD video, YouTube, most screens</td><td>1920 × 1080</td></tr>
+          <tr><td>16:10</td><td>Laptop and monitor panels</td><td>1680 × 1050</td></tr>
+          <tr><td>21:9</td><td>Ultrawide cinema and monitors</td><td>2560 × 1080</td></tr>
+          <tr><td>9:16</td><td>Vertical stories and reels</td><td>1080 × 1920</td></tr>
+          <tr><td>4:5</td><td>Instagram portrait posts</td><td>1080 × 1350</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Common uses</h2>
+      <ul>
+        <li><b>Social media images</b> — check a photo before export, then resize it precisely with the <a href="/image-resizer/" title="Image Resizer — resize images to exact pixel sizes">Image Resizer</a>.</li>
+        <li><b>Video and slides</b> — match a slide deck or timeline to 16:9 so nothing is letterboxed.</li>
+        <li><b>Thumbnails and crops</b> — work out the target dimensions before cropping so the shape stays consistent.</li>
+        <li><b>Web layouts</b> — reserve the correct space for an image to prevent layout shift while it loads.</li>
+      </ul>
+
+      <h2>Is my data private?</h2>
+      <p>Yes. All calculations run locally with JavaScript in your browser. Nothing you enter is uploaded, stored or logged by ToolsBase.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>What is an aspect ratio?</h3>
+      <p>An aspect ratio describes the proportional relationship between width and height, written W:H. It gives the shape rather than the pixel size — 16:9 is widescreen, 1:1 is square.</p>
+      <h3>How do I calculate an aspect ratio?</h3>
+      <p>Divide width and height by their greatest common divisor. For 1920 × 1080 the GCD is 120, so the ratio is 16:9. This tool also shows the decimal and percentage forms.</p>
+      <h3>Can I upload an image to find its aspect ratio?</h3>
+      <p>Yes. Drop an image into the upload box or click to browse, and its pixel dimensions are read locally in your browser — the file is never uploaded. The width and height fill in automatically and the ratio is calculated instantly.</p>
+      <h3>What are the most common aspect ratios?</h3>
+      <p>1:1 square, 4:3 classic, 3:2 photo, 16:9 widescreen video, 16:10 laptop, 21:9 ultrawide, 9:16 vertical stories and 4:5 Instagram portrait. Presets for each are included above.</p>
+      <h3>How do I resize an image to a specific aspect ratio?</h3>
+      <p>Use the Ratio to size tab: enter the ratio, choose whether you know the width or height, type that dimension, and the other is calculated exactly.</p>
+      <h3>Is aspect ratio the same as resolution?</h3>
+      <p>No. Resolution is the exact pixel count (1920 × 1080); aspect ratio is only the shape (16:9). Many resolutions can share one ratio.</p>
+      <h3>Why does cropping change the aspect ratio?</h3>
+      <p>Cropping removes pixels from one or both axes, changing the proportion. To keep the ratio, scale both dimensions by the same factor instead.</p>
+      <h3>Is my data private?</h3>
+      <p>Yes. Every calculation runs locally with JavaScript in your browser; nothing is uploaded or logged.</p>
+
+    </section>
+  </div>
+</section>
+
+<section class="related">
+  <div class="container">
+    <h2>Related tools</h2>
+    <p>Looking for another tool? These free, browser-based utilities need no sign-up.</p>
+    <div class="related-links">
+      <a href="/image-resizer/" title="Image Resizer — resize images to exact pixel sizes">Image Resizer</a>
+      <a href="/image-compressor/" title="Image Compressor — hit an exact KB size">Image Compressor</a>
+      <a href="/unit-converter/" title="Unit Converter — convert between units">Unit Converter</a>
+      <a href="/percentage-calculator/" title="Percentage Calculator — work out percentages">Percentage Calculator</a>
+      <a href="/ico-maker/" title="ICO Maker — create icons and favicons">ICO Maker</a>
+      <a href="/qr-code-generator/" title="QR Code Generator — make a QR code">QR Code Generator</a>      <a href="/robots-txt-generator/" title="Robots.txt Generator - Free Online Creator">Robots.txt generator</a>
+      <a href="/utm-generator/" title="UTM Generator - Campaign Tracking URLs">UTM generator</a>
+      <a href="/jwt-decoder/" title="JWT Decoder - Decode JSON Web Token">JWT decoder</a>
+
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-links">
+      <a href="/" title="All 33 free online tools on ToolsBase">Tools</a>
+      <a href="/about" title="About ToolsBase and our methodology">About</a>
+      <a href="/about#contact" title="Contact ToolsBase">Contact</a>
+      <a href="/privacy" title="Privacy Policy for ToolsBase">Privacy</a>
+      <a href="/terms" title="Terms of Service for ToolsBase">Terms</a>
+      <span>© 2026 ToolsBase</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+
+  var $ = function(id){ return document.getElementById(id); };
+  function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function outRow(k,v,selected,key){
+    var h='<div class="tc-out sel-choice'+(selected?' primary':'')+'" data-sel="'+key+'" role="button" tabindex="0" aria-pressed="'+(selected?'true':'false')+'" title="Click to select this result"><div class="tc-k">'+k+'</div><div class="tc-v">'+escapeHtml(v)+'</div><button type="button" class="tc-c" data-copy="'+encodeURIComponent(v)+'">Copy</button></div>';
+    return h;
+  }
+  function bindSelect(panel, state, stateKey, render){
+    var rows=panel.querySelectorAll('.tc-out.sel-choice');
+    for(var i=0;i<rows.length;i++){
+      (function(row){
+        function pick(e){
+          if(e && e.target && e.target.classList && e.target.classList.contains('tc-c')) return;
+          state[stateKey]=row.getAttribute('data-sel'); render();
+        }
+        row.addEventListener('click',pick);
+        row.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();} });
+      })(rows[i]);
+    }
+  }
+  function bindCopies(root){
+    var btns=root.querySelectorAll('.tc-c');
+    for(var i=0;i<btns.length;i++){
+      (function(b){
+        b.addEventListener('click',function(){
+          var txt=decodeURIComponent(b.getAttribute('data-copy'));
+          var done=function(){ b.textContent='Copied'; b.classList.add('ok'); setTimeout(function(){b.textContent='Copy';b.classList.remove('ok')},1500); };
+          if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){}); }
+          else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');done()}catch(e){} document.body.removeChild(ta); }
+        });
+      })(btns[i]);
+    }
+  }
+
+  var selS2R={k:'ratio'}, selR2S={k:'w'};
+  function gcd(a,b){ while(b){ var t=a%b; a=b; b=t; } return a; }
+  function standard(w,h){
+    var list=[[1,1,'Square'],[4,3,'Classic / 4:3'],[3,2,'Photo / 3:2'],[16,9,'Widescreen / 16:9'],
+              [16,10,'Laptop / 16:10'],[21,9,'Ultrawide / 21:9'],[9,16,'Vertical story / 9:16'],[4,5,'Instagram portrait / 4:5']];
+    var target=w/h, best=null, bd=1e9;
+    for(var i=0;i<list.length;i++){
+      var d=Math.abs(list[i][0]/list[i][1]-target);
+      if(d<bd){bd=d;best=list[i];}
+    }
+    return best[0]+':'+best[1]+' ('+best[2]+')';
+  }
+  function renderS2R(){
+    var w=parseInt($('arW').value,10), h=parseInt($('arH').value,10);
+    if(!(w>0&&h>0)){ $('arResults').innerHTML=''; $('arDetect').textContent=''; $('arErr').classList.add('show'); return; }
+    $('arErr').classList.remove('show');
+    var g=gcd(w,h), rw=w/g, rh=h/g, dec=w/h;
+    $('arDetect').innerHTML='Greatest common divisor: <b>'+g+'</b> · '+w+' × '+h+' pixels';
+    var H='';
+    H+=outRow('Simplified ratio', rw+':'+rh, selS2R.k==='ratio','ratio');
+    H+=outRow('Nearest standard', standard(w,h), selS2R.k==='near','near');
+    H+=outRow('Decimal', dec.toFixed(4), selS2R.k==='dec','dec');
+    H+=outRow('Fraction', rw+' / '+rh, selS2R.k==='frac','frac');
+    H+=outRow('Percent (W of H)', (dec*100).toFixed(2)+'%', selS2R.k==='pct','pct');
+    $('arResults').innerHTML=H; bindCopies($('arResults')); bindSelect($('arResults'),selS2R,'k',renderS2R);
+  }
+  ['arW','arH'].forEach(function(id){ $(id).addEventListener('input',renderS2R); });
+  var pBtns=$('arPresets').querySelectorAll('button');
+  for(var i=0;i<pBtns.length;i++){(function(b){
+    b.addEventListener('click',function(){ $('arW').value=b.getAttribute('data-w'); $('arH').value=b.getAttribute('data-h'); renderS2R(); });
+  })(pBtns[i]);}
+
+  /* ---- local image upload: read pixel dimensions, never upload ---- */
+  (function(){
+    var drop=$('arDrop'), fileInput=$('arFile');
+    var info=$('arFileInfo'), thumb=$('arThumb'), fname=$('arFileName'), fdims=$('arFileDims');
+    var remove=$('arRemove'), uperr=$('arUpErr');
+    var objectUrl=null;
+
+    function clearImage(){
+      if(objectUrl){ URL.revokeObjectURL(objectUrl); objectUrl=null; }
+      thumb.removeAttribute('src');
+      info.classList.remove('show');
+      uperr.classList.remove('show');
+      fileInput.value='';
+      // keep the width/height the image produced — user can still edit them
+    }
+    function showError(msg){ uperr.textContent=msg; uperr.classList.add('show'); info.classList.remove('show'); }
+
+    function handleFile(file){
+      if(!file) return;
+      uperr.classList.remove('show');
+      if(!/^image\//.test(file.type)){ showError('That file is not an image. Please choose a JPG, PNG, WebP or GIF.'); return; }
+      var url=URL.createObjectURL(file);
+      var img=new Image();
+      img.onload=function(){
+        var w=img.naturalWidth, h=img.naturalHeight;
+        if(!(w>0&&h>0)){ URL.revokeObjectURL(url); showError('Could not read the image dimensions.'); return; }
+        if(objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl=url;
+        $('arW').value=w; $('arH').value=h;
+        // the ratio result lives in Size → Ratio — reveal that panel if another tab is active
+        var s2rTab=$('arTabs').querySelector('[data-mode="s2r"]');
+        if(s2rTab && !s2rTab.classList.contains('active')) s2rTab.click();
+        renderS2R();
+        thumb.src=url;
+        fname.textContent=file.name;
+        fdims.textContent=w+' × '+h+' px'+(file.size? ' · '+(file.size<1048576? Math.round(file.size/1024)+' KB' : (file.size/1048576).toFixed(1)+' MB'):'');
+        info.classList.add('show');
+      };
+      img.onerror=function(){ URL.revokeObjectURL(url); showError('Could not open that image. The file may be damaged or an unsupported format.'); };
+      img.src=url;
+    }
+
+    drop.addEventListener('click',function(){ fileInput.click(); });
+    drop.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fileInput.click(); } });
+    fileInput.addEventListener('change',function(){ handleFile(fileInput.files[0]); });
+    ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add('dragover'); }); });
+    ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove('dragover'); }); });
+    drop.addEventListener('drop',function(e){
+      var dt=e.dataTransfer;
+      if(dt&&dt.files&&dt.files.length) handleFile(dt.files[0]);
+    });
+    remove.addEventListener('click',function(e){ e.stopPropagation(); clearImage(); });
+  })();
+
+  function renderR2S(){
+    var rw=parseInt($('rrW').value,10), rh=parseInt($('rrH').value,10), t=parseInt($('rrTarget').value,10);
+    if(!(rw>0&&rh>0&&t>0)){ $('rrResults').innerHTML=''; $('rrDetect').textContent=''; $('rrErr').classList.add('show'); return; }
+    $('rrErr').classList.remove('show');
+    var solve=$('rrSolve').value;
+    var w,h;
+    if(solve==='height'){ w=t; h=Math.round(t*rh/rw); }
+    else { h=t; w=Math.round(t*rw/rh); }
+    $('rrDetect').innerHTML='Target ratio <b>'+rw+':'+rh+'</b> · solving for '+(solve==='height'?'height from width':'width from height');
+    var H='';
+    H+=outRow('Width', w+' px', selR2S.k==='w','w');
+    H+=outRow('Height', h+' px', selR2S.k==='h','h');
+    H+=outRow('Resulting ratio', w+':'+h, selR2S.k==='ratio','ratio');
+    $('rrResults').innerHTML=H; bindCopies($('rrResults')); bindSelect($('rrResults'),selR2S,'k',renderR2S);
+  }
+  ['rrW','rrH','rrTarget'].forEach(function(id){ $(id).addEventListener('input',renderR2S); });
+  $('rrSolve').addEventListener('change',renderR2S);
+
+  var tabs=$('arTabs').querySelectorAll('button');
+  for(var k=0;k<tabs.length;k++){(function(b){
+    b.addEventListener('click',function(){
+      for(var i=0;i<tabs.length;i++) tabs[i].classList.toggle('active',tabs[i]===b);
+      var m=b.getAttribute('data-mode');
+      $('panelS2R').style.display=m==='s2r'?'':'none';
+      $('panelR2S').style.display=m==='r2s'?'':'none';
+    });
+  })(tabs[k]);}
+
+  renderS2R(); renderR2S();
+
+})();
+</script>
+<script>
+/* round57: keep active tree item visible below the sticky brand on load */
+(function(){
+  function revealActive(){
+    var nav=document.querySelector('aside.tree-nav');
+    if(!nav)return;
+    var a=nav.querySelector('a.tn-item.active')||nav.querySelector('a.tn-home.active');
+    if(!a)return;
+    var brand=nav.querySelector('.tn-brand');
+    var reserve=brand?brand.getBoundingClientRect().height+8:10;
+    var aTop=a.offsetTop, aBot=aTop+a.offsetHeight;
+    var top=nav.scrollTop, bot=top+nav.clientHeight;
+    if(aTop<top+reserve || aBot>bot-6){
+      nav.scrollTop=Math.max(0,aTop-reserve-4);
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(revealActive,60);}
+  else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+})();
+</script>
+</body>
+</html>

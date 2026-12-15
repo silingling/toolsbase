@@ -10,19 +10,19 @@ A collection of free, fast, privacy-friendly online tools — calculators, conve
 
 ## About
 
-ToolsBase provides 25 browser-based utilities across calculators, converters, creative tools, text tools and developer tools. No sign-up, no uploads — your data stays in your browser.
+ToolsBase provides 33 browser-based utilities across calculators, converters, creative tools, text tools and developer tools. No sign-up, no uploads — your data stays in your browser.
 
 ## Tools
 
 **Calculators (7)** — BMI, Tip, Percentage, Loan, Age & Date, CRC, Hash
 
-**Converters (3)** — Unit, Time Zone, Number Base
+**Converters (4)** — Unit, Time Zone, Number Base, Timestamp Converter
 
-**Creative (5)** — Color Picker, Password Generator, JSON ↔ CSV ↔ YAML, Random Picker, QR Code Generator
+**Creative (9)** — Color Picker, Password Generator, JSON ↔ CSV ↔ YAML, Random Picker, QR Code Generator, Image Resizer, Image Compressor, ICO Maker, Aspect Ratio Calculator
 
 **Text (3)** — Word Counter, UUID Generator, Countdown Timer
 
-**Developer (7)** — Regex Tester, Base64 Encoder / Decoder, Formats Converter, HTML ↔ Markdown, Text Diff, Line Sorter, JSON Viewer & Formatter
+**Developer (10)** — Regex Tester, Base64 Encoder / Decoder, Formats Converter, HTML ↔ Markdown, Text Diff, Line Sorter, JSON Viewer & Formatter, Robots.txt Generator, UTM Generator, JWT Decoder
 
 ## Maintenance
 

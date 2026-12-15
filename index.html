@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 
-<title>ToolsBase — Free Online Tools &amp; Calculators</title>
-<meta name="description" content="Discover 25 free online tools for everyday tasks: loan calculators, unit converters, JSON tools, QR codes and more. No sign-up, no paywall, fast and private.">
-<meta name="keywords" content="free online tools, no sign up, browser based, private, fast simple utilities for everyday tasks">
+<title>ToolsBase — Free Online Tools, Calculators &amp; Image Editor</title>
+<meta name="description" content="33 free online tools: calculators, converters, JSON and text utilities, plus an image resizer with one-click social sizes. Free, no sign-up, all in your browser.">
+<meta name="keywords" content="free online tools, image resizer, social media image sizes, resize photo to exact pixels, compress image, remove image background, CRC calculator Modbus, file hash ED2K checksum, number base converter binary hex, loan calculator 12 currencies, random name picker wheel, no sign up, browser based, private, calculators, converters, JSON tools">
 <link rel="canonical" href="https://toolsbase.uk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolsBase">
-<meta property="og:title" content="ToolsBase — Free Online Tools &amp; Calculators">
-<meta property="og:description" content="Discover 25 free online tools for everyday tasks: loan calculators, unit converters, JSON tools, QR codes and more. No sign-up, no paywall, fast and private.">
+<meta property="og:title" content="ToolsBase — Free Online Tools, Calculators &amp; Image Editor">
+<meta property="og:description" content="33 free online tools, including an image resizer with one-click social media sizes for X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest. No sign-up, no paywall, all in your browser.">
 <meta property="og:url" content="https://toolsbase.uk/">
 <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="ToolsBase — Free Online Tools &amp; Calculators">
+<meta name="twitter:title" content="ToolsBase — Free Online Tools, Calculators &amp; Image Editor">
 <meta name="twitter:image" content="https://toolsbase.uk/assets/og-image.png">
-<meta name="twitter:description" content="Discover 25 free online tools for everyday tasks: loan calculators, unit converters, JSON tools, QR codes and more. No sign-up, no paywall, fast and private.">
+<meta name="twitter:description" content="33 free online tools, including an image resizer with one-click social media sizes. No sign-up, no paywall, all in your browser.">
 
 <style>
 /* ToolsBase · scientific aesthetic (2026-11-30) */
@@ -49,7 +49,9 @@ nav .container{display:flex;align-items:center;gap:14px}
 
 .hero{padding:30px 0 20px}
 .hero h1{font-size:32px;font-weight:700;color:var(--ink);letter-spacing:-1px;line-height:1.2;margin-bottom:10px}
-.hero p{font-size:16px;color:#3D4852;max-width:820px;line-height:1.6}
+.hero p{font-size:16px;color:#3D4852;line-height:1.6}
+/* Long intro copy fills the container so justified lines reach the right edge (no dead space). Tagline stays short by nature. */
+.hero p:not(.tagline){max-width:none}
 .hero .tagline{font-size:18px;font-weight:600;color:var(--accent);margin:-4px 0 8px}
 .main-intro{font-size:15px;color:#3D4852;max-width:820px;line-height:1.7;margin:2px 0 24px}
 .hero .assure{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:14px}
@@ -73,9 +75,9 @@ main{flex:1;width:100%;padding-bottom:28px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:38px}
 .tool-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 2px;border-bottom:1px solid var(--line-soft)}
 .tool-row:last-child{border-bottom:none}
-.tool-row .name{font-size:16px;font-weight:600;color:#171717}
+.tool-row .name{font-size:16px;font-weight:600;color:#171717;flex-shrink:0}
 .tool-row .name:hover{color:var(--gc)}
-.tool-row .desc{font-size:15px;font-weight:400;color:#333;text-align:right;white-space:nowrap}
+.tool-row .desc{font-size:15px;font-weight:400;color:#333;text-align:right;white-space:normal;min-width:0;overflow-wrap:break-word}
 .empty{padding:24px 0;font-size:14px;color:var(--muted)}
 
 .secondary{padding:20px 0;border-top:1px solid var(--line)}
@@ -83,12 +85,12 @@ main{flex:1;width:100%;padding-bottom:28px}
 .pop-list{display:flex;flex-wrap:wrap;gap:8px 20px}
 .pop-list a{font-size:15px;color:#3D4852}
 .pop-list a:hover{color:var(--accent)}
-.use-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.use-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px}
 .use-card h3{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:6px}
 .use-card p{font-size:15px;color:#3D4852;line-height:1.6}
-.faq details{padding:9px 0;border-bottom:1px solid var(--line-soft)}
-.faq summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--ink)}
-.faq details p{margin-top:7px;font-size:15px;color:#3D4852;line-height:1.6}
+.faq .faq-item{padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.faq .faq-q{margin:0 0 5px;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.faq .faq-a{margin:0;font-size:15px;color:#3D4852;line-height:1.6}
 
 footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface)}
 .foot-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 22px}
@@ -118,21 +120,21 @@ aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
       "url": "https://toolsbase.uk",
       "email": "hello@toolsbase.uk",
       "slogan": "Simple Tools. Everyday Solutions.",
-      "description": "Discover 25 free online tools for everyday tasks: loan calculators, unit converters, JSON tools, QR codes and more. No sign-up, no paywall, fast and private."
+      "description": "33 free online tools for everyday tasks: calculators, converters, JSON and text utilities, plus an image resizer with one-click social media sizes for X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest. No sign-up, no paywall, all in your browser."
     },
     {
       "@type": "WebSite",
       "@id": "https://toolsbase.uk/#website",
       "url": "https://toolsbase.uk/",
       "name": "ToolsBase",
-      "description": "Discover 25 free online tools for everyday tasks: loan calculators, unit converters, JSON tools, QR codes and more. No sign-up, no paywall, fast and private.",
+      "description": "33 free online tools: calculators, converters, an image resizer with one-click social media sizes, an image compressor, an ICO maker, JSON and text tools. No sign-up, no paywall, all in your browser.",
       "publisher": { "@id": "https://toolsbase.uk/#organization" },
       "inLanguage": "en"
     },
     {
       "@type": "ItemList",
       "name": "Free Online Tools",
-      "numberOfItems": 25,
+      "numberOfItems": 33,
       "itemListElement": [
         {"@type":"ListItem","position":1,"item":{"@type":"WebApplication","name":"Loan Calculator","url":"https://toolsbase.uk/loan-calculator/"}},
         {"@type":"ListItem","position":2,"item":{"@type":"WebApplication","name":"BMI Calculator","url":"https://toolsbase.uk/bmi-calculator/"}},
@@ -158,7 +160,43 @@ aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
         {"@type":"ListItem","position":22,"item":{"@type":"WebApplication","name":"HTML Markdown Converter","url":"https://toolsbase.uk/html-markdown-converter/"}},
         {"@type":"ListItem","position":23,"item":{"@type":"WebApplication","name":"Text Diff","url":"https://toolsbase.uk/text-diff/"}},
         {"@type":"ListItem","position":24,"item":{"@type":"WebApplication","name":"Line Sorter","url":"https://toolsbase.uk/line-sorter/"}},
-        {"@type":"ListItem","position":25,"item":{"@type":"WebApplication","name":"JSON Viewer & Formatter","url":"https://toolsbase.uk/json-viewer/"}}
+        {"@type":"ListItem","position":25,"item":{"@type":"WebApplication","name":"JSON Viewer & Formatter","url":"https://toolsbase.uk/json-viewer/"}},
+        {"@type":"ListItem","position":26,"item":{"@type":"WebApplication","name":"Image Resizer","description":"Resize and crop photos to exact pixels, with one-click size presets for X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest including file-size limits.","url":"https://toolsbase.uk/image-resizer/"}},
+        {"@type":"ListItem","position":27,"item":{"@type":"WebApplication","name":"Image Compressor","description":"Compress JPG, PNG and WebP images to a target file size in KB, entirely in the browser.","url":"https://toolsbase.uk/image-compressor/"}},
+        {"@type":"ListItem","position":28,"item":{"@type":"WebApplication","name":"ICO Maker","description":"Create a multi-size ICO icon or favicon from any image, with square crop, transparent background and rounded corners.","url":"https://toolsbase.uk/ico-maker/"}},
+        {"@type":"ListItem","position":29,"item":{"@type":"WebApplication","name":"Timestamp Converter","url":"https://toolsbase.uk/timestamp-converter/"}},
+        {"@type":"ListItem","position":30,"item":{"@type":"WebApplication","name":"Aspect Ratio Calculator","url":"https://toolsbase.uk/aspect-ratio-calculator/"}},
+        {"@type":"ListItem","position":31,"item":{"@type":"WebApplication","name":"Robots.txt Generator","url":"https://toolsbase.uk/robots-txt-generator/"}},
+        {"@type":"ListItem","position":32,"item":{"@type":"WebApplication","name":"UTM Generator","url":"https://toolsbase.uk/utm-generator/"}},
+        {"@type":"ListItem","position":33,"item":{"@type":"WebApplication","name":"JWT Decoder","url":"https://toolsbase.uk/jwt-decoder/"}}
+      ]
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://toolsbase.uk/#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"Are these tools really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All 33 tools on ToolsBase are completely free to use — no sign-up, no paywall, no hidden charges. There is no trial period and no premium tier."}},
+        {"@type":"Question","name":"Do I need to create an account?","acceptedAnswer":{"@type":"Answer","text":"No. Every tool works immediately — no registration, no login, no usage limits. A few tools cap how much data you can process at once to keep your browser responsive, but there is no account or daily quota."}},
+        {"@type":"Question","name":"Is my input uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Your text and files stay in your browser — we never upload them. Every calculation, conversion and image edit runs locally with the browser's own APIs. A few tools load scripts or images from public CDNs, and the site uses Cloudflare for delivery and anonymous analytics."}},
+        {"@type":"Question","name":"Can I use the tools offline?","acceptedAnswer":{"@type":"Answer","text":"Most tools work after the page has loaded, because processing happens in your browser. However, a few tools fetch libraries or flags from a CDN on first use, so full offline use is not guaranteed."}},
+        {"@type":"Question","name":"What kinds of tools can I find on ToolsBase?","acceptedAnswer":{"@type":"Answer","text":"ToolsBase groups 33 tools into five categories: calculators (loan in 12 currencies, BMI, tip, percentage, age, CRC, file hash), converters (units, time zones, number bases from 2 to 62), creative tools, text tools (word counter, UUID, countdown) and developer tools (JSON, regex, Base64, text diff, ED2K/Modbus checksums). The creative group includes a standout image resizer with one-click social media presets — exact sizes and file limits for X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest — along with an image compressor to hit a target KB, an ICO maker for favicons, a colour picker, QR code, password and random-name wheel generators."}},
+        {"@type":"Question","name":"How do I calculate loan repayments or a monthly payment?","acceptedAnswer":{"@type":"Answer","text":"Use the Loan calculator: enter the principal, interest rate and term, and it applies the standard amortisation formula to show your monthly payment and total interest. It supports 12 currencies, so you can model a mortgage or car loan in GBP, USD, EUR and more. The Percentage calculator and Tip calculator cover quick everyday maths."}},
+        {"@type":"Question","name":"How do I check my BMI or work out a tip?","acceptedAnswer":{"@type":"Answer","text":"The BMI calculator computes body mass index from your height and weight and shows the standard category. The Tip calculator splits a bill and works out the tip per person — useful when travelling, with no app to install."}},
+        {"@type":"Question","name":"What is a CRC calculator and how do I check a file hash?","acceptedAnswer":{"@type":"Answer","text":"The CRC calculator computes CRC-8, CRC-16, CRC-32 and CRC-64 checksums, including industrial variants such as Modbus, CCITT and X25, with byte-order control. The Hash calculator generates SHA-1/256/384/512, MD5, RIPEMD-160, ED2K and CRC-32 hashes for files or text — batch a whole folder and verify a download locally without uploading anything."}},
+        {"@type":"Question","name":"How do I convert units, time zones or number bases?","acceptedAnswer":{"@type":"Answer","text":"Use the Unit converter for length, weight, temperature and more, the Time Zone Converter to compare times across 30 cities, and the Number base converter to switch between binary, decimal, octal, hexadecimal — or any base from 2 to 62."}},
+        {"@type":"Question","name":"How do I resize a photo to an exact size like 512×512?","acceptedAnswer":{"@type":"Answer","text":"Use the Image Resizer. Enter an exact width and height or pick a preset such as 512x512, choose how the image should fit (fill, crop or stretch), then download. It also has one-click sizes for social media — X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest — with file-size limits shown for each."}},
+        {"@type":"Question","name":"How can I make an image file smaller?","acceptedAnswer":{"@type":"Answer","text":"Open the Image Compressor, set a target size in KB and compress locally in your browser. For a full-resolution image that needs resizing first, use the Image Resizer, then compress the result."}},
+        {"@type":"Question","name":"How do I make a favicon or .ico file?","acceptedAnswer":{"@type":"Answer","text":"Open the ICO Maker. Upload an image, crop it to a square, choose a transparent or solid background, pick the sizes you need (16 to 256 px) and download one .ico file. A PNG favicon is available too. Everything runs locally in your browser."}},
+        {"@type":"Question","name":"What image sizes do I need for social media posts?","acceptedAnswer":{"@type":"Answer","text":"The Image Resizer has one-click presets for X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest — profile photos, banners and posts. Each preset fills in the exact pixel size, a sensible fit mode and the platform's file-size limit, so you never have to look them up again."}},
+        {"@type":"Question","name":"How do I pick a colour or generate a QR code?","acceptedAnswer":{"@type":"Answer","text":"The Color picker converts between HEX, RGB and HSL and explores colour harmonies. The QR code generator turns text or a URL into a scannable QR image, the Password generator creates strong random passwords, and the Random picker draws a name with a spinning wheel — all locally."}},
+        {"@type":"Question","name":"How do I count words or generate a UUID?","acceptedAnswer":{"@type":"Answer","text":"The Word counter counts words, characters, sentences and paragraphs as you type. The UUID generator creates unique identifiers, and the Countdown timer counts down to a date or event."}},
+        {"@type":"Question","name":"How do I format, view or convert JSON?","acceptedAnswer":{"@type":"Answer","text":"Paste data into the JSON Viewer &amp; Formatter to pretty-print, validate and explore it. The JSON to CSV to YAML tool converts between three common data formats without a server round-trip."}},
+        {"@type":"Question","name":"How do I test a regular expression?","acceptedAnswer":{"@type":"Answer","text":"Use the Regex tester to write and test a pattern against sample text with live matches. The Base64 encoder / decoder handles Base64 strings, and the Formats converter covers other common conversions."}},
+        {"@type":"Question","name":"How do I convert text between HTML and Markdown?","acceptedAnswer":{"@type":"Answer","text":"The HTML to Markdown tool converts rich text both ways in your browser. The Text diff highlights differences between two blocks of text, and the Line sorter alphabetises or reverses lines."}},
+        {"@type":"Question","name":"Can these tools be used on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every tool has a responsive layout and works on phones and tablets as well as desktop, in any modern browser such as Chrome, Safari, Firefox or Edge. No app or download is needed."}},
+        {"@type":"Question","name":"Are the tools accurate?","acceptedAnswer":{"@type":"Answer","text":"The calculators use standard published formulas — for example, the loan calculator uses the amortisation formula and the CRC tool implements the CRC-8/16/32/64 polynomials. Because everything runs locally, you can verify the inputs yourself."}},
+        {"@type":"Question","name":"Why use browser-based tools instead of installing software?","acceptedAnswer":{"@type":"Answer","text":"Browser tools need no installation, work on any operating system and keep your data on your device. Because processing happens locally with JavaScript and the Canvas API, there is no upload, no server-side logging and no waiting — just open the page and start."}},
+        {"@type":"Question","name":"How can I request a new tool or report a bug?","acceptedAnswer":{"@type":"Answer","text":"Email hello@toolsbase.uk — we add tools and fix issues based on user requests."}}
       ]
     }
   ]
@@ -202,10 +240,10 @@ body.has-tree{padding-left:230px}
 (function(){
   var TREE=[
     ["Calculators",[["/loan-calculator/","Loan calculator"],["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
-    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time Zone Converter"],["/number-base/","Number base converter"]]],
-    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time Zone Converter"],["/number-base/","Number base converter"],["/timestamp-converter/","Timestamp converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"],["/image-resizer/","Image resizer"],["/image-compressor/","Image compressor"],["/ico-maker/","ICO maker"],["/aspect-ratio-calculator/","Aspect ratio calculator"]]],
     ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
-    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"]]]
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"],["/robots-txt-generator/","Robots.txt generator"],["/utm-generator/","UTM generator"],["/jwt-decoder/","JWT decoder"]]]
   ];
   function build(){
     if(document.querySelector('aside.tree-nav'))return;
@@ -267,26 +305,31 @@ nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing
 nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
 nav .nav-links{margin-left:auto!important}
 @media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
-/* round110: FAQ question text one step larger (15px -> 16px, matching body/hero/tool names) */
-.faq summary{font-size:16px!important}
+/* FAQ answers are always visible (flat layout, no toggle arrow/indent) */
+.faq .faq-q{font-size:16px!important}
 
 /* intro box wrapping the whole FEATURED TOOLS block */
-.intro-box{border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:0 0 24px;background:var(--surface)}
+.intro-box{border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:0 0 8px;background:var(--surface)}
 .intro-lead{font-size:15px;color:#3D4852;line-height:1.7;margin:0 0 18px}
 /* narrative prose blocks (AITDK counts running text only inside <main>) */
 .narrative{margin:0 0 24px;text-align:left}
 .narrative h2{font-size:18px;font-weight:600;color:var(--ink);margin:20px 0 8px;letter-spacing:-.2px}
+/* first heading follows the FEATURED box + section padding already; no extra top gap */
+.narrative h2:first-child{margin-top:4px}
 .narrative p{font-size:15px;line-height:1.7;color:#3D4852;margin:0 0 12px}
 .narrative ul{margin:8px 0 14px;padding-left:22px;color:#3D4852;font-size:15px;line-height:1.7}
 .narrative li{margin:0 0 6px}
 /* sections moved into <main>: their inner .container must not double-pad */
 main>.secondary>.container{padding:0!important;max-width:none!important}
 html.tree-ready main>.secondary>.container::before{left:0;right:0}
-/* FEATURED TOOLS: align the links into an even grid instead of ragged flex-wrap */
-.pop-list{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px 20px!important}
-.pop-list a{min-width:0!important}
-@media(max-width:640px){.pop-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* FEATURED TOOLS: outlined pill chips — more scannable than a plain text grid */
+.pop-list{display:flex!important;flex-wrap:wrap;gap:10px!important}
+.pop-list a{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--accent-dark);text-decoration:none;min-width:0!important}
+.pop-list a:hover{background:var(--chip);border-color:var(--accent);text-decoration:none}
  
+/* long-form prose: justified edges with automatic hyphenation (English).
+   Short lines (tagline, assure, buttons, tool rows) stay left-aligned by design. */
+.hero p:not(.tagline),.intro-lead,.narrative p,.faq .faq-a{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;word-break:normal}
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
 </style>
@@ -297,7 +340,7 @@ html.tree-ready main>.secondary>.container::before{left:0;right:0}
   <div class="container">
     <a class="nav-brand" href="/" title="ToolsBase home"><img src="/assets/logo.svg" alt="ToolsBase" width="22" height="22"> ToolsBase</a>
     <div class="nav-links">
-      <a href="/" class="active" title="All 25 free online tools on ToolsBase">Tools</a>
+      <a href="/" class="active" title="All 33 free online tools on ToolsBase">Tools</a>
       <a href="/about" title="About ToolsBase and our methodology">About</a>
       <a href="/about#contact" title="Contact ToolsBase">Contact</a>
       <a href="/privacy" title="Privacy Policy for ToolsBase">Privacy</a>
@@ -307,16 +350,15 @@ html.tree-ready main>.secondary>.container::before{left:0;right:0}
 </nav>
 
 <header class="hero"><div class="container">
-  <h1>Free Online Tools &amp; Calculators</h1>
+  <h1>Free Online Tools, Calculators &amp; Image Editor</h1>
   <p class="tagline">Simple Tools. Everyday Solutions.</p>
-  <p>Free online tools for everyone. Fast, private utilities for calculations, conversions, text and development work. No account.</p>
-  <p>ToolsBase is a collection of 25 free online tools that run directly in your browser, with no sign-up, no download and no paywall. You can calculate loan repayments, check your BMI, convert units and time zones, format JSON, generate QR codes and compare text — all without sending your data to a server. Every tool is free to use, works on mobile and desktop, and is designed to be fast and straightforward.</p>
+  <p>Free online tools for everyone. Fast, private utilities for calculations, conversions, text, development work and image editing. No account. ToolsBase is a collection of 33 free online tools that run directly in your browser, with no sign-up, no download and no paywall. You can calculate loan repayments, check your BMI, convert units and time zones, format JSON, generate QR codes, compare text and resize a photo to an exact size — including one-click sizes for X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest — all without sending your data to a server. Every tool is free to use, works on mobile and desktop, and is designed to be fast and straightforward.</p>
   <div class="assure">
     <span><b>✓</b> Runs in your browser</span>
     <span><b>✓</b> No account needed</span>
     <span><b>✓</b> Always free to use</span>
   </div>
-  <input id="toolSearch" type="search" placeholder="Search 25 tools — try loan, regex, QR" aria-label="Search tools">
+  <input id="toolSearch" type="search" placeholder="Search 33 tools — try image, resize, loan, regex" aria-label="Search tools">
 </div></header>
 
 <main class="container">
@@ -337,22 +379,27 @@ html.tree-ready main>.secondary>.container::before{left:0;right:0}
   </section>
 
   <section class="group" data-group="conv">
-    <div class="group-head"><span class="num">02</span><h2>Converters</h2><span class="count">03 TOOLS</span></div>
+    <div class="group-head"><span class="num">02</span><h2>Converters</h2><span class="count">04 TOOLS</span></div>
     <div class="grid">
       <div class="tool-row" data-name="unit converter" data-desc="length weight temperature area volume"><a class="name" href="/unit-converter/" title="Unit Converter - Length, Weight, Temperature & More">Unit converter</a><span class="desc">Length, weight, temperature and more</span></div>
       <div class="tool-row" data-name="time zone converter" data-desc="meeting local time"><a class="name" href="/timezone-converter/" title="Time Zone Converter - See Time Around the World">Time Zone Converter</a><span class="desc">Plan meetings across regions</span></div>
       <div class="tool-row" data-name="number base converter" data-desc="binary octal decimal hex"><a class="name" href="/number-base/" title="Number Base Converter - Binary, Octal, Decimal, Hex">Number base converter</a><span class="desc">Binary, octal, decimal and hex</span></div>
+      <div class="tool-row" data-name="timestamp converter" data-desc="unix epoch date milliseconds batch convert"><a class="name" href="/timestamp-converter/" title="Timestamp Converter - Unix Timestamp &amp; Date Converter">Timestamp converter</a><span class="desc">Unix time and dates, one or batch</span></div>
     </div>
   </section>
 
   <section class="group" data-group="creative">
-    <div class="group-head"><span class="num">03</span><h2>Creative</h2><span class="count">05 TOOLS</span></div>
+    <div class="group-head"><span class="num">03</span><h2>Creative</h2><span class="count">09 TOOLS</span></div>
     <div class="grid">
       <div class="tool-row" data-name="color picker" data-desc="hex rgb hsl palette"><a class="name" href="/color-picker/" title="Color Picker - HEX, RGB, HSL Converter">Color picker</a><span class="desc">HEX, RGB and HSL values</span></div>
       <div class="tool-row" data-name="password generator" data-desc="strong random secure"><a class="name" href="/password-generator/" title="Password Generator - Strong Random Password Creator">Password generator</a><span class="desc">Strong random passwords</span></div>
       <div class="tool-row" data-name="json csv yaml converter" data-desc="data format convert"><a class="name" href="/json-csv-yaml/" title="JSON CSV YAML Converter - Free Online Tool">JSON ↔ CSV ↔ YAML</a><span class="desc">Convert between data formats</span></div>
       <div class="tool-row" data-name="random picker" data-desc="draw wheel choice"><a class="name" href="/random-picker/" title="Random Picker - Spin the Wheel, Pick Random Items">Random picker</a><span class="desc">Draw randomly from a list</span></div>
       <div class="tool-row" data-name="qr code generator" data-desc="scan url download png"><a class="name" href="/qr-code-generator/" title="QR Code Generator - Free Online QR Creator">QR code generator</a><span class="desc">Create and download QR codes</span></div>
+      <div class="tool-row" data-name="image resizer" data-desc="resize crop 512x512 avatar pixels"><a class="name" href="/image-resizer/" title="Image Resizer - Resize &amp; Crop Photos to Exact Pixels (512×512)">Image resizer</a><span class="desc">Resize &amp; crop to exact pixels</span></div>
+      <div class="tool-row" data-name="image compressor" data-desc="compress image reduce size kb 100kb jpg png webp"><a class="name" href="/image-compressor/" title="Image Compressor - Compress Images to a Target KB (100KB, 500KB)">Image compressor</a><span class="desc">Shrink images to a target KB</span></div>
+      <div class="tool-row" data-name="ico maker" data-desc="create ico favicon icon multiple sizes"><a class="name" href="/ico-maker/" title="ICO Maker - Create Icons and Favicons from Images">ICO maker</a><span class="desc">Create ICO icons and favicons</span></div>
+      <div class="tool-row" data-name="aspect ratio calculator" data-desc="image resize width height ratio"><a class="name" href="/aspect-ratio-calculator/" title="Aspect Ratio Calculator - Image &amp; Screen Ratio Calculator">Aspect ratio calculator</a><span class="desc">Simplify and resize to any ratio</span></div>
     </div>
   </section>
 
@@ -366,7 +413,7 @@ html.tree-ready main>.secondary>.container::before{left:0;right:0}
   </section>
 
   <section class="group" data-group="dev">
-    <div class="group-head"><span class="num">05</span><h2>Developer</h2><span class="count">07 TOOLS</span></div>
+    <div class="group-head"><span class="num">05</span><h2>Developer</h2><span class="count">10 TOOLS</span></div>
     <div class="grid">
       <div class="tool-row" data-name="regex tester" data-desc="regular expression match groups"><a class="name" href="/regex-tester/" title="Regex Tester - Free Online Regular Expression Tester">Regex tester</a><span class="desc">Live match highlighting and groups</span></div>
       <div class="tool-row" data-name="base64 encoder decoder" data-desc="utf8 text encode decode"><a class="name" href="/base64-converter/" title="Base64 Encoder / Decoder - Free Online Tool">Base64 encoder / decoder</a><span class="desc">UTF-8 encode and decode</span></div>
@@ -375,13 +422,17 @@ html.tree-ready main>.secondary>.container::before{left:0;right:0}
       <div class="tool-row" data-name="text diff" data-desc="compare changes highlight"><a class="name" href="/text-diff/" title="Text Diff - Compare Two Texts Side by Side">Text diff</a><span class="desc">Compare two pieces of text</span></div>
       <div class="tool-row" data-name="line sorter" data-desc="sort deduplicate shuffle"><a class="name" href="/line-sorter/" title="Line Sorter - Sort, Deduplicate & Shuffle Lines">Line sorter</a><span class="desc">Sort, deduplicate and shuffle lines</span></div>
       <div class="tool-row" data-name="json viewer formatter" data-desc="format validate tree minify json"><a class="name" href="/json-viewer/" title="JSON Viewer &amp; Formatter - Format, Validate &amp; Explore JSON Online">JSON viewer &amp; formatter</a><span class="desc">Format, validate &amp; explore JSON</span></div>
+      <div class="tool-row" data-name="robots txt generator" data-desc="seo crawler allow disallow sitemap"><a class="name" href="/robots-txt-generator/" title="Robots.txt Generator - Free Online Creator">Robots.txt generator</a><span class="desc">Build crawl rules in seconds</span></div>
+      <div class="tool-row" data-name="utm generator" data-desc="campaign tracking url analytics marketing"><a class="name" href="/utm-generator/" title="UTM Generator - Campaign Tracking URLs">UTM generator</a><span class="desc">Create clean tracking links</span></div>
+      <div class="tool-row" data-name="jwt decoder" data-desc="json web token decode claims header payload"><a class="name" href="/jwt-decoder/" title="JWT Decoder - Decode JSON Web Token">JWT decoder</a><span class="desc">Decode tokens and inspect claims</span></div>
     </div>
   </section>
 <section class="secondary">
   <div class="intro-box">
-    <p class="intro-lead">Looking for a free online tool? ToolsBase brings 25 browser-based utilities together in one place: loan, BMI, tip and percentage calculators, unit and time-zone converters, JSON and Base64 tools, QR code generator, word counter and more. Everything runs directly in your browser, so there is no sign-up, no download and no data sent to a server.</p>
+    <p class="intro-lead">Looking for a free online tool? ToolsBase brings 33 browser-based utilities together in one place: loan, BMI, tip and percentage calculators, unit and time-zone converters, JSON and Base64 tools, an image resizer with ready-made sizes for all major social networks, image compressor, ICO maker for favicons, QR code generator, word counter and more. Everything runs directly in your browser, so there is no sign-up, no download and no data sent to a server.</p>
     <h2>FEATURED TOOLS</h2>
     <div class="pop-list">
+    <a href="/image-resizer/" title="Image Resizer - Resize and crop images to exact pixels, including social media sizes">Image Resizer</a>
     <a href="/loan-calculator/" title="Loan Calculator - Free Monthly Payment Estimator">Loan calculator</a><a href="/bmi-calculator/" title="BMI Calculator - Body Mass Index Calculator">BMI calculator</a><a href="/tip-calculator/" title="Tip Calculator - Free Tip &amp; Bill Split Calculator">Tip calculator</a><a href="/crc-calculator/" title="CRC Calculator - CRC-8, 16, 32, 64 Checksum Generator">CRC calculator</a><a href="/json-viewer/" title="JSON Viewer &amp; Formatter - Format, Validate &amp; Explore JSON Online">JSON viewer &amp; formatter</a><a href="/percentage-calculator/" title="Percentage Calculator">Percentage calculator</a><a href="/unit-converter/" title="Unit Converter - Length, Weight, Temperature & More">Unit converter</a><a href="/qr-code-generator/" title="QR Code Generator - Free Online QR Creator">QR code generator</a><a href="/password-generator/" title="Password Generator - Strong Random Password Creator">Password generator</a><a href="/word-counter/" title="Word Counter - Free Character & Word Count Tool">Word counter</a><a href="/timezone-converter/" title="Time Zone Converter - See Time Around the World">Time Zone Converter</a>
     </div>
   </div>
@@ -389,17 +440,17 @@ html.tree-ready main>.secondary>.container::before{left:0;right:0}
 
 <section class="narrative">
   <h2>Why use browser-based tools instead of installed software?</h2>
-  <p>Every utility on ToolsBase runs directly in your browser, so there is nothing to download, install or update. You can estimate a loan payment, convert a file or generate a QR code on a work computer, a shared laptop or a phone without administrator rights, and the interface stays consistent across devices.</p>
+  <p>Every utility on ToolsBase runs directly in your browser, so there is nothing to download, install or update. You can estimate a loan payment, convert a file, resize a photo for Instagram or generate a QR code on a work computer, a shared laptop or a phone without administrator rights. Your images are processed locally with the Canvas API rather than uploaded, and the interface stays consistent across devices.</p>
   <h2>How is my data handled?</h2>
   <p>Your text and files are processed locally in the browser whenever possible. There is no account to create and no requirement to upload your input to a server before you can use a calculator, converter or generator. A few tools fetch a library or a flag icon from a public CDN, which is described in the privacy policy.</p>
   <h2>What kinds of tools can I find here?</h2>
-  <p>The 25 utilities are grouped into five sections so you can find the right one quickly. Each group collects tools that solve related problems, and every tool opens immediately with no setup. The list below shows the five groups and a representative example from each.</p>
+  <p>The 33 utilities are grouped into five sections so you can find the right one quickly. Each group collects tools that solve related problems, and every tool opens immediately with no setup. The creative section is the largest and includes our most-used feature: an <a href="/image-resizer/" title="Resize photos to exact pixels with social media presets">image resizer</a> with one-click sizes for X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest. The list below shows the five groups and a representative example from each.</p>
   <ul>
-    <li>Calculators — estimate loan repayments, check BMI, split a bill or work out percentages.</li>
-    <li>Converters — change units, time zones and data formats such as JSON, CSV and YAML.</li>
-    <li>Creative — generate QR codes and passwords, pick colors or draw a random name.</li>
-    <li>Text — count words, compare documents, sort lines and convert between HTML and Markdown.</li>
-    <li>Developer — inspect JSON, test regular expressions, compute hashes and checksums.</li>
+    <li>Calculators — estimate loan repayments in 12 currencies, check BMI, split a bill or work out percentages.</li>
+    <li>Converters — change units, time zones, number bases from binary to base 62, and data formats such as JSON, CSV and YAML.</li>
+    <li>Creative — <a href="/image-resizer/" title="Image resizer with social media size presets">resize a photo to exact pixels or a ready-made social media size</a>, <a href="/image-compressor/" title="Compress an image to a target KB">shrink an image to a target KB</a>, <a href="/ico-maker/" title="Create an ICO icon or favicon">create an ICO icon or favicon</a>, pick a colour, generate a QR code or <a href="/random-picker/" title="Spin a wheel to pick a name at random">spin a wheel to draw a random name</a>.</li>
+    <li>Text — count words, compare documents character by character, sort lines and convert between HTML and Markdown.</li>
+    <li>Developer — inspect JSON as a tree, test regular expressions, compute <a href="/file-hash/" title="SHA, MD5, RIPEMD and ED2K file hashes">SHA/MD5/ED2K file hashes</a> and <a href="/crc-calculator/" title="CRC-8/16/32/64 including Modbus and CCITT">CRC-8/16/32/64 checksums (Modbus, CCITT)</a>.</li>
   </ul>
 </section>
 
@@ -407,25 +458,111 @@ html.tree-ready main>.secondary>.container::before{left:0;right:0}
   <h2>COMMON USE CASES</h2>
   <div class="use-grid">
     <div class="use-card"><h3>Study &amp; personal finance</h3><p>Check your BMI, split a bill, work out percentages or estimate loan payments — no spreadsheet required.</p></div>
+    <div class="use-card"><h3>Social media &amp; content</h3><p>Resize a photo to the exact pixel size for an avatar, banner or post — with one-click presets for X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest, then compress it to the required KB.</p></div>
     <div class="use-card"><h3>Daily development</h3><p>Debug regular expressions, encode Base64, compare snippets, convert naming conventions or turn HTML into Markdown.</p></div>
     <div class="use-card"><h3>Work &amp; everyday tasks</h3><p>Convert meeting time zones, generate a QR code, create a strong password, count words or run a countdown.</p></div>
   </div>
 </div></section>
 
 <section class="secondary faq"><div class="container">
-  <h2>What do people ask about ToolsBase?</h2>
-  <details><summary>Are these tools really free?</summary><p>Yes. All <span id="faqToolCount">25</span> tools are free — no sign-up, no paywall.</p></details>
-  <details><summary>Do I need to create an account?</summary><p>No. Every tool works immediately — no registration, no login, no usage limits. A few tools cap how much data you can process at once (for example, 100 MB per file in the hash calculator) to keep your browser responsive — but there is no account or daily quota.</p></details>
-  <details><summary>Is my input uploaded to a server?</summary><p>No. Your text and files stay in your browser — we never upload them. A few tools load scripts or images from public CDNs (jsDelivr, flagcdn), and this site uses Cloudflare for delivery and anonymous analytics. See our <a href="/privacy" title="Privacy Policy for ToolsBase">Privacy Policy</a> for details.</p></details>
-  <details><summary>Can I use the tools offline?</summary><p>Most tools work after the page has loaded. However, a few tools fetch libraries from a CDN, so full offline use is not guaranteed.</p></details>
-  <details><summary>How can I request a new tool?</summary><p>Email <a href="mailto:hello@toolsbase.uk" title="Email ToolsBase at hello@toolsbase.uk">hello@toolsbase.uk</a> — we add tools based on user requests.</p></details>
+  <h2>Frequently asked questions</h2>
+  <div class="faq-list">
+  <div class="faq-item">
+    <h3 class="faq-q">Are these tools really free?</h3>
+    <p class="faq-a">Yes. All <span id="faqToolCount">33</span> tools are completely free to use — no sign-up, no paywall, no hidden charges. There is no trial period and no premium tier.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">Do I need to create an account?</h3>
+    <p class="faq-a">No. Every tool works immediately — no registration, no login, no usage limits. A few tools cap how much data you can process at once (for example, 100 MB per file in the hash calculator) to keep your browser responsive — but there is no account or daily quota.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">Is my input uploaded to a server?</h3>
+    <p class="faq-a">No. Your text and files stay in your browser — we never upload them. Every calculation, conversion and image edit runs locally with the browser's own APIs. A few tools load scripts or images from public CDNs (jsDelivr, flagcdn), and this site uses Cloudflare for delivery and anonymous analytics. See our <a href="/privacy" title="Privacy Policy for ToolsBase">Privacy Policy</a> for details.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">Can I use the tools offline?</h3>
+    <p class="faq-a">Most tools work after the page has loaded, because the processing happens in your browser. However, a few tools fetch libraries or flags from a CDN on first use, so full offline use is not guaranteed.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">What kinds of tools can I find on ToolsBase?</h3>
+    <p class="faq-a">We group <span class="faqToolCountInline">33</span> tools into five categories: calculators (loan, BMI, tip, percentage, age, CRC, file hash), converters (units, time zones, number bases), creative tools (<a href="/image-resizer/" title="Resize and crop images to exact pixels">image resizer</a>, <a href="/image-compressor/" title="Compress images to a target size">image compressor</a>, <a href="/ico-maker/" title="Create ICO icons and favicons">ICO maker</a>, colour picker, QR code and password generators), text tools (word counter, UUID, countdown) and developer tools (JSON, regex, Base64, text diff).</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">How do I calculate loan repayments or a monthly payment?</h3>
+    <p class="faq-a">Use the <a href="/loan-calculator/" title="Calculate loan repayments online">Loan calculator</a>: enter the principal, interest rate and term, and it applies the standard amortisation formula to show your monthly payment and total interest. It supports 12 currencies, so you can model a mortgage or car loan in GBP, USD, EUR and more. The <a href="/percentage-calculator/" title="Percentage calculator">Percentage calculator</a> and <a href="/tip-calculator/" title="Tip calculator">Tip calculator</a> cover quick everyday maths.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">How do I check my BMI or work out a tip?</h3>
+    <p class="faq-a">The <a href="/bmi-calculator/" title="BMI calculator">BMI calculator</a> computes body mass index from your height and weight and shows the standard category. The <a href="/tip-calculator/" title="Tip calculator">Tip calculator</a> splits a bill and works out the tip per person — useful when travelling, with no app to install.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">What is a CRC calculator and how do I check a file hash?</h3>
+    <p class="faq-a">The <a href="/crc-calculator/" title="CRC calculator">CRC calculator</a> computes CRC-8, CRC-16, CRC-32 and CRC-64 checksums, including industrial variants such as Modbus, CCITT and X25, with byte-order control. The <a href="/file-hash/" title="Hash calculator">Hash calculator</a> generates SHA-1/256/384/512, MD5, RIPEMD-160, ED2K and CRC-32 hashes for files or text — batch a whole folder and verify a download locally without uploading anything.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">How do I convert units, time zones or number bases?</h3>
+    <p class="faq-a">Use the <a href="/unit-converter/" title="Convert units online">Unit converter</a> for length, weight, temperature and more, the <a href="/timezone-converter/" title="Convert time zones">Time Zone Converter</a> to compare times across 30 cities, and the <a href="/number-base/" title="Number base converter">Number base converter</a> to switch between binary, decimal, octal, hexadecimal — or any base from 2 to 62.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">How do I resize a photo to an exact size like 512×512?</h3>
+    <p class="faq-a">Use the <a href="/image-resizer/" title="Free online image resizer">Image Resizer</a>. Enter an exact width and height or pick a preset such as 512×512, choose how the image should fit (fill, crop or stretch), then download. It also has one-click sizes for social media — X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest — with file-size limits shown for each.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">How can I make an image file smaller?</h3>
+    <p class="faq-a">Open the <a href="/image-compressor/" title="Compress a JPG, PNG or WebP image online">Image Compressor</a>, set a target size in KB and compress locally in your browser. For a full-resolution image that needs resizing first, use the <a href="/image-resizer/" title="Resize an image online">Image Resizer</a>, then compress the result.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">How do I make a favicon or .ico file?</h3>
+    <p class="faq-a">Open the <a href="/ico-maker/" title="Create ICO icons and favicons">ICO Maker</a>. Upload an image, crop it to a square, choose a transparent or solid background, pick the sizes you need (16 to 256 px) and download one .ico file. A PNG favicon is available too — everything runs locally in your browser.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">What image sizes do I need for social media posts?</h3>
+    <p class="faq-a">The <a href="/image-resizer/" title="Social media image size presets">Image Resizer</a> has one-click presets for X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest — profile photos, banners and posts. Each preset fills in the exact pixel size, a sensible fit mode and the platform's file-size limit, so you never have to look them up again.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">How do I pick a colour or generate a QR code?</h3>
+    <p class="faq-a">The <a href="/color-picker/" title="HEX, RGB and HSL colour picker">Color picker</a> converts between HEX, RGB and HSL and explores colour harmonies. The <a href="/qr-code-generator/" title="Generate a QR code">QR code generator</a> turns text or a URL into a scannable QR image, the <a href="/password-generator/" title="Generate a strong password">Password generator</a> creates strong random passwords, and the <a href="/random-picker/" title="Pick a name with a spinning wheel">Random picker</a> draws a name with a spinning wheel — all locally.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">How do I count words or generate a UUID?</h3>
+    <p class="faq-a">The <a href="/word-counter/" title="Count words and characters online">Word counter</a> counts words, characters, sentences and paragraphs as you type. The <a href="/uuid-generator/" title="Generate a UUID">UUID generator</a> creates unique identifiers, and the <a href="/countdown-timer/" title="Countdown timer">Countdown timer</a> counts down to a date or event.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">How do I format, view or convert JSON?</h3>
+    <p class="faq-a">Paste data into the <a href="/json-viewer/" title="JSON viewer and formatter">JSON Viewer & Formatter</a> to pretty-print, validate and explore it. The <a href="/json-csv-yaml/" title="Convert JSON to CSV or YAML">JSON ↔ CSV ↔ YAML</a> tool converts between three common data formats without a server round-trip.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">How do I test a regular expression?</h3>
+    <p class="faq-a">Use the <a href="/regex-tester/" title="Test regular expressions online">Regex tester</a> to write and test a pattern against sample text with live matches. The <a href="/base64-converter/" title="Base64 encoder and decoder">Base64 encoder / decoder</a> handles Base64 strings, and the <a href="/formats-converter/" title="Convert file formats">Formats converter</a> covers other common conversions.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">How do I convert text between HTML and Markdown?</h3>
+    <p class="faq-a">The <a href="/html-markdown-converter/" title="HTML to Markdown converter">HTML ↔ Markdown</a> tool converts rich text both ways in your browser. The <a href="/text-diff/" title="Compare two texts">Text diff</a> highlights differences between two blocks of text, and the <a href="/line-sorter/" title="Sort lines online">Line sorter</a> alphabetises or reverses lines.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">Can these tools be used on mobile?</h3>
+    <p class="faq-a">Yes. Every tool is built with a responsive layout and works on phones and tablets as well as desktop, in any modern browser (Chrome, Safari, Firefox, Edge). No app or download is needed.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">Are the tools accurate?</h3>
+    <p class="faq-a">The calculators use standard published formulas — for example, the loan calculator uses the amortisation formula and the CRC tool implements the CRC-8/16/32/64 polynomials. Because everything runs locally, you can verify the inputs yourself. If you spot an error, please <a href="mailto:hello@toolsbase.uk" title="Report a calculation error">let us know</a>.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">Why use browser-based tools instead of installing software?</h3>
+    <p class="faq-a">Browser tools need no installation, work on any operating system and keep your data on your device. Because processing happens locally with JavaScript and the Canvas API, there is no upload, no server-side logging and no waiting — just open the page and start.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-q">How can I request a new tool or report a bug?</h3>
+    <p class="faq-a">Email <a href="mailto:hello@toolsbase.uk" title="Email ToolsBase at hello@toolsbase.uk">hello@toolsbase.uk</a> — we add tools and fix issues based on user requests.</p>
+  </div>
+</div>
 </div></section>
 </main>
 
 <footer>
   <div class="container">
     <div class="foot-links">
-      <a href="/" title="All 25 free online tools on ToolsBase">Tools</a>
+      <a href="/" title="All 33 free online tools on ToolsBase">Tools</a>
       <a href="/about" title="About ToolsBase and our methodology">About</a>
       <a href="/about#contact" title="Contact ToolsBase">Contact</a>
       <a href="/privacy" title="Privacy Policy for ToolsBase">Privacy</a>
@@ -443,6 +580,8 @@ html.tree-ready main>.secondary>.container::before{left:0;right:0}
   if(s)s.placeholder='Search '+n+' tools — try loan, regex, QR';
   var f=document.getElementById('faqToolCount');
   if(f)f.textContent=n;
+  var inline=document.querySelectorAll('.faqToolCountInline');
+  for(var i=0;i<inline.length;i++)inline[i].textContent=n;
 })();
 </script>
 <script>

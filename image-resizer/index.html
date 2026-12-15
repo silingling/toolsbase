@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Image Resizer - Resize Photos to Exact Pixels | ToolsBase</title>
+  <meta name="description" content="Free image resizer with one-click presets for X, Instagram, Facebook and more. Crop, fit or stretch JPG, PNG and WebP locally — no upload, no watermark.">
+  <meta name="keywords" content="image resizer, resize image, resize photo online, free image resizer, photo resizer, 512x512, 512×512, avatar maker, profile picture maker, crop image, crop photo online, image size changer, change image dimensions, exact pixels, no watermark, social media image size, social media presets, Instagram profile picture, Facebook cover photo size, LinkedIn banner size, X Twitter header size, YouTube thumbnail size, TikTok video size, Pinterest pin size, JPG PNG WebP">
+  <link rel="canonical" href="https://toolsbase.uk/image-resizer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+  <meta property="og:title" content="Free Image Resizer - Resize Photos to Exact Pixels | ToolsBase">
+  <meta property="og:description" content="Free image resizer with one-click social media presets — exact sizes and file limits for X, Instagram, Facebook, LinkedIn, YouTube, TikTok & Pinterest. No upload, no watermark.">
+  <meta property="og:url" content="https://toolsbase.uk/image-resizer/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free Image Resizer - Resize Photos to Exact Pixels | ToolsBase">
+  <meta name="twitter:description" content="Resize photos to exact pixels online for free. One-click social media presets set the right size and file limit for X, Instagram, Facebook and more — all local in your browser.">
+  <meta name="twitter:image" content="https://toolsbase.uk/assets/og-image.png">
+  <style>
+  @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+  :root{--ink:#171717;--body:#171717;--muted:#3D4852;--faint:#6B7785;--accent:#0E7C7B;--accent-dark:#0A5F5E;--bg:#F5F7F9;--surface:#FFFFFF;--line:#D8E0E8;--line-soft:#E8EDF2;--chip:#E7F2F1;--radius:8px;--mono:ui-monospace,'SF Mono',Consolas,monospace}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+  h1,h2,h3,h4{font-weight:600}
+  body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,#1D5B8C 55%,var(--accent) 100%);z-index:200}
+  .container{max-width:1140px;margin:0 auto;padding:0 32px}
+  nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:100}
+  nav .container{display:flex;align-items:center;gap:14px}
+  .nav-brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-.2px}
+  .nav-brand:hover{color:var(--ink);text-decoration:none}
+  .logo{width:26px;height:26px;border-radius:6px;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .nav-links{display:flex;gap:24px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{font-size:15px;font-weight:500;color:var(--muted)}
+  .nav-links a:hover{color:var(--accent)}
+  .hero-compact{padding:26px 0 16px;text-align:left}
+  .hero-compact h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.6px;line-height:1.25;margin:0}
+  .hero-compact .hero-desc{font-size:14px;font-weight:400;color:#333;margin-top:8px;line-height:1.6;max-width:760px}
+  .hero-compact .hero-spotlight{display:inline-flex;align-items:center;gap:7px;margin-top:11px;padding:7px 13px;background:var(--chip);border:1px solid #CDE5E2;border-radius:999px;font-size:12.5px;color:var(--accent-dark);font-weight:600;line-height:1.4}
+  .hero-compact .hero-spotlight svg{width:15px;height:15px;flex:none}
+  main{flex:1 0 auto;padding:6px 0 34px}
+  .tool-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px;max-width:760px}
+  footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface);margin-top:auto}
+  footer .foot-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px}
+  footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+  @media(max-width:640px){.container{padding:0 20px}.hero-compact h1{font-size:24px}.tool-card{padding:18px}}
+
+  /* tree nav */
+  aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+  aside.tree-nav::-webkit-scrollbar{width:6px}
+  aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+  aside.tree-nav .tn-brand{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3;background:#FFFFFF}
+  aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+  aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+  aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+  body.has-tree nav .nav-brand{display:none}
+  aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+  aside.tree-nav details{border:none;margin:0}
+  aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+  aside.tree-nav summary::-webkit-details-marker{display:none}
+  aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+  aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+  aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+  aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+  aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+  body.has-tree{padding-left:230px}
+  @media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+
+  /* tool styles */
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:14px;font-weight:600;color:#171717;margin-bottom:6px}
+  .hint{font-size:11.5px;color:var(--faint);margin-top:4px;line-height:1.45}
+  .hint.warn{color:#C0392B;font-weight:600}
+  .drop{border:1.5px dashed var(--accent);border-radius:8px;background:var(--chip);padding:22px;text-align:center;cursor:pointer;transition:.15s}
+  .drop:hover,.drop.drag{background:#D8EFEB}
+  .drop .dh{font-size:14px;font-weight:600;color:var(--accent-dark)}
+  .drop .ds{font-size:12px;color:var(--muted);margin-top:4px}
+  input[type=file]{display:none}
+  .presets{display:flex;gap:6px;flex-wrap:wrap}
+  .preset{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 11px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+  .preset:hover{border-color:var(--accent);color:var(--accent)}
+  .preset.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  /* social media size shortcuts */
+  .social-box{margin-top:12px;border:1px solid var(--line-soft);background:var(--bg);border-radius:6px;padding:12px}
+  .social-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+  .social-top b{font-size:13px;color:var(--ink)}
+  .social-top span{font-size:11.5px;color:var(--faint)}
+  .social-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+  .social-tabs button{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 9px;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .social-tabs button svg{width:14px;height:14px;flex:none;display:block}
+  .social-tabs button:hover{border-color:var(--accent);color:var(--accent)}
+  .social-tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .social-tabs button.active svg{fill:#fff}
+  .social-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px}
+  .social-item{border:1px solid var(--line);background:#fff;border-radius:6px;padding:9px 11px;text-align:left;cursor:pointer;font-family:inherit;line-height:1.3}
+  .social-item:hover{border-color:var(--accent);background:var(--chip)}
+  .social-item.active{border-color:var(--accent);background:var(--accent);color:#fff}
+  .social-item .si-name{display:block;font-size:12.5px;font-weight:600}
+  .social-item .si-dim{display:block;font-size:11.5px;color:var(--faint);margin-top:3px}
+  .social-item.active .si-dim{color:#D6EFEE}
+  .social-item .si-mode{display:block;font-size:10.5px;color:var(--accent-dark);margin-top:3px;font-weight:600}
+  .social-item.active .si-mode{color:#fff}
+  .social-item .si-mb{display:inline-block;font-size:10px;font-weight:700;margin-top:4px;padding:1px 6px;border-radius:999px;background:#EDF4F2;color:var(--accent-dark);border:1px solid #CFE3DF;white-space:nowrap}
+  .social-item.active .si-mb{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.45);color:#fff}
+  .social-item .si-mb.none{background:#F4F5F6;color:#8A949E;border-color:#E2E6EA}
+  .social-item.active .si-mb.none{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
+  .social-note{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:10px;min-height:17px}
+  .social-note b{color:var(--accent-dark)}
+  .size-check{display:none;margin-top:8px;font-size:12px;line-height:1.5;padding:8px 11px;border-radius:6px;font-weight:600}
+  .size-check.show{display:block}
+  .size-check.ok{background:#EDF7F1;color:#1B6E4A;border:1px solid #BFE3CE}
+  .size-check.over{background:#FDF1E8;color:#9A5B15;border:1px solid #F2D3B3}
+  .size-check.na{background:var(--bg);color:var(--muted);border:1px solid var(--line-soft)}
+  .size-check b{font-family:var(--mono)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  input[type=number],select{width:100%;border:1px solid var(--line);border-radius:6px;padding:9px 11px;font-size:14px;color:#171717;background:#fff;font-family:inherit}
+  input[type=number]:focus,select:focus{outline:none;border-color:var(--accent)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;width:100%}
+  .seg button{flex:1;border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;padding:8px 6px;cursor:pointer}
+  .seg button:hover{background:var(--chip);color:var(--accent)}
+  .seg button.active{background:var(--accent);color:#fff}
+  /* flat resize mode: Fit / Fill / Custom (green) vs Stretch (amber = distorts) */
+  .mode-seg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;line-height:1.25}
+  .mode-seg button small{font-size:10.5px;font-weight:500;opacity:.72}
+  .mode-seg button[data-fit="stretch"].active{background:#D97706;border-color:#D97706}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+  .btn{padding:9px 20px;border:1.5px solid var(--accent);border-radius:7px;font-size:13.5px;font-weight:600;background:transparent;color:var(--accent);cursor:pointer}
+  .btn:hover{background:var(--accent);color:#fff}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .err{color:#B23A2B;font-size:13px;min-height:18px;margin:2px 0}
+  .src-pre{display:none;margin-top:12px;border:1px solid var(--line);border-radius:7px;padding:10px;background:#fff}
+  .src-pre.show{display:block}
+  .src-pre img{display:block;max-width:100%;max-height:220px;margin:0 auto;border-radius:4px}
+  .src-meta{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);padding-top:8px}
+  .src-meta b{color:#171717;font-family:var(--mono);font-weight:600}
+  .out{display:none;border-top:1px solid var(--line-soft);padding-top:16px;margin-top:6px}
+  .out.show{display:block}
+  .preview-wrap{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(max-width:560px){.preview-wrap{grid-template-columns:1fr}}
+  .pv-box{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fff}
+  .pv-box .pv-t{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--faint);padding:8px 11px;border-bottom:1px solid var(--line-soft)}
+  .pv-canvas-host{min-height:150px;display:flex;align-items:center;justify-content:center;padding:12px;background:repeating-conic-gradient(#EDF1F3 0% 25%,#FFFFFF 0% 50%) 50%/16px 16px}
+  .pv-canvas-host canvas,.pv-canvas-host img{max-width:100%;max-height:260px;display:block}
+  .stat{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 12px;border-top:1px solid var(--line-soft);color:var(--muted)}
+  .stat b{color:#171717;font-family:var(--mono);font-weight:600}
+  .crop-stage{display:none;margin-top:10px;border:1px solid var(--line);border-radius:7px;padding:10px;background:var(--bg)}
+  .crop-stage.show{display:block}
+  .crop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .crop-tag{font-size:11px;font-weight:700;letter-spacing:.3px;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--accent-dark)}
+  .crop-tag.free{background:#FBF0E2;color:#96690B}
+  .crop-ratio{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+  .crop-wrap{position:relative;display:inline-block;max-width:100%;line-height:0;user-select:none;-webkit-user-select:none;touch-action:none;overflow:hidden}
+  .crop-wrap img{display:block;max-width:100%;max-height:320px;-webkit-user-drag:none;user-select:none;pointer-events:none}
+  .crop-box{position:absolute;border:2px solid var(--accent);background:rgba(14,124,123,.12);cursor:move;box-shadow:0 0 0 9999px rgba(10,20,30,.28)}
+  .crop-box:focus{outline:2px solid #fff;outline-offset:-4px;border-color:#fff}
+  .crop-box .hs{position:absolute;width:12px;height:12px;background:#fff;border:1.5px solid var(--accent);border-radius:2px;right:-1px;bottom:-1px;cursor:nwse-resize}
+  .crop-tip{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .learn-more{width:100%;max-width:760px;margin:18px 0 32px;text-align:left}
+  .learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+  .learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+  .learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+  .learn-more ul{margin:8px 0 14px;padding-left:22px;color:#3D4852;font-size:14px;line-height:1.7}
+  .learn-more li{margin:0 0 6px;font-size:14px}
+  .related{margin:-44px 0 32px}
+  .related .container>* {max-width:760px}
+  .related h2{font-size:18px;font-weight:600;color:#1F2A33;margin:0 0 12px}
+  .related p{font-size:15px;color:var(--muted);margin:0 0 14px}
+  .related-links{display:flex;gap:10px;flex-wrap:wrap}
+  .related-links a{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--accent-dark);text-decoration:none}
+  .related-links a:hover{background:var(--chip)}
+  </style>
+  <script type="application/ld+json">
+  {
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "publisher":{"@type":"Organization","@id":"https://toolsbase.uk/#organization","name":"ToolsBase","url":"https://toolsbase.uk/"},
+  "name":"Free Image Resizer",
+  "url":"https://toolsbase.uk/image-resizer/",
+  "description":"Free online tool to resize and crop photos to exact pixel dimensions. One-click social media presets set the correct size and file-size limit for X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest. Also offers 512×512 avatars, 200×200, 1080×1080 and custom sizes with Fit, Fill, Custom and Stretch modes. All processing runs locally in the browser.",
+  "applicationCategory":"MultimediaApplication",
+  "applicationSubCategory":"Image resizer and cropper",
+  "operatingSystem":"All",
+  "browserRequirements":"Requires JavaScript and the Canvas API. Works in Chrome, Firefox, Safari and Edge.",
+  "featureList":["One-click social media presets for X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest — exact pixel size, fit mode and file-size limit filled in","Live file-size check against the selected platform's MB limit after resizing","Resize to exact pixels (1–8000 px)","512×512, 200×200, 1080×1080 and other presets","Fit, Fill, Custom crop and Stretch modes","Draggable crop box with arrow-key pixel nudging","Output as PNG, JPEG or WebP","Transparent background support","Runs locally — no upload, no watermark, no sign-up"],
+  "offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"BreadcrumbList",
+    "itemListElement":[
+      {"@type":"ListItem","position":1,"name":"ToolsBase","item":"https://toolsbase.uk/"},
+      {"@type":"ListItem","position":2,"name":"Image Resizer","item":"https://toolsbase.uk/image-resizer/"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"What does the Image Resizer do?","acceptedAnswer":{"@type":"Answer","text":"It changes an image to an exact pixel size such as 512×512, 200×200 or any width and height you enter. Choose Fit to keep the whole image with padding, Fill to crop to the exact size, Custom to drag the crop box yourself, or Stretch to force the exact dimensions. It also has one-click social media presets for seven platforms."}},
+      {"@type":"Question","name":"What makes this image resizer different for social media?","acceptedAnswer":{"@type":"Answer","text":"Most resizers only change pixels and leave you to look up what each platform wants. This tool has one-click social media presets: pick X, Instagram, Facebook, LinkedIn, YouTube, TikTok or Pinterest and a use such as profile photo, banner or post, and it fills in the exact pixel size, the best fit mode and the platform's file-size limit. After resizing it checks your real output size against that limit so you know it is ready to upload. Figures are labelled Official or Common so you know what is officially published. Everything runs locally with no upload or watermark."}},
+      {"@type":"Question","name":"How do I make a 512×512 avatar?","acceptedAnswer":{"@type":"Answer","text":"Choose the 512×512 preset. Fill crops the image to a centred square automatically; if the subject is off-centre choose Custom and drag the crop box over the part you want to keep — the box stays square so the result is never stretched — then download the PNG or JPEG."}},
+      {"@type":"Question","name":"How do I keep a specific part of the image when cropping?","acceptedAnswer":{"@type":"Answer","text":"Choose Custom mode. A draggable crop box appears over your image; move or resize it to pick the region and the box stays locked to the target ratio (e.g. 512×512 is square, 1024×768 is 4:3), so nothing is stretched. For a quick centred crop without placing a box, use Fill instead."}},
+      {"@type":"Question","name":"How can I position the crop box pixel by pixel?","acceptedAnswer":{"@type":"Answer","text":"Click the crop box to focus it, then press the arrow keys to nudge it one pixel at a time, Shift+arrow for 10-pixel steps, or Alt+arrow for fine moves. You can also hold Alt while dragging to move the box slowly for exact placement. Press Reset box to centre it again."}},
+      {"@type":"Question","name":"Is my image uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. All resizing and cropping happens locally in your browser with the Canvas API. Your image never leaves the device and ToolsBase keeps no copy."}},
+      {"@type":"Question","name":"What is the difference between Fit, Fill, Custom and Stretch?","acceptedAnswer":{"@type":"Answer","text":"Fit scales the whole image inside the target and pads the rest with your chosen colour or transparency — nothing is cropped or distorted. Fill scales to cover the target and centre-crops the overflow — exact size, no distortion. Custom lets you drag a crop box to decide what stays; the box locks to the target ratio. Stretch forces the image to the exact width and height and can distort it."}},
+      {"@type":"Question","name":"What is the difference between Fill and Custom?","acceptedAnswer":{"@type":"Answer","text":"Both give an exact-size image with no distortion and the target ratio locked. Fill crops automatically from the centre and shows no crop box — fastest when the subject is centred. Custom shows a draggable crop box so you choose which part of the image to keep — use it when the subject is off-centre."}},
+      {"@type":"Question","name":"Can I output a transparent PNG?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select PNG as the format and Transparent as the fill colour. This is useful for logos and icons. JPEG does not support transparency, so it is filled with white."}},
+      {"@type":"Question","name":"What is the difference between Fill and Stretch?","acceptedAnswer":{"@type":"Answer","text":"Fill keeps the image's proportions: it centre-crops the overflow and scales the remaining area to the exact target size, so nothing looks squashed but the edges are cut. Stretch keeps every pixel but forces the image to the exact width and height regardless of its original ratio, so shapes can look distorted. Use Fill for avatars and product photos; use Stretch only when a small distortion is acceptable."}},
+      {"@type":"Question","name":"How do I resize a photo without losing quality?","acceptedAnswer":{"@type":"Answer","text":"Choose Fit, Fill or Custom rather than Stretch — those modes never distort the image. Keep the crop box over the sharpest part of the photo, avoid enlarging a small source, and export as PNG or high-quality JPEG. All processing happens in your browser, so there is no upload or recompression by a server."}},
+      {"@type":"Question","name":"Can I resize an image to a specific size such as 200×200 or 1080×1080?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click one of the presets (512×512, 200×200, 1080×1080, 1024×768 or 1280×720) or type any width and height from 1 to 8000 pixels. The output is exactly that many pixels, which matters when a platform rejects a file that is off by even one pixel."}},
+      {"@type":"Question","name":"How do I make the resized image file smaller?","acceptedAnswer":{"@type":"Answer","text":"Switch the output format to JPEG or WebP, which compress far better than PNG for photos. If you need to hit a precise file size in KB, use the companion Image Compressor tool after resizing — it lets you set a target size and compresses entirely in the browser."}},
+      {"@type":"Question","name":"What image size do I need for X, Instagram, Facebook, LinkedIn, YouTube, TikTok or Pinterest?","acceptedAnswer":{"@type":"Answer","text":"Use the Social media presets in the tool — pick one of the seven platforms and a use (profile photo, banner or post) and the exact pixel size plus the best fit mode are filled in for you. Official figures include X profile 400×400 and header 1500×500; Instagram feed up to 1080 px wide; Facebook profile 320×320 and cover 851×315; LinkedIn profile 400×400 and background 1584×396; YouTube banner 2560×1440 and thumbnail 1280×720; Pinterest Pin 1000×1500. Platforms that publish no fixed number, such as TikTok, are labelled Common rather than Official."}},
+      {"@type":"Question","name":"Do social platforms limit image file size as well as dimensions?","acceptedAnswer":{"@type":"Answer","text":"Yes — most platforms set a separate file-size ceiling in MB, and a correctly sized image can still be rejected for being too heavy. Officially published limits include X profile photos 2 MB, X photo posts 5 MB, LinkedIn profile and background photos 8 MB, YouTube channel banners 6 MB and thumbnails 2 MB, and Pinterest Pins 10 MB. Values that are widely cited but not officially published, such as Instagram's 30 MB ceiling, are marked Common. After resizing, this tool reports your actual output size and flags whether it is within the selected platform's limit; if it is over, export as JPEG or WebP or use the companion Image Compressor to reach an exact KB target."}}
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <meta name="theme-color" content="#0E7C7B"></head>
+<body>
+  <nav><div class="container">
+    <a class="nav-brand" href="/" title="ToolsBase home"><img src="/assets/logo.svg" alt="ToolsBase" width="22" height="22"> ToolsBase</a>
+    <div class="nav-links">
+      <a href="/" title="All tools">Tools</a>
+      <a href="/about" title="About ToolsBase">About</a>
+      <a href="/about#contact" title="Contact">Contact</a>
+      <a href="/privacy" title="Privacy Policy">Privacy</a>
+      <a href="/terms" title="Terms of Service">Terms</a>
+    </div>
+  </div></nav>
+
+  <div class="hero-compact"><div class="container">
+    <h1>Free Image Resizer — Resize Photos to Exact Pixels</h1>
+    <p class="hero-desc">Resize and crop any image to exact pixel dimensions — 512×512 avatars, 200×200, 1080×1080, social media sizes for X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest, or a custom size. Fit, fill, crop or stretch JPG, PNG and WebP. Free, private, and runs entirely in your browser with no upload.</p>
+    <div class="hero-spotlight"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2zm7 12l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9L19 14z"/></svg><span>Building a social account? Pick your platform below — the exact size and file limit are filled in for you, no guessing.</span></div>
+  </div></div>
+
+  <main><div class="container">
+    <div class="tool-card">
+      <div class="field">
+        <label>Choose an image</label>
+        <div class="drop" id="drop"><div class="dh">Click to select or drag &amp; drop an image</div><div class="ds">JPG, PNG or WebP · processed entirely on your device</div></div>
+        <input type="file" id="file" accept="image/*">
+        <div class="err" id="err"></div>
+        <div class="src-pre" id="srcPre"><img id="srcPreviewImg" alt="source preview"><div class="src-meta"><span id="srcDim">—</span><span id="srcSize">—</span></div></div>
+      </div>
+
+      <div class="field">
+        <label>Target size</label>
+        <div class="presets" id="presets">
+          <button type="button" class="preset active" data-w="512" data-h="512">512 × 512</button>
+          <button type="button" class="preset" data-w="200" data-h="200">200 × 200</button>
+          <button type="button" class="preset" data-w="1080" data-h="1080">1080 × 1080</button>
+          <button type="button" class="preset" data-w="1024" data-h="768">1024 × 768</button>
+          <button type="button" class="preset" data-w="1280" data-h="720">1280 × 720</button>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div><label for="tw">Width (px)</label><input type="number" id="tw" value="512" min="1" max="8000"></div>
+          <div><label for="th">Height (px)</label><input type="number" id="th" value="512" min="1" max="8000"></div>
+        </div>
+        <div class="hint" id="targetHint">Exact output size — some platforms reject an image that is off by even one pixel.</div>
+
+        <div class="social-box" id="socialBox">
+          <div class="social-top"><b>Social media presets</b><span>Don't know the size? Pick a platform — size, fit mode &amp; file limit are filled in for you</span></div>
+          <div class="social-tabs" id="socialTabs">
+            <button type="button" data-p="x" class="active"><svg viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X / Twitter</button>
+            <button type="button" data-p="instagram"><svg viewBox="0 0 24 24" fill="#E1306C" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>Instagram</button>
+            <button type="button" data-p="facebook"><svg viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</button>
+            <button type="button" data-p="linkedin"><svg viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</button>
+            <button type="button" data-p="youtube"><svg viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</button>
+            <button type="button" data-p="tiktok"><svg viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</button>
+            <button type="button" data-p="pinterest"><svg viewBox="0 0 24 24" fill="#BD081C" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/></svg>Pinterest</button>
+          </div>
+          <div class="social-items" id="socialItems"></div>
+          <div class="social-note" id="socialNote"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>How should the image fit the target size?</label>
+        <div class="seg mode-seg" id="fitSeg">
+          <button type="button" data-fit="fit">Fit<small>keep all · add bars</small></button>
+          <button type="button" data-fit="fill" class="active">Fill<small>crop to exact size</small></button>
+          <button type="button" data-fit="custom">Custom<small>drag crop box</small></button>
+          <button type="button" data-fit="stretch">Stretch<small>may distort</small></button>
+        </div>
+        <div class="hint" id="fitHint">Fill scales the image to cover the target and crops the overflow from the centre — exact size, no distortion. Choose Custom to drag the crop box and decide what stays.</div>
+      </div>
+
+      <div class="field" id="fillField" style="display:none">
+        <label>Fill colour (Fit mode)</label>
+        <div class="row">
+          <select id="fillMode"><option value="white">White</option><option value="black">Black</option><option value="transparent">Transparent</option><option value="custom">Custom…</option></select>
+          <input type="color" id="fillColor" value="#ffffff" style="height:38px;padding:2px">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fmt">Output format</label>
+        <select id="fmt"><option value="image/png">PNG (supports transparency)</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select>
+        <div class="hint">JPEG has no alpha channel — transparent areas are filled with white automatically.</div>
+      </div>
+
+      <div class="crop-stage" id="cropStage">
+        <div class="crop-head">
+          <span class="crop-tag" id="cropTag">Auto · ratio locked</span>
+          <span class="crop-ratio" id="cropRatio">1 : 1</span>
+          <button type="button" class="btn" id="cropReset" style="padding:4px 12px;font-size:12px">Reset box</button>
+        </div>
+        <div class="crop-wrap" id="cropWrap"><img id="cropImg" alt="crop preview" draggable="false"><div class="crop-box" id="cropBox" tabindex="0" role="application" aria-label="Crop selection. Use arrow keys to nudge, Shift+arrows for bigger steps, Alt+arrows for one pixel."><div class="hs" id="cropHandle"></div></div></div>
+        <div class="crop-tip" id="cropTip">Drag to move · corner to resize. For fine control: click the box then use arrow keys (1px) or Shift+arrow (10px); hold Alt while dragging for slow movement.</div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="resizeBtn" disabled>Resize image</button>
+        <button type="button" class="btn" id="resetBtn">Reset</button>
+      </div>
+
+      <div class="out" id="out">
+        <div class="preview-wrap">
+          <div class="pv-box"><div class="pv-t">Result</div><div class="pv-canvas-host"><canvas id="outCanvas"></canvas></div><div class="stat"><span id="outDim">—</span><span id="outSize">—</span></div><div class="size-check" id="sizeCheck"></div></div>
+        </div>
+        <div class="actions" style="justify-content:flex-start;margin:16px 0 0">
+          <button type="button" class="btn primary" id="dlBtn">Download image</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="learn-more">
+      <h2>What does the Image Resizer do?</h2>
+      <p>It changes any JPG, PNG or WebP image to an exact pixel size, from 1×1 up to 8000×8000. Pick a preset or enter any width and height, choose how the photo should fit, then download the result as PNG, JPEG or WebP. It works as a photo resizer, an avatar maker, a square image cropper and an image size changer — all in one page. It also includes one-click <b>social media presets</b>: choose a platform and a use, and the correct pixel size, fit mode and file-size limit are filled in for you — the detail most other resizers leave you to look up yourself. The whole process happens in your browser using the Canvas API, so nothing is uploaded, no watermark is added and no account is needed.</p>
+
+      <h2>How do I make a 512×512 avatar?</h2>
+      <p>Choose the 512×512 preset. <b>Fill</b> crops the photo to a centred square automatically. If the subject is off-centre, pick <b>Custom</b>: a crop box appears over your photo — drag it over the part you want to keep and drag its corner to resize. The box is locked to the target ratio (square for 512×512, 4:3 for 1024×768), so the result is never stretched. Then press Resize image.</p>
+      <h3>Positioning the crop box precisely</h3>
+      <p>For fine adjustments, click the crop box once to focus it, then use the arrow keys to nudge it one pixel at a time. Hold <b>Shift + arrow</b> to move in 10-pixel steps, or <b>Alt + arrow</b> for single-pixel moves. You can also hold <b>Alt while dragging</b> the box to move it slowly for exact placement. Press <b>Reset box</b> to centre it again.</p>
+
+      <h2>Fit, Fill, Custom or Stretch?</h2>
+      <p>Four modes, one flat choice. Three of them keep the image's proportions intact; only Stretch distorts. Pick based on whether you can afford to cut edges or leave bars.</p>
+      <ul>
+        <li><b>Fit</b> keeps the entire image inside the target and fills the rest with your chosen colour or transparency. Nothing is cut, but there may be bars on the sides.</li>
+        <li><b>Fill</b> scales to cover the target and crops the overflow automatically from the centre. Exact size, no distortion, no box to adjust — the quickest way to a square or banner.</li>
+        <li><b>Custom</b> is Fill with a draggable crop box: you decide exactly which part is kept. The box stays in the target ratio. Click it and use the arrow keys (1px), Shift+arrow (10px) or Alt+drag for pixel-precise positioning.</li>
+        <li><b>Stretch</b> forces the whole image to the exact width and height, ignoring its aspect ratio. Shapes may look squashed — use only when a small distortion is acceptable.</li>
+      </ul>
+      <h3>Fill vs Stretch: the one thing to remember</h3>
+      <p>Both produce the exact pixel size you asked for, but they protect different things. <b>Fill</b> protects the shape: it centre-crops the edges and scales the rest, so circles stay round but the sides are cut. <b>Stretch</b> protects the content: every pixel survives, but the image is squeezed to fit, so circles become ovals. For avatars and product photos, use Fill. Only pick Stretch when a little distortion is genuinely fine.</p>
+
+      <h2>How do I resize a photo without losing quality?</h2>
+      <p>Choose <b>Fit</b>, <b>Fill</b> or <b>Custom</b> rather than Stretch — those modes never distort your photo. Keep the crop box over the sharpest part of the image, avoid enlarging a small source file, and export as PNG or high-quality JPEG. Because all processing runs locally in your browser, your image is never recompressed by a remote server.</p>
+
+      <h2>Can I resize to a specific size like 200×200 or 1080×1080?</h2>
+      <p>Yes. Click a preset — 512×512, 200×200, 1080×1080, 1024×768 or 1280×720 — or type any width and height between 1 and 8000 pixels. The output is exactly that many pixels, which matters when a platform rejects an image that is off by even one pixel. Need to shrink the file size in KB afterwards? Use our <a href="/image-compressor/" title="Compress an image to a target KB in your browser">Image Compressor</a> — resize here first, then compress there.</p>
+
+      <h2>Social media presets — never look up an image size again</h2>
+      <p>This is the feature most image resizers don't have. Building a social account means repeatedly asking the same questions: what size should a profile photo be? How wide is a banner? Why did my post get rejected? Each platform wants a different size and file limit, and looking them up every single time is exactly the annoying, easy-to-get-wrong step this tool removes.</p>
+      <p>Use the <b>Social media presets</b> above the fit modes: pick a platform — X, Instagram, Facebook, LinkedIn, YouTube, TikTok or Pinterest — then choose a use such as profile photo, banner or post. The exact pixel size, a sensible fit mode and the file-size limit are all filled in automatically, so you can resize with confidence in one click — no guessing, no tab-hunting. Each preset is labelled <b>Official</b> when the platform publishes that number, or <b>Common</b> when it is a widely used convention, and the note underneath explains the difference. The seven platforms below cover the profiles, banners and posts people most often need.</p>
+      <ul>
+        <li><b>X / Twitter</b> — profile photo 400 × 400 and header 1500 × 500 are the officially recommended sizes. Profile images must be under 2 MB.</li>
+        <li><b>Instagram</b> — photos are shared up to 1080 px wide, with supported ratios from 1.91:1 to 3:4 (1080 × 566 to 1080 × 1440). A 1080 × 1080 square or 1080 × 1350 portrait both work. The 320 × 320 profile picture and 1080 × 1920 story are common conventions.</li>
+        <li><b>Facebook</b> — the Page profile picture should be 320 × 320 and the cover 851 × 315 for fastest loading, both official figures. A 1080 × 1080 square post is safe; Meta recommends 4:5 (1080 × 1350) for more feed space.</li>
+        <li><b>LinkedIn</b> — the profile background is officially 1584 × 396 and profile photos start at 400 × 400. Link previews show at 1200 × 627 (1.91:1).</li>
+        <li><b>YouTube</b> — the channel banner should be at least 2560 × 1440 px, a custom video thumbnail 1280 × 720 px (16:9), and the channel photo 800 × 800 px — all official recommendations.</li>
+        <li><b>TikTok</b> — there is no banner image. The recommended full-screen canvas is 1080 × 1920 px (9:16); TikTok only sets a 20 × 20 px minimum for the circular profile photo, so 400 × 400 px is a sharp, widely used choice.</li>
+        <li><b>Pinterest</b> — the ideal Pin is a maximum 2:3 ratio, 1000 × 1500 px; 1000 × 1000 px square Pins are also accepted. Pinterest is included because it is a purely visual, image-first platform where correct Pin dimensions matter most.</li>
+      </ul>
+      <h3>Pixels are only half of it: file size limits</h3>
+      <p>Every platform also caps the <b>file size in MB</b>, and that limit is separate from the pixel dimensions — a perfectly sized 400 × 400 avatar can still be rejected if its file is too heavy. The preset buttons above show the size limit as a badge: e.g. X profile <b>≤2 MB</b>, LinkedIn photos <b>≤8 MB</b>, YouTube banner <b>≤6 MB</b> and thumbnail <b>≤2 MB</b>, Pinterest Pins <b>≤10 MB</b>. Figures marked Common are widely used ceilings rather than officially published ones; where a platform publishes no fixed limit, the badge says "no fixed MB".</p>
+      <p>After you press Resize image, the result panel checks the <b>actual exported file size</b> against that limit and tells you whether it is ready to upload. If it is over, switch the output format from PNG to JPEG or WebP (both compress photos far better), or resize here first and then use the <a href="/image-compressor/" title="Compress an image to a target file size in your browser">Image Compressor</a> to hit an exact KB target. Both steps run locally in your browser.</p>
+      <p>Platforms change their specs, so treat these as starting points and check the platform's help page if a size is critical. Everything here runs locally — no upload, no watermark.</p>
+
+      <h2>Is my image private?</h2>
+      <p>Yes. Resizing and cropping run locally in JavaScript. Your image is read from your device, processed in a canvas, and never sent to a server. ToolsBase keeps no copy and requires no account.</p>
+
+      <h2>Which format should I download?</h2>
+      <p>Use PNG for logos, icons and anything that needs a transparent background, JPEG for photos where a smaller file matters, and WebP for the best size-to-quality ratio. If a platform only accepts JPG or PNG, select that format here — transparency is filled with white for JPEG. To convert an existing file between JPG, PNG and WebP before resizing, try the <a href="/formats-converter/" title="Convert images between JPG, PNG and WebP">Formats Converter</a>. Need an exact file size in KB? Resize here, then use the <a href="/image-compressor/" title="Compress images to a target file size">Image Compressor</a>.</p>
+    </section>
+  </div></main>
+
+  <section class="related"><div class="container">
+    <h2>Related tools</h2>
+    <p>Looking for another tool? These free, browser-based utilities need no sign-up.</p>
+    <div class="related-links">
+      <a href="/image-compressor/" title="Compress a photo or image to an exact KB size, free and in-browser">Image Compressor</a>
+      <a href="/formats-converter/" title="Convert images between JPG, PNG and WebP formats online">Formats Converter</a>
+      <a href="/ico-maker/" title="ICO Maker - Create icons and favicons in your browser">ICO Maker</a>
+      <a href="/color-picker/" title="Pick HEX, RGB and HSL colours for image fills">Color Picker</a>
+<a href="/timestamp-converter/" title="Timestamp Converter - Convert Unix timestamps to dates and back">Timestamp Converter</a>      <a href="/aspect-ratio-calculator/" title="Aspect Ratio Calculator - Image &amp; Screen Ratio Calculator">Aspect ratio calculator</a>
+      <a href="/robots-txt-generator/" title="Robots.txt Generator - Free Online Creator">Robots.txt generator</a>
+      <a href="/utm-generator/" title="UTM Generator - Campaign Tracking URLs">UTM generator</a>
+      <a href="/jwt-decoder/" title="JWT Decoder - Decode JSON Web Token">JWT decoder</a>
+
+    </div>
+  </div></section>
+
+  <footer><div class="container">
+<div class="foot-links">
+    <a href="/" title="All tools">Tools</a>
+    <a href="/about">About</a>
+    <a href="/about#contact" title="Contact ToolsBase">Contact</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <span>© 2026 ToolsBase</span>
+  </div></div></footer>
+
+  <script>
+  (function(){
+    var TREE=[
+      ["Calculators",[["/loan-calculator/","Loan calculator"],["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+      ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time Zone Converter"],["/number-base/","Number base converter"],["/timestamp-converter/","Timestamp converter"]]],
+      ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"],["/image-resizer/","Image resizer"],["/image-compressor/","Image compressor"],["/ico-maker/","ICO maker"],["/aspect-ratio-calculator/","Aspect ratio calculator"]]],
+      ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+      ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"],["/robots-txt-generator/","Robots.txt generator"],["/utm-generator/","UTM generator"],["/jwt-decoder/","JWT decoder"]]]
+    ];
+    function build(){
+      if(document.querySelector('aside.tree-nav'))return;
+      var h='<aside class="tree-nav">';
+      h+='<div class="tn-brand"><div class="tn-logo">TB</div><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+      h+='<a class="tn-home" href="/">All tools</a>';
+      for(var i=0;i<TREE.length;i++){
+        h+='<details open><summary>'+TREE[i][0]+'</summary>';
+        var items=TREE[i][1];
+        for(var j=0;j<items.length;j++){ h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>'; }
+        h+='</details>';
+      }
+      h+='</aside>';
+      document.body.insertAdjacentHTML('afterbegin',h);
+      document.body.classList.add('has-tree');
+      var cur=location.pathname.replace(/index\.html$/,'');
+      var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+      for(var k=0;k<links.length;k++){
+        var href=links[k].getAttribute('href');
+        if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+          links[k].classList.add('active');
+          var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+        }
+      }
+      revealActive();
+    }
+    function revealActive(){
+      var nav=document.querySelector('aside.tree-nav'); if(!nav)return;
+      var a=nav.querySelector('a.tn-item.active'); if(!a)return;
+      var brand=nav.querySelector('.tn-brand');
+      var reserve=brand?brand.getBoundingClientRect().height+8:10;
+      var aTop=a.offsetTop,aBot=aTop+a.offsetHeight,top=nav.scrollTop,bot=top+nav.clientHeight;
+      if(aTop<top+reserve||aBot>bot-6){nav.scrollTop=Math.max(0,aTop-reserve-4);}
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build); else build();
+  })();
+  </script>
+
+  <script>
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  // Flat, industry-standard modes: fit | fill | custom | stretch.
+  // Only Custom uses the crop box; its ratio is always locked to the target -> no distortion.
+  var S={bitmap:null,srcUrl:'',name:'',fit:'fill',tw:512,th:512,fmt:'image/png',crop:null};
+  var drag=null; // active pointer drag session
+
+  var FIT_HINTS={
+    fit:'Fit keeps the whole image inside the target and fills the rest with your chosen colour or transparency. Nothing is cut or stretched.',
+    fill:'Fill scales the image to cover the target and crops the overflow from the centre — exact size, no distortion. Choose Custom to drag the crop box and decide what stays.',
+    custom:'Custom shows a crop box locked to the target ratio. Drag it over the part you want to keep — the result is never stretched. Click the box then use arrow keys (1px), Shift+arrow (10px) or Alt+drag for fine control.',
+    stretch:'⚠ Stretch forces the whole image to the exact width × height, ignoring its proportions. Use only when distortion is acceptable.'
+  };
+
+  function fmtBytes(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB'}
+
+  // Single source of truth: one flat mode -> controls + copy.
+  function setFit(fit){
+    S.fit=fit;
+    [].forEach.call($('fitSeg').querySelectorAll('button'),function(b){
+      b.classList.toggle('active',b.dataset.fit===fit);
+    });
+    $('fillField').style.display=(fit==='fit')?'block':'none';
+    var showBox=!!S.bitmap&&fit==='custom';
+    $('cropStage').classList.toggle('show',showBox);
+    $('targetHint').textContent=(fit==='stretch')
+      ? 'Exact output size — the image is stretched to fill it; its proportions are not kept.'
+      : 'Exact output size — some platforms reject an image that is off by even one pixel.';
+    $('fitHint').textContent=FIT_HINTS[fit];
+    $('fitHint').classList.toggle('warn',fit==='stretch');
+    if(showBox){buildCropBox();updateCropChrome()}
+  }
+
+  function loadFile(f){
+    $('err').textContent='';
+    if(!f||!/^image\//.test(f.type)){$('err').textContent='Please choose an image file (JPG, PNG or WebP).';return}
+    var url=URL.createObjectURL(f);
+    function accept(src){
+      S.bitmap=src;S.srcUrl=url;S.name=f.name;
+      $('srcPreviewImg').src=url;
+      $('srcPre').classList.add('show');
+      $('srcDim').textContent=src.width+' × '+src.height+' px';
+      $('srcSize').textContent=fmtBytes(f.size);
+      $('cropImg').src=url;
+      S.crop=null;
+      setFit('fill');
+      $('resizeBtn').disabled=false;
+      $('out').classList.remove('show');
+    }
+    function fallback(){
+      var img=new Image();
+      img.onload=function(){accept(img)};
+      img.onerror=function(){$('err').textContent='Could not read this image.'};
+      img.src=url;
+    }
+    if(window.createImageBitmap){createImageBitmap(f,{imageOrientation:'from-image'}).then(accept,fallback)}
+    else fallback();
+  }
+
+  function targetFromInputs(){
+    var w=parseInt($('tw').value,10),h=parseInt($('th').value,10);
+    if(!w||!h||w<1||h<1||w>8000||h>8000)return null;
+    return {w:w,h:h};
+  }
+
+  function markPreset(){
+    var t=(sizeSource==='preset')?targetFromInputs():null;
+    [].forEach.call($('presets').querySelectorAll('.preset'),function(b){
+      b.classList.toggle('active',!!t&&+b.dataset.w===t.w&&+b.dataset.h===t.h);
+    });
+  }
+
+  // Verified 2026-12-14 against each platform's own help pages.
+  // src flags whether the figures are officially published vs. widely used conventions.
+  // mb = platform file-size ceiling in MB (null = no published/verified limit shown).
+  // mbSrc = official | common, matching how the size figure is labelled.
+  var SOCIAL={
+    x:{label:'X / Twitter',items:[
+      {name:'Profile photo',w:400,h:400,mode:'fill',src:'official',mb:2,mbSrc:'official',note:'<b>Official:</b> X recommends 400 × 400 px for profile photos (JPG, PNG or GIF) and caps the file at <b>2 MB</b>.'},
+      {name:'Header / banner',w:1500,h:500,mode:'fill',src:'official',mb:2,mbSrc:'common',note:'<b>Official size / Common limit:</b> X recommends 1500 × 500 px for the header. X does not state a separate header limit; <b>2 MB</b> is the widely used cap — keep key content away from the top and bottom (about 60 px can be cropped).'},
+      {name:'Post image',w:1600,h:900,mode:'fit',src:'common',mb:5,mbSrc:'official',note:'<b>Common size / Official limit:</b> X publishes no single recommended post size; 1600 × 900 (16:9) is widely used. Photos are capped at <b>5 MB</b> (GIFs 15 MB). Fit keeps the whole photo without cutting it.'}
+    ]},
+    instagram:{label:'Instagram',items:[
+      {name:'Profile picture',w:320,h:320,mode:'fill',src:'common',mb:null,mbSrc:'common',note:'<b>Common:</b> Instagram does not publish an exact pixel figure; 320 × 320 px is the widely used size and the profile is displayed as a circle.'},
+      {name:'Feed post · square',w:1080,h:1080,mode:'fill',src:'official',mb:30,mbSrc:'common',note:'<b>Official size / Common limit:</b> Instagram shares photos up to 1080 px wide. A 1080 × 1080 square is fully supported; <b>30 MB</b> is the widely cited upload ceiling (Instagram does not publish it in the help centre).'},
+      {name:'Feed post · portrait',w:1080,h:1350,mode:'fill',src:'official',mb:30,mbSrc:'common',note:'<b>Official size / Common limit:</b> supported aspect ratios run from 1.91:1 to 3:4 (1080 × 566 to 1080 × 1440). 4:5 (1080 × 1350) is the popular taller format, under the widely cited <b>30 MB</b> ceiling.'},
+      {name:'Story / Reel',w:1080,h:1920,mode:'fit',src:'common',mb:30,mbSrc:'common',note:'<b>Common:</b> 9:16 vertical at 1080 × 1920 is the standard Story and Reel format, with a widely cited <b>30 MB</b> photo ceiling. Fit pads rather than cutting a landscape source.'}
+    ]},
+    facebook:{label:'Facebook',items:[
+      {name:'Profile picture',w:320,h:320,mode:'fill',src:'official',mb:null,mbSrc:'common',note:'<b>Official:</b> Facebook says a Page profile picture should be 320 × 320 px for best quality; it is cropped to a circle. No fixed file-size ceiling is published — keep it small for fast loading.'},
+      {name:'Page cover',w:851,h:315,mode:'fill',src:'official',mb:null,mbSrc:'common',note:'<b>Official:</b> 851 × 315 px loads fastest for a Page cover. No fixed MB limit is published; a smaller file simply loads faster. The profile picture overlaps the left side, so keep text to the centre/right.'},
+      {name:'Feed post',w:1080,h:1080,mode:'fill',src:'common',mb:null,mbSrc:'common',note:'<b>Common:</b> a 1080 × 1080 square is safe everywhere. Meta recommends 4:5 (1080 × 1350) for feed posts to take more screen space. Facebook does not publish a fixed photo-size ceiling.'}
+    ]},
+    linkedin:{label:'LinkedIn',items:[
+      {name:'Profile photo',w:400,h:400,mode:'fill',src:'official',mb:8,mbSrc:'official',note:'<b>Official:</b> LinkedIn accepts profile photos from 400 × 400 up to 7680 × 4320 px, capped at <b>8 MB</b> (JPG or PNG, no GIF). It recommends one that needs little cropping.'},
+      {name:'Background banner',w:1584,h:396,mode:'fill',src:'official',mb:8,mbSrc:'official',note:'<b>Official:</b> LinkedIn recommends 1584 × 396 px for the profile background image, with the same <b>8 MB</b> file cap. Keep key content away from the edges.'},
+      {name:'Post image',w:1200,h:627,mode:'fit',src:'official',mb:5,mbSrc:'common',note:'<b>Official size / Common limit:</b> 1200 × 627 px is the 1.91:1 size LinkedIn shows for link previews; photo posts accept 3:1 to 4:5 at a recommended 1080 px width. Feed images are commonly capped at <b>5 MB</b>.'}
+    ]},
+    youtube:{label:'YouTube',items:[
+      {name:'Profile picture',w:800,h:800,mode:'fill',src:'official',mb:null,mbSrc:'common',note:'<b>Official:</b> YouTube asks for a square or circular channel photo; 800 × 800 px is the widely recommended upload size and stays sharp on every device. No fixed MB ceiling is published.'},
+      {name:'Channel banner',w:2560,h:1440,mode:'fill',src:'official',mb:6,mbSrc:'official',note:'<b>Official:</b> YouTube recommends at least 2560 × 1440 px (16:9) for a channel banner, with a <b>6 MB</b> file limit. Keep text in the central safe area — edges get cropped on mobile and TV.'},
+      {name:'Video thumbnail',w:1280,h:720,mode:'fill',src:'official',mb:2,mbSrc:'official',note:'<b>Official:</b> YouTube recommends 1280 × 720 px (16:9, minimum 640 px wide) for a custom thumbnail, under <b>2 MB</b>.'}
+    ]},
+    tiktok:{label:'TikTok',items:[
+      {name:'Profile photo',w:400,h:400,mode:'fill',src:'common',mb:null,mbSrc:'common',note:'<b>Common:</b> TikTok only sets a 20 × 20 px minimum and publishes no recommended size or MB ceiling; 400 × 400 px keeps the circular profile image sharp on high-density screens.'},
+      {name:'Video cover / photo',w:1080,h:1920,mode:'fit',src:'common',mb:null,mbSrc:'common',note:'<b>Common:</b> TikTok has no banner image. Its Studio uploads require 720 × 1280 px or higher and the recommended canvas is 1080 × 1920 (9:16); no fixed photo MB ceiling is published. Fit keeps a landscape source whole.'}
+    ]},
+    pinterest:{label:'Pinterest',items:[
+      {name:'Profile picture',w:400,h:400,mode:'fill',src:'common',mb:10,mbSrc:'common',note:'<b>Common:</b> Pinterest shows the profile image as a small circle and publishes no fixed pixel figure; upload a square 400 × 400 px image, under <b>10 MB</b>, with the subject centred.'},
+      {name:'Standard Pin (2:3)',w:1000,h:1500,mode:'fit',src:'official',mb:10,mbSrc:'official',note:'<b>Official:</b> Pinterest says the ideal Pin is a maximum 2:3 ratio — 1000 × 1500 px, up to <b>10 MB</b> (JPG or PNG). Taller Pins may be cut off in the feed; Fit keeps your whole image.'},
+      {name:'Square Pin',w:1000,h:1000,mode:'fit',src:'official',mb:10,mbSrc:'official',note:'<b>Official:</b> 1000 × 1000 px (1:1) is an accepted Pin size, up to <b>10 MB</b>. It suits product shots and square artwork but occupies less feed space than a 2:3 Pin.'}
+    ]}
+  };
+  var socialPlatform='x';
+  // Where the current width/height came from. Drives mutual exclusion between
+  // the Target size presets and the Social media presets — only one can be active.
+  var sizeSource='preset'; // 'preset' | 'social' | 'custom'
+  var socialPicked=null;   // index of the last social preset clicked; its card stays highlighted
+
+  function renderSocial(keepNote){
+    var data=SOCIAL[socialPlatform];
+    [].forEach.call($('socialTabs').querySelectorAll('button'),function(b){
+      b.classList.toggle('active',sizeSource==='social'&&b.dataset.p===socialPlatform);
+    });
+    var html='',t=(sizeSource==='social')?targetFromInputs():null;
+    data.items.forEach(function(it,i){
+      // Highlight the exact preset clicked, as long as its size still matches. Mode is
+      // deliberately NOT part of this check: switching to Custom must keep the social
+      // choice highlighted so the crop box works at that platform's exact ratio.
+      var active=sizeSource==='social'&&i===socialPicked&&!!t&&t.w===it.w&&t.h===it.h;
+      var mb=it.mb?('≤'+it.mb+' MB'):'no fixed MB';
+      var mbSrc=it.mb?(it.mbSrc==='official'?'official':'common limit'):'no published limit';
+      // Label follows the ACTUAL active mode when highlighted, so the card never
+      // disagrees with the mode buttons below (e.g. "FIT" while Custom is selected).
+      var modeLbl=active?S.fit.toUpperCase():it.mode.toUpperCase();
+      html+='<button type="button" class="social-item'+(active?' active':'')+'" data-i="'+i+'"'
+          +' title="'+it.w+' × '+it.h+' px · size '+it.src+' · file '+mbSrc+'">'
+          +'<span class="si-name">'+it.name+'</span>'
+          +'<span class="si-dim">'+it.w+' × '+it.h+' px</span>'
+          +'<span class="si-mb'+(it.mb?'':' none')+'">'+mb+'</span>'
+          +'<span class="si-mode">'+(it.src==='official'?'Official':'Common')+' · '+modeLbl+'</span>'
+          +'</button>';
+    });
+    $('socialItems').innerHTML=html;
+    if(!keepNote)$('socialNote').innerHTML=data.items[0].note;
+  }
+
+  function applySocial(i){
+    var it=SOCIAL[socialPlatform].items[i];
+    sizeSource='social';
+    socialPicked=i;
+    $('tw').value=it.w;$('th').value=it.h;
+    // Respect the active mode: if the user is hand-cropping in Custom, stay there and
+    // simply retarget the box to this preset's size. Only apply the preset's recommended
+    // mode when coming from Fit/Fill/Stretch. This keeps "Custom + social size" usable.
+    if(S.fit!=='custom')setFit(it.mode);
+    onSizeChange();       // sync preset highlight + crop box + social highlight
+    $('socialNote').innerHTML=it.note;
+  }
+
+  function fillColor(){
+    var m=$('fillMode').value;
+    if(m==='transparent')return null;
+    if(m==='custom')return $('fillColor').value;
+    return m==='black'?'#000000':'#ffffff';
+  }
+
+  // ---- crop box ---------------------------------------------------------
+  function boxAspect(){
+    var t=targetFromInputs();return t?t.w/t.h:1; // always locked to the target ratio
+  }
+  function applyBox(){
+    var box=$('cropBox'),c=S.crop;
+    if(!c)return;
+    box.style.left=c.x+'px';box.style.top=c.y+'px';
+    box.style.width=c.w+'px';box.style.height=c.h+'px';
+  }
+  function updateCropChrome(){
+    var t=targetFromInputs();
+    $('cropTag').textContent='Custom · ratio locked';
+    $('cropTag').classList.remove('free');
+    $('cropRatio').textContent=t?(t.w+' : '+t.h+' (locked)'):'the target ratio';
+    $('cropTip').textContent='Drag to move · corner to resize (ratio '+(t?(t.w+':'+t.h):'the target')+' locked). For fine control: click the box then arrow keys (1px), Shift+arrow (10px), or hold Alt while dragging.';
+  }
+  // (re)build the box from scratch — always matches the target ratio; resizing keeps it locked.
+  function buildCropBox(){
+    if(!S.bitmap)return;
+    var img=$('cropImg');
+    if(!img.naturalWidth){img.onload=buildCropBox;return}
+    var vw=img.clientWidth,vh=img.clientHeight;
+    if(!vw||!vh)return;
+    var t=targetFromInputs();
+    var asp=t?(t.w/t.h):(vw/vh);   // always start at the target ratio
+    var maxW=vw*0.9,maxH=vh*0.9;
+    var w=maxW,h=w/asp;
+    if(h>maxH){h=maxH;w=h*asp}
+    S.crop={x:(vw-w)/2,y:(vh-h)/2,w:w,h:h};
+    applyBox();updateCropChrome();
+  }
+  function clampBox(){
+    if(!S.crop)return;
+    var img=$('cropImg'),vw=img.clientWidth,vh=img.clientHeight,c=S.crop;
+    c.x=Math.max(0,Math.min(vw-c.w,c.x));
+    c.y=Math.max(0,Math.min(vh-c.h,c.y));
+  }
+  function bindCropDrag(){
+    var box=$('cropBox'),handle=$('cropHandle'),img=$('cropImg');
+    function pt(e){return {x:e.clientX,y:e.clientY}}
+    function down(e,mode){
+      e.preventDefault();e.stopPropagation();
+      if(!S.crop)return;
+      try{box.focus({preventScroll:true})}catch(_){try{box.focus()}catch(_1){}}
+      var p=pt(e);
+      drag={mode:mode,lx:p.x,ly:p.y,
+            asp:boxAspect()};
+      try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}
+    }
+    function move(e){
+      if(!drag||!S.crop)return;
+      e.preventDefault();
+      var p=pt(e);
+      var dx=p.x-drag.lx,dy=p.y-drag.ly;   // incremental, frame to frame
+      drag.lx=p.x;drag.ly=p.y;
+      // Alt = fine mode, slow the movement to a fifth
+      if(e.altKey){dx/=5;dy/=5}
+      var vw=img.clientWidth,vh=img.clientHeight,c=S.crop;
+      if(drag.mode==='move'){
+        c.x+=(vw>0?dx:0);c.y+=(vh>0?dy:0);
+        clampBox();
+      }else{
+        var maxW=vw-c.x,maxH=vh-c.y;
+        if(drag.asp){
+          var cand=Math.max(c.w+dx,(c.h+dy)*drag.asp);
+          var nw=Math.max(24,Math.min(maxW,cand));
+          var nh=nw/drag.asp;
+          if(nh>maxH){nh=maxH;nw=nh*drag.asp}
+          c.w=nw;c.h=nh;
+        }else{
+          c.w=Math.max(24,Math.min(maxW,c.w+dx));
+          c.h=Math.max(24,Math.min(maxH,c.h+dy));
+        }
+      }
+      applyBox();
+    }
+    function up(){drag=null}
+    box.addEventListener('pointerdown',function(e){down(e,'move')});
+    handle.addEventListener('pointerdown',function(e){down(e,'resize')});
+    document.addEventListener('pointermove',move);
+    document.addEventListener('pointerup',up);
+    document.addEventListener('pointercancel',up);
+    // keyboard nudge — the precise way to position the box
+    box.addEventListener('keydown',function(e){
+      if(!S.crop)return;
+      var map={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+      var d=map[e.key];if(!d)return;
+      e.preventDefault();
+      var step=1;
+      if(e.shiftKey)step=10;      // Shift = bigger step
+      if(e.altKey)step=1;         // Alt = single unit (fine)
+      S.crop.x+=d[0]*step;
+      S.crop.y+=d[1]*step;
+      clampBox();
+      applyBox();
+    });
+  }
+
+  // After export, compare the ACTUAL output size with the selected platform's MB limit.
+  function updateSizeCheck(blobSize){
+    var el=$('sizeCheck');
+    var t=targetFromInputs();
+    // find the matching preset on the current platform, else any platform
+    var hit=null,plat=SOCIAL[socialPlatform];
+    for(var i=0;i<plat.items.length;i++){
+      if(plat.items[i].w===t.w&&plat.items[i].h===t.h){hit={p:plat,it:plat.items[i]};break}
+    }
+    if(!hit){
+      var keys=Object.keys(SOCIAL);
+      for(var k=0;k<keys.length&&!hit;k++){
+        var p=SOCIAL[keys[k]];
+        for(var j=0;j<p.items.length;j++){
+          if(p.items[j].w===t.w&&p.items[j].h===t.h){hit={p:p,it:p.items[j]};break}
+        }
+      }
+    }
+    if(!hit||!hit.it.mb){
+      el.className='size-check na show';
+      el.textContent='Output size '+fmtBytes(blobSize)+' · no file-size limit known for this size.';
+      return;
+    }
+    var mb=hit.it.mb,actual=blobSize/1048576;
+    if(actual<=mb){
+      el.className='size-check ok show';
+      el.innerHTML='✓ Within '+hit.p.label+' limit: <b>'+fmtBytes(blobSize)+'</b> ≤ '+mb+' MB ('+hit.it.mbSrc+' limit). Ready to upload.';
+    }else{
+      el.className='size-check over show';
+      el.innerHTML='✗ Over '+hit.p.label+' limit: <b>'+fmtBytes(blobSize)+'</b> &gt; '+mb+' MB ('+hit.it.mbSrc+' limit). Switch to JPEG/WebP or use our <a href="/image-compressor/" style="color:inherit;text-decoration:underline">Image Compressor</a> to shrink it.';
+    }
+  }
+
+  function render(){
+    if(!S.bitmap){$('err').textContent='Choose an image first.';return}
+    var t=targetFromInputs();
+    if(!t){$('err').textContent='Enter a valid width and height between 1 and 8000.';return}
+    S.tw=t.w;S.th=t.h;S.fmt=$('fmt').value;
+    var src=S.bitmap,sw=src.width,sh=src.height;
+    var sx=0,sy=0,sw2=sw,sh2=sh;
+    // Custom: use the dragged box region (display -> source coords).
+    if(S.fit==='custom'&&S.crop){
+      var img=$('cropImg'),kx=img.clientWidth?sw/img.clientWidth:1,ky=img.clientHeight?sh/img.clientHeight:1;
+      sx=Math.max(0,Math.min(sw-1,Math.round(S.crop.x*kx)));
+      sy=Math.max(0,Math.min(sh-1,Math.round(S.crop.y*ky)));
+      sw2=Math.max(1,Math.min(sw-sx,Math.round(S.crop.w*kx)));
+      sh2=Math.max(1,Math.min(sh-sy,Math.round(S.crop.h*ky)));
+    }
+    // Fill: automatic centre crop to the target ratio (no box).
+    else if(S.fit==='fill'){
+      var asp=t.w/t.h;
+      if(sw/sh>asp){ sw2=Math.round(sh*asp); sx=Math.floor((sw-sw2)/2) }
+      else{ sh2=Math.round(sw/asp); sy=Math.floor((sh-sh2)/2) }
+    }
+    var cv=$('outCanvas');cv.width=t.w;cv.height=t.h;
+    var ctx=cv.getContext('2d');
+    var fc=S.fmt==='image/jpeg'?'#ffffff':fillColor();
+    if(fc){ctx.fillStyle=fc;ctx.fillRect(0,0,t.w,t.h)}else{ctx.clearRect(0,0,t.w,t.h)}
+    if(S.fit==='stretch'){
+      ctx.drawImage(src,0,0,sw,sh,0,0,t.w,t.h);
+    }else if(S.fit==='fit'){
+      var s=Math.min(t.w/sw,t.h/sh),dw=sw*s,dh=sh*s,dx=(t.w-dw)/2,dy=(t.h-dh)/2;
+      ctx.drawImage(src,dx,dy,dw,dh);
+    }else{
+      // fill & custom: the source region already has the target ratio -> no distortion
+      ctx.drawImage(src,sx,sy,sw2,sh2,0,0,t.w,t.h);
+    }
+    cv.toBlob(function(blob){
+      if(!blob){$('err').textContent='Export failed. Try a different format.';return}
+      $('outDim').textContent=t.w+' × '+t.h+' px';
+      $('outSize').textContent=fmtBytes(blob.size)+' · '+S.fmt.split('/')[1].toUpperCase();
+      updateSizeCheck(blob.size);
+      S.outBlob=blob;
+      S.outName=S.name.replace(/\.[^.]+$/,'')+'-resized.'+(S.fmt==='image/jpeg'?'jpg':S.fmt==='image/webp'?'webp':'png');
+      $('out').classList.add('show');
+    },S.fmt,S.fmt==='image/png'?undefined:0.92);
+  }
+
+  // ---- wiring -----------------------------------------------------------
+  $('file').addEventListener('change',function(e){if(e.target.files[0])loadFile(e.target.files[0])});
+  $('drop').addEventListener('click',function(){$('file').click()});
+  $('drop').addEventListener('dragover',function(e){e.preventDefault();this.classList.add('drag')});
+  $('drop').addEventListener('dragleave',function(){this.classList.remove('drag')});
+  $('drop').addEventListener('drop',function(e){
+    e.preventDefault();this.classList.remove('drag');
+    if(e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0]);
+  });
+  function onSizeChange(){
+    markPreset();
+    renderSocial();       // keep social shortcuts in sync with manual size edits
+    if(S.fit==='custom'&&S.crop)buildCropBox(); // box follows the new target ratio
+    else updateCropChrome();
+  }
+  $('presets').addEventListener('click',function(e){
+    var b=e.target.closest('.preset');if(!b)return;
+    sizeSource='preset';
+    $('tw').value=b.dataset.w;$('th').value=b.dataset.h;onSizeChange();
+  });
+  $('socialTabs').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-p]');if(!b)return;
+    socialPlatform=b.dataset.p;
+    sizeSource='social';              // entering social mode clears the Target preset highlight
+    socialPicked=null;                // switching platform clears the previous platform's card selection
+    markPreset();
+    renderSocial();
+  });
+  $('socialItems').addEventListener('click',function(e){
+    var b=e.target.closest('.social-item');if(!b)return;
+    applySocial(+b.dataset.i);
+  });
+  function onManualSize(){sizeSource='custom';onSizeChange()}
+  $('tw').addEventListener('input',onManualSize);$('th').addEventListener('input',onManualSize);
+  $('fitSeg').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-fit]');if(!b||b.dataset.fit===S.fit)return;
+    setFit(b.dataset.fit);
+    renderSocial(true);   // mode change clears a mismatched preset highlight, but keep its note
+  });
+  $('cropReset').addEventListener('click',function(){if(S.bitmap)buildCropBox()});
+  $('resizeBtn').addEventListener('click',render);
+  $('dlBtn').addEventListener('click',function(){
+    if(!S.outBlob)return;
+    var a=document.createElement('a');a.href=URL.createObjectURL(S.outBlob);a.download=S.outName||'image.png';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  });
+  $('resetBtn').addEventListener('click',function(){
+    $('file').value='';S.bitmap=null;S.crop=null;S.outBlob=null;
+    $('err').textContent='';$('out').classList.remove('show');$('srcPre').classList.remove('show');
+    $('sizeCheck').className='size-check';$('sizeCheck').innerHTML='';
+    $('resizeBtn').disabled=true;$('srcPreviewImg').removeAttribute('src');$('cropImg').removeAttribute('src');
+    $('presets').querySelector('.preset[data-w="512"]').click();
+    setFit('fill');
+  });
+  bindCropDrag();
+  markPreset();setFit('fill');renderSocial();
+  </script>
+</body>
+</html>

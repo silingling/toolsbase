@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timestamp Converter — Unix Time to Date & Batch Convert | ToolsBase</title>
+  <meta name="description" content="Convert Unix or epoch timestamps to dates and back — seconds or milliseconds, UTC or local time, with batch conversion. Free, private, and runs in your browser.">
+  <meta name="keywords" content="timestamp converter, unix timestamp converter, unix time converter, epoch converter, epoch time converter, timestamp to date, date to timestamp, unix time to date, milliseconds to date, seconds to date, ms to date, unix epoch converter, batch timestamp converter, unix timestamp to date converter, epoch to date, convert unix time, current unix time, 1700000000, y2k38, 2038 problem">
+  <link rel="canonical" href="https://toolsbase.uk/timestamp-converter/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsBase">
+  <meta property="og:title" content="Timestamp Converter — Unix Time to Date & Batch Convert | ToolsBase">
+  <meta property="og:description" content="Convert Unix timestamps to dates and dates to timestamps — seconds or milliseconds, UTC or local time, with batch conversion. Free and private.">
+  <meta property="og:url" content="https://toolsbase.uk/timestamp-converter/">
+  <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Timestamp Converter — Unix Time to Date | ToolsBase">
+  <meta name="twitter:description" content="Convert Unix timestamps to dates and dates to timestamps, seconds or milliseconds, UTC or local, with batch conversion.">
+  <meta name="twitter:image" content="https://toolsbase.uk/assets/og-image.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "publisher": { "@type": "Organization", "@id": "https://toolsbase.uk/#organization", "name": "ToolsBase", "url": "https://toolsbase.uk/" },
+  "name": "Timestamp Converter",
+  "description": "Convert Unix timestamps to human-readable dates and dates to timestamps, with seconds/milliseconds detection, UTC or local time, and batch conversion.",
+  "applicationCategory": "Utility",
+  "operatingSystem": "All",
+  "featureList": [
+    "Timestamp to date conversion with seconds/milliseconds auto-detection",
+    "Date to Unix timestamp in seconds or milliseconds",
+    "UTC and local time display",
+    "ISO 8601 and human-readable date outputs",
+    "Batch conversion of multiple timestamps or dates at once",
+    "Runs locally in the browser — no upload, no sign-up"
+  ],
+  "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" }
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ToolsBase", "item": "https://toolsbase.uk/" },
+    { "@type": "ListItem", "position": 2, "name": "Converters", "item": "https://toolsbase.uk/#converters" },
+    { "@type": "ListItem", "position": 3, "name": "Timestamp Converter", "item": "https://toolsbase.uk/timestamp-converter/" }
+  ]
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"What is a Unix timestamp?","acceptedAnswer":{"@type":"Answer","text":"A Unix timestamp (also called epoch time) is the number of seconds elapsed since 1 January 1970 00:00:00 UTC, ignoring leap seconds. For example 1700000000 is 14 November 2023. It is a timezone-independent way to store a moment in time, widely used in databases, APIs and logs."}},
+    {"@type":"Question","name":"How do I convert a Unix timestamp to a date?","acceptedAnswer":{"@type":"Answer","text":"Enter the timestamp in the Timestamp to date tab. The tool auto-detects seconds or milliseconds and shows the result as an ISO 8601 string, a UTC date and a local date. Click any result row to select it, including the UTC or Local row."}},
+    {"@type":"Question","name":"How do I tell seconds from milliseconds?","acceptedAnswer":{"@type":"Answer","text":"Current timestamps in seconds have 10 digits (about 1.7 billion), while milliseconds have 13 digits (about 1.7 trillion). This tool detects the unit by magnitude — values below 100 billion are treated as seconds, larger ones as milliseconds — so you can paste either without setting a unit."}},
+    {"@type":"Question","name":"How do I convert a date to a Unix timestamp?","acceptedAnswer":{"@type":"Answer","text":"Open the Date to timestamp tab, pick a date and time, and choose whether it should be interpreted as UTC or your local time. The tool outputs both the seconds and milliseconds forms."}},
+    {"@type":"Question","name":"Can I convert multiple timestamps at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the Batch convert tab and paste one value per line. Timestamps and date strings can be mixed; each line is detected automatically and converted, and you can copy all results at once."}},
+    {"@type":"Question","name":"What is the difference between a Unix timestamp and epoch time?","acceptedAnswer":{"@type":"Answer","text":"They are the same thing. Epoch time, Unix time, POSIX time and Unix timestamp all describe the number of seconds (or milliseconds) elapsed since 1 January 1970 00:00:00 UTC. The names are used interchangeably; this tool accepts any of them."}},
+    {"@type":"Question","name":"How do I get the current Unix timestamp in JavaScript?","acceptedAnswer":{"@type":"Answer","text":"In JavaScript, Date.now() returns the current time in milliseconds. For seconds use Math.floor(Date.now() / 1000). To convert back, multiply a seconds timestamp by 1000 before passing it to new Date(). This tool's Use now button fills the current timestamp for you, in either unit."}},
+    {"@type":"Question","name":"What is the year 2038 problem (Y2K38)?","acceptedAnswer":{"@type":"Answer","text":"Systems that store a Unix timestamp in a signed 32-bit integer overflow on 19 January 2038, because the value exceeds 2,147,483,647 seconds. Modern systems use 64-bit integers and are unaffected. A timestamp of 2147483647 is the 32-bit limit; this tool converts it and values far beyond it."}},
+    {"@type":"Question","name":"Why does the same timestamp show a different date on another computer?","acceptedAnswer":{"@type":"Answer","text":"A timestamp is the same instant everywhere, but the local clock time depends on the device's time zone and daylight-saving rules. The ISO 8601 and UTC results are identical on every machine; only the local result changes. Click the Local result row to view the time in your device's zone."}},
+    {"@type":"Question","name":"Does this tool handle negative timestamps before 1970?","acceptedAnswer":{"@type":"Answer","text":"Yes. Dates before the Unix epoch are represented as negative timestamps and are converted correctly, within the range supported by JavaScript Date objects."}},
+    {"@type":"Question","name":"Is my data private?","acceptedAnswer":{"@type":"Answer","text":"All conversions happen locally in your browser with JavaScript. Nothing you enter is uploaded, stored or logged by ToolsBase. Values remain in the tab until you close or refresh it."}}
+  ]
+}</script>
+  <style>
+    :root { --tools-red: #185FA5; --tools-dark: #0C447C; --tools-light: #E6F1FB; --bg: #F7F8FA; --bg-card: #fff; --text: #2c2c2c; --text-light: #666; --text-muted: #999; --radius: 16px; --shadow: 0 4px 20px rgba(0,0,0,.06); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace; color: var(--text); background: var(--bg); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+    body, input, select, button { font-family: inherit; }
+    a { color: var(--tools-red); text-decoration: none; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    nav { background: var(--bg-card); border-bottom: 1px solid #eee; padding: 14px 0; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-brand .brand-icon { font-size: 28px; }
+    .nav-brand { font-size: 20px; font-weight: 800; color: var(--tools-dark); display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a { padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text); transition: all .2s; }
+    .nav-links a:hover { background: var(--tools-light); color: var(--tools-dark); text-decoration: none; }
+        .hero-compact { padding: 24px 0 12px; text-align: center; }
+    .hero-compact .hero-inline { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .hero-compact .hero-icon { font-size: 32px; display: inline; }
+    .hero-compact h1 { font-size: 22px; font-weight: 800; color: var(--tools-dark); margin: 0; }
+    .hero-compact .hero-desc { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+    .tool-section { padding: 16px 0 40px; }
+    .tool-card { background: var(--bg-card); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); border: 1px solid #f0e8e0; }
+    footer {
+      margin-top: auto; background: var(--bg-card); border-top: 1px solid #eee;
+      padding: 24px 0; text-align: center;
+    }
+    footer a { color: var(--tools-red); font-weight: 600; }
+    footer .foot-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+    footer .foot-links a { font-size: 15px; color: #3D4852; font-weight: 450; }
+    footer .foot-links a:hover { color: var(--tools-dark); text-decoration: none; }
+    @media (max-width: 640px) {
+      nav .container { flex-direction: column; gap: 8px; }
+      .nav-links { justify-content: center; flex-wrap: wrap; }
+      .hero-compact .hero-icon { font-size: 28px; }
+      .tool-card { padding: 16px; }
+    }
+  
+/* round88: align top menu right edge with the 760px content card (menu was pinned to the 1140px nav container). calc() tracks container width so it stays aligned at any viewport. */
+nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
+
+/* round92: enlarge left-tree text by one step (items 13->14, groups 13.5->14.5, brand 15->16) */
+aside.tree-nav .tn-brand strong{font-size:16px!important}
+aside.tree-nav .tn-brand small{font-size:12px!important}
+aside.tree-nav .tn-logo{font-size:17px!important}
+aside.tree-nav a.tn-home{font-size:14.5px!important}
+aside.tree-nav summary{font-size:14.5px!important}
+aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
+    section.related {margin:-44px 0 32px;}
+    section.related .container > *{max-width:760px}
+    .related h2 {
+      font-size: 18px; font-weight: 600; color: #1F2A33;
+      text-transform: none; letter-spacing: normal; margin: 0 0 12px; line-height: 1.35;
+    }
+    .related p { font-size:15px; color:var(--text-light); line-height:1.7; margin:0 0 14px; }
+    .related-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .related-links a {
+      display: inline-block; background: var(--bg-card); border: 1px solid #E4E9F0;
+      border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600;
+      color: var(--tools-dark); text-decoration: none; transition: all .2s;
+    }
+    .related-links a:hover { background: var(--tools-light); text-decoration: none; }
+</style>
+
+<style>
+/* ToolsBase · scientific aesthetic + Inter typography (2026-11-30) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{--tools-red:#0E7C7B;--tools-dark:#0A5F5E;--tools-light:#E7F2F1;--accent:#0E7C7B;--accent-dark:#0A5F5E;--accent-2:#1D5B8C;--ink:#171717;--body:#171717;--muted:#3D4852;--faint:#6B7785;--bg:#F5F7F9;--bg-card:#FFFFFF;--surface:#FFFFFF;--text:#171717;--text-light:#3D4852;--text-muted:#6B7785;--line:#D8E0E8;--line-soft:#E8EDF2;--chip:#E7F2F1;--radius:8px;--shadow:none;--shadow-hover:none;--mono:ui-monospace,'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:"Inter",system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#171717;font-weight:450;font-size:16px;background:var(--bg);line-height:1.55;position:relative;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-weight:600}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent) 100%);z-index:200}
+* { box-shadow: none !important; }
+nav{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:100;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav .container{max-width:1140px}
+.hero-shell{width:100%}
+.nav-brand{font-size:16px;font-weight:650;color:var(--ink);letter-spacing:-.2px}
+.nav-brand .brand-icon,.nav-brand [class*=icon]{display:none!important}
+.nav-links{gap:24px}
+.nav-links a{font-size:14px;font-weight:500;padding:4px 0;border-radius:0;color:var(--muted);background:transparent!important}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);text-decoration:none;background:transparent!important}
+.container{max-width:1140px}
+.hero-compact{padding:28px 0 18px;text-align:left}
+.hero-compact .hero-inline{justify-content:flex-start;gap:0}
+.hero-compact .hero-icon{display:none!important}
+.hero-compact h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.6px;line-height:1.25;margin:0}
+    .hero-compact .hero-desc{font-size:14px;font-weight:400;color:#333;margin-top:8px;line-height:1.6}
+    .hero-compact .hero-spotlight{display:inline-flex;align-items:center;gap:7px;margin-top:11px;padding:7px 13px;background:var(--chip);border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--accent-dark);font-weight:600;line-height:1.4}
+    .hero-compact .hero-spotlight svg{width:15px;height:15px;flex:none}
+    .tool-section{padding:6px 0 34px;flex:1}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;max-width:760px;margin:0}
+.btn-calc,.btn-primary{border-radius:8px;font-weight:600}
+input,select,textarea,button{font-family:inherit}
+label{font-size:14px;font-weight:500;color:#171717}
+footer{border-top:1px solid var(--line);padding:16px 0;background:var(--surface)}
+footer .foot-links a,footer .foot-links span{font-size:15px;color:#3D4852;font-weight:450}
+@media(max-width:640px){.container{padding:0 20px}.hero-compact{padding:22px 0 14px}.hero-compact h1{font-size:24px}.tool-card{padding:20px}}
+
+/* round3 typography normalization */
+nav,.container,.nav-brand,.nav-links,.nav-links a{font-family:"Inter",system-ui,sans-serif!important}
+html,body{height:auto}
+body{min-height:100vh;display:flex;flex-direction:column}
+.tool-section{flex:1 0 auto}
+footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!important}
+</style>
+
+<style>
+/* round4 bright theme + tree nav */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
+body:not(.dark){background:#FFFFFF!important}
+
+/* ---- tree nav ---- */
+aside.tree-nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:#FFFFFF;border-right:1px solid #E4EAEE;overflow-y:auto;z-index:90;padding:0 0 34px;font-family:"Inter",system-ui,sans-serif}
+aside.tree-nav::-webkit-scrollbar{width:6px}
+aside.tree-nav::-webkit-scrollbar-thumb{background:#CFDAD9;border-radius:6px}
+aside.tree-nav .tn-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;border-bottom:1px solid #EDF1F3}
+aside.tree-nav .tn-logo{flex:none;width:32px;height:32px;border-radius:9px;background:#0E7C7B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+aside.tree-nav .tn-brand strong{display:block;font-size:15px;font-weight:700;color:#12263A;line-height:1.2}
+aside.tree-nav .tn-brand small{display:block;font-size:11px;color:#7B8896;margin-top:2px}
+/* brand lives in the tree rail now: hide the duplicate in the top bar */
+body.has-tree nav .nav-brand{display:none!important}
+aside.tree-nav a.tn-home{display:flex;align-items:center;gap:9px;margin:13px 13px 4px;padding:10px 13px;border-radius:9px;background:#EAF6F4;color:#0E7C7B;font-size:13.5px;font-weight:650;text-decoration:none}
+aside.tree-nav a.tn-home:hover{background:#DCEFEC}
+aside.tree-nav a.tn-home.active{background:#0E7C7B;color:#FFFFFF}
+aside.tree-nav details{border:none;margin:0}
+aside.tree-nav summary{cursor:pointer;padding:10px 18px;font-weight:700;color:#12263A;font-size:13.5px;list-style:none;user-select:none;display:flex;align-items:center}
+aside.tree-nav summary::-webkit-details-marker{display:none}
+aside.tree-nav summary::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid #0E7C7B;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:10px;flex:none;transition:transform .16s}
+aside.tree-nav details[open] summary::before{transform:rotate(90deg)}
+aside.tree-nav a.tn-item{display:block;padding:6px 16px 6px 33px;color:#3D4852;text-decoration:none;font-size:13px;line-height:1.4}
+aside.tree-nav a.tn-item:hover{background:#EAF6F4;color:#0E7C7B}
+aside.tree-nav a.tn-item.active{background:#0E7C7B;color:#FFFFFF;font-weight:600;border-radius:0 16px 16px 0;margin-right:10px}
+body.has-tree{padding-left:230px}
+@media(max-width:980px){aside.tree-nav{display:none!important}body.has-tree{padding-left:0!important}body.has-tree nav .nav-brand{display:flex!important}}
+</style>
+<script>
+(function(){
+  var TREE=[
+    ["Calculators",[["/loan-calculator/","Loan calculator"],["/bmi-calculator/","BMI calculator"],["/tip-calculator/","Tip calculator"],["/percentage-calculator/","Percentage calculator"],["/age-calculator/","Age & date calculator"],["/crc-calculator/","CRC calculator"],["/file-hash/","Hash calculator"]]],
+    ["Converters",[["/unit-converter/","Unit converter"],["/timezone-converter/","Time Zone Converter"],["/number-base/","Number base converter"],["/timestamp-converter/","Timestamp converter"]]],
+    ["Creative",[["/color-picker/","Color picker"],["/password-generator/","Password generator"],["/json-csv-yaml/","JSON \u2194 CSV \u2194 YAML"],["/random-picker/","Random picker"],["/qr-code-generator/","QR code generator"],["/image-resizer/","Image resizer"],["/image-compressor/","Image compressor"],["/ico-maker/","ICO maker"],["/aspect-ratio-calculator/","Aspect ratio calculator"]]],
+    ["Text",[["/word-counter/","Word counter"],["/uuid-generator/","UUID generator"],["/countdown-timer/","Countdown timer"]]],
+    ["Developer",[["/regex-tester/","Regex tester"],["/base64-converter/","Base64 encoder / decoder"],["/formats-converter/","Formats converter"],["/html-markdown-converter/","HTML \u2194 Markdown"],["/text-diff/","Text diff"],["/line-sorter/","Line sorter"],["/json-viewer/","JSON viewer & formatter"],["/robots-txt-generator/","Robots.txt generator"],["/utm-generator/","UTM generator"],["/jwt-decoder/","JWT decoder"]]]
+  ];
+  function build(){
+    if(document.querySelector('aside.tree-nav'))return;
+    var h='<aside class="tree-nav">';
+    h+='<div class="tn-brand"><img class="tn-logo" src="/assets/logo.svg" alt="ToolsBase"><span><strong>ToolsBase</strong><small>Free tools for everyone</small></span></div>';
+    h+='<a class="tn-home" href="/">All tools</a>';
+    for(var i=0;i<TREE.length;i++){
+      h+='<details open><summary>'+TREE[i][0]+'</summary>';
+      var items=TREE[i][1];
+      for(var j=0;j<items.length;j++){
+        h+='<a class="tn-item" href="'+items[j][0]+'">'+items[j][1]+'</a>';
+      }
+      h+='</details>';
+    }
+    h+='</aside>';
+    document.body.insertAdjacentHTML('afterbegin',h);
+    document.body.classList.add('has-tree');
+    var cur=location.pathname.replace(/index\.html$/,'');
+    var home=document.querySelector('aside.tree-nav a.tn-home');
+    if(home&&(cur==='/'||cur===''))home.classList.add('active');
+    var links=document.querySelectorAll('aside.tree-nav a.tn-item');
+    for(var k=0;k<links.length;k++){
+      var href=links[k].getAttribute('href');
+      if(href===cur||href.replace(/\/$/,'')===cur.replace(/\/$/,'')){
+        links[k].classList.add('active');
+        var d=links[k].parentNode; if(d&&d.tagName==='DETAILS')d.open=true;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
+  else build();
+})();
+</script>
+<style>
+/* round7 unified inner scale */
+/* shared scale tokens */
+:root{--u-pad:28px;--u-label:14px;--u-result:30px;--u-result-hi:32px;--u-gap:16px}
+
+/* 1) Consistent card padding + width on the primary tool card only. */
+.tool-section .container>.tool-card{padding:var(--u-pad)!important;box-sizing:border-box}
+
+/* 2) Labels: one size, one weight across every tool page. */
+.tool-card label,
+.tool-card .input-label,
+.tool-card .field-label,
+.tool-card .form-label,
+.tool-card .input-field label,
+.tool-card .input-group label{
+  font-size:var(--u-label)!important;font-weight:600!important;
+  color:#171717!important;line-height:1.45!important;margin-bottom:7px!important
+}
+
+/* 5) info-box: same width as the card, left aligned, same padding/font scale */
+.info-box{
+  width:100%!important;max-width:760px!important;margin:18px 0 0!important;
+  padding:var(--u-pad)!important;text-align:left!important;
+  box-sizing:border-box;border:1px solid var(--line)!important;
+  border-radius:8px!important;background:var(--surface)!important
+}
+.info-box h3{font-size:16px!important;font-weight:600!important;margin:0 0 14px!important}
+.info-box table,.info-box th,.info-box td{font-size:14px!important}
+.info-box th,.info-box td{padding:9px 12px!important}
+.info-box .note{font-size:13px!important;margin-top:14px!important}
+</style>
+<style>
+/* round20: kill refresh horizontal shift - padding applied at parse time, not after JS DCL */
+html.tree-ready body{padding-left:230px}
+@media(max-width:980px){html.tree-ready body{padding-left:0!important}}
+</style>
+<script>document.documentElement.classList.add('tree-ready');</script>
+<style>
+/* round20b: reserve scrollbar gutter to stop 15px width jump on refresh */
+html{scrollbar-gutter:stable}
+</style>
+
+<style>
+/* round22-fix: footer stays in normal document flow so it can never cover tool results.
+   body is a flex column (min-height:100vh) with .tool-section flex:1 and footer margin-top:auto,
+   so the footer still rests at the bottom when content is short, and follows the content
+   when the page is long. The old position:fixed version overlaid the ISO/UTC/Local result
+   rows and their Copy buttons on short viewports, blocking text selection and clicks. */
+footer,.site-footer{position:relative!important;right:auto!important;bottom:auto!important;left:auto!important;margin:0!important;z-index:auto!important;opacity:1!important}
+body{padding-bottom:0!important}
+</style>
+<style>
+/* round57: sticky brand + reveal active tree item */
+aside.tree-nav .tn-brand{position:sticky!important;top:0!important;z-index:6!important;background:#FFFFFF!important}
+
+/* round87: nav wordmark on the left + menu right-aligned with main content */
+body.has-tree nav .nav-brand{display:flex!important}
+nav .nav-brand{font-size:20px!important;font-weight:700!important;letter-spacing:-.5px!important;color:var(--ink)!important}
+nav .nav-brand>span{font-size:12px!important;font-weight:600!important;line-height:1!important}
+nav .nav-links{margin-left:auto!important}
+@media(max-width:640px){nav .nav-brand{font-size:16px!important}nav .nav-links{gap:14px!important}}
+/* mobile: brand left-aligned, links inline */
+@media(max-width:640px){nav .container{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}nav .nav-brand{flex:none!important;white-space:nowrap!important;font-size:15px!important}nav .nav-links{justify-content:flex-end!important;flex-wrap:wrap!important;flex:1 1 0!important;min-width:0!important;margin-left:auto!important;gap:4px 10px!important}nav .nav-links a{font-size:12.5px!important;padding:2px 0!important}}
+ 
+/* mobile: remove default blue tap-highlight flash on tap */
+*{-webkit-tap-highlight-color:transparent}
+
+/* --- content depth (learn-more) --- */
+.hero-compact .hero-desc{max-width:760px!important;line-height:1.6!important}
+.learn-more{width:100%!important;max-width:760px!important;margin:18px 0 32px!important;text-align:left}
+.learn-more h2{font-size:18px;font-weight:600;color:#1F2A33;margin:24px 0 8px;line-height:1.35}
+.learn-more h3{font-size:15px;font-weight:600;color:#1F2A33;margin:16px 0 6px}
+.learn-more p{font-size:14px;line-height:1.7;color:#3D4852;margin:0 0 10px}
+.learn-more table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:14px}
+.learn-more th,.learn-more td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);color:#3D4852;font-size:14px}
+.learn-more th{font-weight:600;color:#1F2A33;background:#F7F9FA}
+.learn-more ul{margin:8px 0 14px;padding-left:22px;color:#3D4852;font-size:14px;line-height:1.7}
+.learn-more li{margin:0 0 6px;font-size:14px}
+.learn-more code{font-family:inherit;font-size:inherit}
+
+/* ---- timestamp tool styles ---- */
+.tc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;border-bottom:1px solid var(--line-soft);padding-bottom:12px}
+.tc-tabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+.tc-tabs button:hover{border-color:var(--accent);color:var(--accent)}
+.tc-tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tc-panel .field-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tc-panel .field-row label{flex:0 0 auto}
+.tc-panel input[type=text],.tc-panel input[type=datetime-local],.tc-panel select{
+  padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--surface);color:var(--ink);outline:none;min-width:0
+}
+.tc-panel input[type=text]:focus,.tc-panel input[type=datetime-local]:focus,.tc-panel select:focus{border-color:var(--accent)}
+.tc-panel input[type=text]{flex:1;min-width:220px}
+.tc-btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.tc-btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.tc-btn.ghost{background:var(--surface);color:var(--accent)}
+.tc-btn.ghost:hover{background:var(--chip)}
+.tc-detect{font-size:12px;color:var(--faint);margin:-4px 0 12px;min-height:16px}
+.tc-detect b{color:var(--accent-dark)}
+.tc-results{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.tc-out{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:8px;background:var(--bg);border:1px solid var(--line-soft);flex-wrap:wrap}
+.tc-out.primary{background:var(--chip);border-color:var(--accent)}
+.tc-out.sel-choice{cursor:pointer;transition:background .15s,border-color .15s}
+.tc-out.sel-choice:hover{border-color:var(--accent);background:var(--chip)}
+.tc-out.sel-choice.primary{background:var(--chip);border-color:var(--accent);border-left:3px solid var(--accent)}
+.tc-out.sel-choice.primary .tc-k{color:var(--accent-dark)}
+.tc-out .tc-k{flex:0 0 118px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--faint)}
+.tc-out .tc-v{flex:1;font-size:15px;font-weight:600;color:var(--ink);word-break:break-all;min-width:180px}
+.tc-out .tc-c{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.tc-out .tc-c:hover{border-color:var(--accent);color:var(--accent)}
+.tc-out .tc-c.ok{border-color:#2e7d32;color:#2e7d32;background:#e8f5e9}
+.tc-err{color:#C0392B;font-size:13px;margin-top:8px;display:none}
+.tc-err.show{display:block}
+.tc-panel textarea{
+  width:100%;min-height:150px;padding:12px;border:1px solid var(--line);border-radius:8px;
+  font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--surface);outline:none;resize:vertical;line-height:1.6
+}
+.tc-panel textarea:focus{border-color:var(--accent)}
+.tc-batch-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.tc-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.tc-table th,.tc-table td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);word-break:break-word}
+.tc-table th{font-weight:600;color:var(--faint);background:#F7F9FA;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+.tc-table td.in{color:var(--muted);font-family:var(--mono)}
+.tc-table td.out{color:var(--accent-dark);font-weight:600}
+.tc-table tr.bad td.out{color:#C0392B}
+@media(max-width:640px){
+  .tc-tabs button{padding:7px 12px;font-size:12px}
+  .tc-panel input[type=text]{min-width:0;width:100%}
+  .tc-out .tc-k{flex:0 0 100px}
+  .tc-out .tc-v{font-size:14px}
+  .tc-table th,.tc-table td{padding:6px 8px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="nav-brand" href="/" title="ToolsBase home"><img src="/assets/logo.svg" alt="ToolsBase" width="22" height="22"> ToolsBase</a>
+    <div class="nav-links">
+      <a href="/" title="All 33 free online tools on ToolsBase">Tools</a>
+      <a href="/about" title="About ToolsBase and our methodology">About</a>
+      <a href="/about#contact" title="Contact ToolsBase">Contact</a>
+      <a href="/privacy" title="Privacy Policy for ToolsBase">Privacy</a>
+      <a href="/terms" title="Terms of Service for ToolsBase">Terms</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero-compact">
+  <div class="container">
+    <div class="hero-inline">
+      <h1>Timestamp Converter — Unix Time to Date & Batch Convert</h1>
+    </div>
+    <p class="hero-desc">Convert Unix timestamps to dates and dates to timestamps — seconds or milliseconds, UTC or local time. Paste many values at once with batch conversion. Free, private, entirely in your browser.</p>
+    <div class="hero-spotlight"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5h-2v6l5 3 1-1.7-4-2.3V7z"/></svg><span>Debugging a log, API response or JWT expiry? Paste the number and see the exact date instantly.</span></div>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container">
+    <div class="tool-card">
+      <div class="tc-tabs" id="tcTabs">
+        <button type="button" data-mode="ts2date" class="active">Timestamp → Date</button>
+        <button type="button" data-mode="date2ts">Date → Timestamp</button>
+        <button type="button" data-mode="batch">Batch convert</button>
+      </div>
+
+      <!-- Timestamp to Date -->
+      <div class="tc-panel" id="panelTs2Date">
+        <div class="field-row">
+          <label for="tsInput">Unix timestamp</label>
+          <input type="text" id="tsInput" value="1700000000" placeholder="e.g. 1700000000" autocomplete="off" spellcheck="false">
+          <button type="button" class="tc-btn ghost" id="tsNowBtn">Use now</button>
+        </div>
+        <div class="tc-detect" id="tsDetect"></div>
+        <div class="tc-results" id="tsResults"></div>
+        <div class="tc-err" id="tsErr">Enter a valid number (seconds or milliseconds since the Unix epoch).</div>
+      </div>
+
+      <!-- Date to Timestamp -->
+      <div class="tc-panel" id="panelDate2Ts" style="display:none">
+        <div class="field-row">
+          <label for="dateInput">Date &amp; time</label>
+          <input type="datetime-local" id="dateInput" step="1">
+          <button type="button" class="tc-btn ghost" id="dateNowBtn">Use now</button>
+        </div>
+        <div class="field-row">
+          <label for="dateTz">Interpret as</label>
+          <select id="dateTz">
+            <option value="utc">UTC</option>
+            <option value="local">Local time</option>
+          </select>
+        </div>
+        <div class="tc-results" id="dateResults"></div>
+      </div>
+
+      <!-- Batch -->
+      <div class="tc-panel" id="panelBatch" style="display:none">
+        <div class="field-row"><label for="batchInput">One value per line — timestamps or dates can be mixed</label></div>
+        <textarea id="batchInput" spellcheck="false" placeholder="One value per line — e.g. 1700000000 or 2024-01-15T08:00:00Z">1700000000
+2024-01-15T08:00:00Z
+1700000000000</textarea>
+        <div class="tc-batch-actions">
+          <button type="button" class="tc-btn" id="batchBtn">Convert all</button>
+          <button type="button" class="tc-btn ghost" id="batchCopyBtn">Copy results</button>
+          <button type="button" class="tc-btn ghost" id="batchClearBtn">Clear</button>
+        </div>
+        <div class="tc-results" id="batchResults"></div>
+      </div>
+    </div>
+
+    <section class="learn-more">
+      <h2>What does the Timestamp Converter do?</h2>
+      <p>It translates between Unix timestamps and human-readable dates. A Unix timestamp is the number of seconds (or milliseconds) since 1 January 1970 00:00:00 UTC. This tool converts in both directions, auto-detects whether a number is in seconds or milliseconds, shows results in UTC or your local time, and can convert a whole list of values at once.</p>
+
+      <h2>How do I use it?</h2>
+      <p>Choose one of the three tabs. In <b>Timestamp → Date</b>, paste a number and instantly see it as an ISO 8601 string, a UTC date and a local date. <b>All three result rows are selectable</b> — click any row (or focus it and press Enter or Space) to highlight the result you want; the highlighted row is the one you can copy. In <b>Date → Timestamp</b>, pick a date and time, choose whether it should be read as UTC or local time — the Seconds, Milliseconds and ISO 8601 results are all selectable the same way, so you can highlight and copy whichever form you need. In <b>Batch convert</b>, paste multiple lines and press Convert all — each line is detected automatically.</p>
+
+      <h2>Seconds or milliseconds — how does it tell?</h2>
+      <p>Current timestamps in seconds have about 10 digits (around 1.7 billion), while milliseconds have about 13 digits (around 1.7 trillion). The tool treats values below <code>100,000,000,000</code> as seconds and larger ones as milliseconds. That threshold works from the early 1970s (ms) to the year 5138 (s), so ordinary inputs are detected correctly without any setting.</p>
+
+      <h2>Unix epoch and common values</h2>
+      <p>The Unix epoch is 1970-01-01T00:00:00Z, timestamp <code>0</code>. Dates before that are negative. Because a timestamp is measured from a fixed UTC instant, it represents the same moment everywhere; only the displayed local time changes with time zone. The table shows a few reference points.</p>
+      <table>
+        <thead><tr><th>Timestamp (seconds)</th><th>UTC date</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>1970-01-01 00:00:00</td><td>Unix epoch</td></tr>
+          <tr><td>1000000000</td><td>2001-09-09 01:46:40</td><td>1 billion seconds</td></tr>
+          <tr><td>1700000000</td><td>2023-11-14 22:13:20</td><td>Example used above</td></tr>
+          <tr><td>2147483647</td><td>2038-01-19 03:14:07</td><td>32-bit signed limit (Y2K38)</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Multiply a seconds timestamp by 1000 to get milliseconds; divide to go back.</li>
+        <li>ISO 8601 (for example <code>2023-11-14T22:13:20.000Z</code>) is unambiguous and safe for APIs and logs.</li>
+        <li>This tool uses the browser's built-in Date engine, so the supported range matches JavaScript's date limits.</li>
+      </ul>
+
+      <h2>Common uses</h2>
+      <ul>
+        <li><b>Debugging logs and APIs</b> — turn a timestamp in a server log, JSON response or database row into a readable date to see exactly when an event happened.</li>
+        <li><b>JWT and token expiry</b> — decode an <code>exp</code> claim (always in seconds) to check when a token was issued or when it will expire.</li>
+        <li><b>Spreadsheets and databases</b> — convert between the seconds most backends use and the milliseconds that JavaScript and many analytics tools store, before importing or querying data.</li>
+        <li><b>Scheduling and countdowns</b> — find the exact date behind a future timestamp; then use the <a href="/countdown-timer/" title="Countdown Timer — count down to any date">Countdown Timer</a> to track the time remaining.</li>
+        <li><b>Working across time zones</b> — a timestamp is one instant worldwide; to compare clock times in different cities, open the <a href="/timezone-converter/" title="Time Zone Converter — compare times across cities">Time Zone Converter</a>.</li>
+      </ul>
+
+      <h2>Is my data private?</h2>
+      <p>Yes. Every conversion runs locally with JavaScript in your browser. Nothing you enter is uploaded, stored or logged by ToolsBase, and the values stay in the tab until you close or refresh it.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>What is a Unix timestamp?</h3>
+      <p>A Unix timestamp (epoch time) counts the seconds elapsed since 1970-01-01 UTC, ignoring leap seconds. It is a timezone-independent way to record a moment and is used in databases, APIs, logs and many programming languages.</p>
+      <h3>How do I convert a Unix timestamp to a date?</h3>
+      <p>Paste the number into the Timestamp → Date tab. The tool detects seconds or milliseconds automatically and shows the ISO 8601, UTC and local date. Click any result row to highlight and copy the form you need.</p>
+      <h3>How do I tell seconds from milliseconds?</h3>
+      <p>A current timestamp in seconds has about 10 digits (around 1.7 billion); in milliseconds it has about 13 digits (around 1.7 trillion). Values below 100 billion are treated as seconds and larger ones as milliseconds, so there is nothing to configure.</p>
+      <h3>How do I convert a date to a Unix timestamp?</h3>
+      <p>Open the Date → Timestamp tab, pick a date and time, and choose whether it should be read as UTC or your local time. The tool outputs both the seconds and milliseconds forms.</p>
+      <h3>Can I convert multiple timestamps at once?</h3>
+      <p>Yes. Use the Batch convert tab and paste one value per line — timestamps and date strings can be mixed. Each line is detected and converted automatically, and you can copy all results together.</p>
+      <h3>What is the difference between a Unix timestamp and epoch time?</h3>
+      <p>Nothing — they are the same thing. Unix time, epoch time, POSIX time and Unix timestamp all mean the number of seconds (or milliseconds) since 1 January 1970 00:00:00 UTC. The names are interchangeable, and you can paste any of them into this tool.</p>
+      <h3>Why do I get a different hour than expected?</h3>
+      <p>The same timestamp maps to different local clock times in different time zones. Click the UTC or Local result row to choose which representation is highlighted — the underlying instant is identical, only the display changes. The highlighted row shows which result is currently selected; all result rows can be clicked to select them.</p>
+      <h3>How do I get the current Unix timestamp in JavaScript?</h3>
+      <p>Use <code>Date.now()</code> for milliseconds, or <code>Math.floor(Date.now() / 1000)</code> for seconds. To convert a seconds timestamp back to a date, multiply by 1000 before calling <code>new Date()</code> — forgetting this factor is the most common conversion bug. The <b>Use now</b> button fills the current timestamp for you in either unit.</p>
+      <h3>What is the year 2038 problem (Y2K38)?</h3>
+      <p>Systems storing a Unix timestamp in a signed 32-bit integer overflow on 19 January 2038, once the value passes 2,147,483,647 seconds. Modern systems use 64-bit integers and are unaffected. The reference table above includes that 32-bit limit, and this tool converts values far beyond it.</p>
+      <h3>Why does the same timestamp show a different date on another computer?</h3>
+      <p>A timestamp is the same instant everywhere, but the local clock time depends on the device's time zone and daylight-saving rules. The ISO 8601 and UTC results are identical on every machine; only the local result changes. Click the Local result row to see the time in your device's zone.</p>
+      <h3>Does this tool handle negative timestamps before 1970?</h3>
+      <p>Yes. Dates before 1970 have negative timestamps and are converted correctly within the range JavaScript Date supports.</p>
+      <h3>Is my data private?</h3>
+      <p>Yes. Every conversion runs locally in your browser with JavaScript. Nothing you enter is uploaded, stored or logged by ToolsBase, and the values stay in the tab until you close or refresh it.</p>
+    </section>
+  </div>
+</section>
+
+<section class="related">
+  <div class="container">
+    <h2>Related tools</h2>
+    <p>Looking for another tool? These free, browser-based utilities need no sign-up.</p>
+    <div class="related-links">
+      <a href="/timezone-converter/" title="Time Zone Converter - Compare times across cities">Time Zone Converter</a>
+      <a href="/countdown-timer/" title="Countdown Timer - Free Online Countdown">Countdown Timer</a>
+      <a href="/age-calculator/" title="Age & Date Calculator - Calculate exact age">Age calculator</a>
+      <a href="/number-base/" title="Number Base Converter - Binary, Hex & more">Number base converter</a>
+      <a href="/crc-calculator/" title="CRC Calculator - CRC-8/16/32/64 Checksum | ToolsBase">CRC calculator</a>
+      <a href="/json-viewer/" title="JSON Viewer - Format, Validate & Explore JSON Online">JSON viewer &amp; formatter</a>
+      <a href="/image-resizer/" title="Resize and crop images to exact pixel sizes, including social media presets">Image Resizer</a>
+      <a href="/image-compressor/" title="Compress an image to an exact KB size in your browser">Image Compressor</a>
+      <a href="/ico-maker/" title="ICO Maker - Create icons and favicons in your browser">ICO Maker</a>      <a href="/aspect-ratio-calculator/" title="Aspect Ratio Calculator - Image &amp; Screen Ratio Calculator">Aspect ratio calculator</a>
+      <a href="/robots-txt-generator/" title="Robots.txt Generator - Free Online Creator">Robots.txt generator</a>
+      <a href="/utm-generator/" title="UTM Generator - Campaign Tracking URLs">UTM generator</a>
+      <a href="/jwt-decoder/" title="JWT Decoder - Decode JSON Web Token">JWT decoder</a>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-links">
+      <a href="/" title="All 33 free online tools on ToolsBase">Tools</a>
+      <a href="/about" title="About ToolsBase and our methodology">About</a>
+      <a href="/about#contact" title="Contact ToolsBase">Contact</a>
+      <a href="/privacy" title="Privacy Policy for ToolsBase">Privacy</a>
+      <a href="/terms" title="Terms of Service for ToolsBase">Terms</a>
+      <span>© 2026 ToolsBase</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var mode = 'ts2date';
+
+  // ---- helpers ----
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function toMs(num){
+    // below 1e11 => seconds, else milliseconds
+    return Math.abs(num) < 1e11 ? num * 1000 : num;
+  }
+  function unitOf(ms){
+    return ms % 1000 === 0 ? 's' : 'ms';
+  }
+  function detectUnitLabel(num){
+    return Math.abs(num) < 1e11 ? 'seconds' : 'milliseconds';
+  }
+  function isoLocal(d){
+    var off = -d.getTimezoneOffset();
+    var sign = off >= 0 ? '+' : '-';
+    var a = Math.abs(off);
+    var oh = pad(Math.floor(a/60)), om = pad(a%60);
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+sign+oh+':'+om;
+  }
+  function readableUTC(d){
+    var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return days[d.getUTCDay()]+', '+pad(d.getUTCDate())+' '+mon[d.getUTCMonth()]+' '+d.getUTCFullYear()+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+':'+pad(d.getUTCSeconds())+' UTC';
+  }
+  function readableLocal(d){
+    var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return days[d.getDay()]+', '+pad(d.getDate())+' '+mon[d.getMonth()]+' '+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+  }
+  function outRow(k,v,primary,tzChoice,selKey){
+    var cls='tc-out sel-choice'+(primary?' primary':'');
+    var attr=(tzChoice?' data-tz="'+tzChoice+'"':'')+(selKey?' data-sel="'+selKey+'"':'');
+    var h='<div class="'+cls+'"'+attr+' role="button" tabindex="0" aria-pressed="'+(primary?'true':'false')+'" title="Click to select this result"><div class="tc-k">'+k+'</div><div class="tc-v">'+v+'</div><button type="button" class="tc-c" data-copy="'+encodeURIComponent(v)+'">Copy</button></div>';
+    return h;
+  }
+  // make every result row selectable: click / Enter / Space highlights it.
+  // callback receives (selKey, tzChoice); tzChoice is null for non-zone rows.
+  function bindSelectable(panel, onChange){
+    var rows = panel.querySelectorAll('.tc-out.sel-choice');
+    for(var i=0;i<rows.length;i++){
+      (function(row){
+        function pick(){
+          if(row.classList.contains('primary')) return;
+          if(onChange) onChange(row.getAttribute('data-sel'), row.getAttribute('data-tz'));
+        }
+        row.addEventListener('click', function(e){
+          if(e.target && e.target.classList && e.target.classList.contains('tc-c')) return;
+          pick();
+        });
+        row.addEventListener('keydown', function(e){
+          if(e.key==='Enter' || e.key===' '){ e.preventDefault(); pick(); }
+        });
+      })(rows[i]);
+    }
+  }
+  function bindCopies(root){
+    var btns = root.querySelectorAll('.tc-c');
+    for(var i=0;i<btns.length;i++){
+      (function(b){
+        b.addEventListener('click',function(){
+          var txt = decodeURIComponent(b.getAttribute('data-copy'));
+          var done=function(){ b.textContent='Copied'; b.classList.add('ok'); setTimeout(function(){b.textContent='Copy';b.classList.remove('ok')},1500); };
+          if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){}); }
+          else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');done()}catch(e){} document.body.removeChild(ta); }
+        });
+      })(btns[i]);
+    }
+  }
+
+  // ---- tab switching ----
+  var tabs = $('tcTabs').querySelectorAll('button');
+  for(var t=0;t<tabs.length;t++){
+    (function(b){
+      b.addEventListener('click',function(){
+        mode = b.getAttribute('data-mode');
+        for(var i=0;i<tabs.length;i++) tabs[i].classList.toggle('active', tabs[i]===b);
+        $('panelTs2Date').style.display = mode==='ts2date'?'':'none';
+        $('panelDate2Ts').style.display = mode==='date2ts'?'':'none';
+        $('panelBatch').style.display  = mode==='batch'?'':'none';
+      });
+    })(tabs[t]);
+  }
+
+  // ---- timestamp -> date ----
+  var tsSelected = null; // key of the highlighted result: 'iso' | 'utc' | 'local'
+  function renderTs(){
+    var raw = $('tsInput').value.trim();
+    var err = $('tsErr');
+    if(!raw || !/^-?\d+(\.\d+)?$/.test(raw)){
+      $('tsResults').innerHTML=''; $('tsDetect').textContent=''; err.classList.add('show'); return;
+    }
+    err.classList.remove('show');
+    var num = parseFloat(raw);
+    var ms = toMs(num);
+    var d = new Date(ms);
+    if(isNaN(d.getTime())){
+      $('tsResults').innerHTML=''; $('tsDetect').textContent=''; err.classList.add('show'); return;
+    }
+    var unit = detectUnitLabel(num);
+    $('tsDetect').innerHTML='Detected as <b>'+unit+'</b> · '+raw+' '+(unit==='seconds'?'s':'ms')+' = '+ms+' ms';
+    if(!tsSelected) tsSelected = 'utc';
+    var localStr = readableLocal(d)+' (GMT'+(-d.getTimezoneOffset()>=0?'+':'-')+pad(Math.floor(Math.abs(d.getTimezoneOffset())/60))+':'+pad(Math.abs(d.getTimezoneOffset())%60)+')';
+    var h = outRow('ISO 8601', d.toISOString(), tsSelected==='iso', null, 'iso');
+    h += outRow('UTC', readableUTC(d), tsSelected==='utc', 'utc', 'utc');
+    h += outRow('Local', localStr, tsSelected==='local', 'local', 'local');
+    $('tsResults').innerHTML=h;
+    bindCopies($('tsResults'));
+    bindSelectable($('tsResults'), function(key, rowTz){
+      tsSelected = key;
+      renderTs();
+    });
+  }
+  $('tsInput').addEventListener('input', renderTs);
+  $('tsNowBtn').addEventListener('click', function(){
+    $('tsInput').value = String(Math.floor(Date.now()/1000)); renderTs();
+  });
+
+  // ---- date -> timestamp ----
+  var dateSelected = null; // 'sec' | 'ms' | 'iso'
+  function renderDate(){
+    var v = $('dateInput').value;
+    var res = $('dateResults');
+    if(!v){ res.innerHTML=''; return; }
+    var tz = $('dateTz').value;
+    var ms;
+    if(tz==='local'){
+      // datetime-local is interpreted as local wall-clock time
+      ms = new Date(v).getTime();
+    }else{
+      // treat the entered wall-clock as UTC
+      ms = Date.parse(v + (v.length===16?':00':'') + 'Z');
+    }
+    if(isNaN(ms)){ res.innerHTML=''; return; }
+    if(!dateSelected) dateSelected='sec';
+    var sec = Math.floor(ms/1000);
+    var h = outRow('Seconds', String(sec), dateSelected==='sec', null, 'sec');
+    h += outRow('Milliseconds', String(ms), dateSelected==='ms', null, 'ms');
+    h += outRow('ISO 8601', new Date(ms).toISOString(), dateSelected==='iso', null, 'iso');
+    res.innerHTML=h;
+    bindCopies(res);
+    bindSelectable(res, function(key){ dateSelected = key; renderDate(); });
+  }
+  $('dateInput').addEventListener('input', renderDate);
+  $('dateTz').addEventListener('change', renderDate);
+  $('dateNowBtn').addEventListener('click', function(){
+    var d = new Date();
+    var local = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    $('dateInput').value = $('dateTz').value==='utc'
+      ? d.toISOString().slice(0,19)
+      : local;
+    renderDate();
+  });
+
+  // ---- batch ----
+  function parseLine(s){
+    s = s.trim();
+    if(!s) return null;
+    if(/^-?\d+(\.\d+)?$/.test(s)){
+      var ms = toMs(parseFloat(s));
+      var d = new Date(ms);
+      if(isNaN(d.getTime())) return {in:s,out:'Invalid timestamp',bad:true};
+      return {in:s,out:d.toISOString()};
+    }
+    var p = Date.parse(s);
+    if(isNaN(p)) return {in:s,out:'Unrecognised date',bad:true};
+    return {in:s,out:String(Math.floor(p/1000))+'  ('+new Date(p).toISOString()+')'};
+  }
+  function runBatch(){
+    var lines = $('batchInput').value.split(/\r?\n/);
+    var rows=[], good=0, bad=0;
+    for(var i=0;i<lines.length;i++){
+      if(!lines[i].trim()) continue;
+      var r = parseLine(lines[i]);
+      if(!r) continue;
+      if(r.bad) bad++; else good++;
+      rows.push('<tr'+(r.bad?' class="bad"':'')+'><td class="in">'+escapeHtml(r.in)+'</td><td class="out">'+escapeHtml(r.out)+'</td></tr>');
+    }
+    if(!rows.length){ $('batchResults').innerHTML='<div class="tc-detect">Nothing to convert — paste timestamps or dates above, one per line.</div>'; return; }
+    $('batchResults').innerHTML='<table class="tc-table"><thead><tr><th>Input</th><th>Converted</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>'+
+      '<div class="tc-detect">'+good+' converted · '+bad+' unrecognised</div>';
+  }
+  function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  $('batchBtn').addEventListener('click', runBatch);
+  $('batchInput').addEventListener('input', function(){ /* convert on demand to keep large pastes snappy */ });
+  $('batchClearBtn').addEventListener('click', function(){ $('batchInput').value=''; $('batchResults').innerHTML=''; });
+  $('batchCopyBtn').addEventListener('click', function(){
+    var txt = $('batchResults').innerText || $('batchResults').textContent;
+    if(!txt) return;
+    var done=function(){ var b=$('batchCopyBtn'); b.textContent='Copied'; setTimeout(function(){b.textContent='Copy results'},1500); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){}); }
+    else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');done()}catch(e){} document.body.removeChild(ta); }
+  });
+
+  // ---- init ----
+  var nowSec = Math.floor(Date.now()/1000);
+  $('tsInput').value = String(nowSec);
+  $('dateInput').value = new Date().toISOString().slice(0,19);
+  renderTs();
+  renderDate();
+  runBatch();
+})();
+</script>
+<script>
+/* round57: keep active tree item visible below the sticky brand on load */
+(function(){
+  function revealActive(){
+    var nav=document.querySelector('aside.tree-nav');
+    if(!nav)return;
+    var a=nav.querySelector('a.tn-item.active')||nav.querySelector('a.tn-home.active');
+    if(!a)return;
+    var brand=nav.querySelector('.tn-brand');
+    var reserve=brand?brand.getBoundingClientRect().height+8:10;
+    var aTop=a.offsetTop, aBot=aTop+a.offsetHeight;
+    var top=nav.scrollTop, bot=top+nav.clientHeight;
+    if(aTop<top+reserve || aBot>bot-6){
+      nav.scrollTop=Math.max(0,aTop-reserve-4);
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(revealActive,60);}
+  else{window.addEventListener('load',function(){setTimeout(revealActive,60);});}
+})();
+</script>
+</body>
+</html>
