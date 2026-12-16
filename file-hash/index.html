@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hash Calculator - SHA, MD5 & ED2K for Files | ToolsBase</title>
   <meta name="description" content="Compute SHA-1/256/384/512, MD5, RIPEMD-160, ED2K and CRC-32 hashes for files, hex bytes or text. Batch files and verify known hashes in your browser.">
-  <meta name="keywords" content="hash calculator, sha256, md5, file checksum, crc32, duplicate file finder">
+  <meta name="keywords" content="hash calculator, sha256, md5, file checksum, crc32, duplicate file finder, sha256 checksum, verify checksum, file checksum tool, find duplicate files, hash file online">
   <link rel="canonical" href="https://toolsbase.uk/file-hash/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
@@ -90,6 +90,91 @@ aside.tree-nav a.tn-item{font-size:14px!important;padding-right:8px!important}
   }
 }
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ToolsBase",
+      "item": "https://toolsbase.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Hash Calculator",
+      "item": "https://toolsbase.uk/file-hash/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which hash should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use SHA-256 for general integrity checks and download verification. Avoid MD5 and SHA-1 when security matters, as both have known collision weaknesses; they remain useful for quick, non-security duplicate detection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does ED2K do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ED2K is the hash used by the eDonkey file-sharing network. It splits large files into chunks and combines the chunk hashes. It is included here for compatibility with legacy links rather than for new applications."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare many files at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add several files and the tool computes all selected algorithms for each one. Identical files produce identical digests, so scanning the values is a quick way to find duplicates in a folder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check the SHA-256 checksum of a downloaded file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add the file to the tool and it computes SHA-256 along with your other selected algorithms. Compare the digest with the checksum published by the source; if they match exactly, the file is intact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which hash algorithm should I use for files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use SHA-256 for general integrity checks and download verification. MD5 and SHA-1 are fine for quick, non-security duplicate detection but have known collision weaknesses, so avoid them when security matters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I find duplicate files with a hash calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add several files at once and compute the same algorithm for all of them. Files with identical content produce identical digests, so matching values reveal duplicates even if the file names differ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is ED2K and why is it included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ED2K is the hash used by the eDonkey file-sharing network. It splits large files into chunks and combines their hashes. It is provided for compatibility with legacy links rather than for new applications."
+      }
+    }
+  ]
+}
+</script>
+
   <style>
   /* bright theme + tree nav */
   :root{--bg:#FFFFFF;--surface:#FFFFFF;--bg-card:#FFFFFF;--tools-light:#EAF6F4;--chip:#EAF6F4;--line:#DEE7EC;--line-soft:#ECF1F4}
@@ -463,6 +548,15 @@ main.tool-section .container .fh-card{
       <p>ED2K is the hash used by the eDonkey file-sharing network. It splits large files into chunks and combines the chunk hashes. It is included here for compatibility with legacy links rather than for new applications.</p>
       <h3>Can I compare many files at once?</h3>
       <p>Yes. Add several files and the tool computes all selected algorithms for each one. Identical files produce identical digests, so scanning the values is a quick way to find duplicates in a folder.</p>
+    
+      <h3>How do I check the SHA-256 checksum of a downloaded file?</h3>
+      <p>Add the file to the tool and it computes SHA-256 along with your other selected algorithms. Compare the digest with the checksum published by the source; if they match exactly, the file is intact.</p>
+      <h3>Which hash algorithm should I use for files?</h3>
+      <p>Use SHA-256 for general integrity checks and download verification. MD5 and SHA-1 are fine for quick, non-security duplicate detection but have known collision weaknesses, so avoid them when security matters.</p>
+      <h3>How can I find duplicate files with a hash calculator?</h3>
+      <p>Add several files at once and compute the same algorithm for all of them. Files with identical content produce identical digests, so matching values reveal duplicates even if the file names differ.</p>
+      <h3>What is ED2K and why is it included?</h3>
+      <p>ED2K is the hash used by the eDonkey file-sharing network. It splits large files into chunks and combines their hashes. It is provided for compatibility with legacy links rather than for new applications.</p>
     </section>
     </div>
   </main>

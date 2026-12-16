@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Case Converter - camelCase, snake_case & more | ToolsBase</title>
   <meta name="description" content="Convert naming conventions between camelCase, PascalCase, snake_case and kebab-case in real time. Free, private and browser-based, with detected-style feedback.">
-  <meta name="keywords" content="camelcase, snakecase, pascalcase, kebabcase, case converter, naming convention">
+  <meta name="keywords" content="camelcase, snakecase, pascalcase, kebabcase, case converter, naming convention, camelcase to snake case, kebab case converter, pascal case, naming convention converter">
   <link rel="canonical" href="https://toolsbase.uk/formats-converter/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
@@ -257,6 +257,91 @@ footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!im
   }
 }
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ToolsBase",
+      "item": "https://toolsbase.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case Converter",
+      "item": "https://toolsbase.uk/formats-converter/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which convention should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the language. JavaScript and Java commonly use camelCase for variables, Python favours snake_case, CSS class names often use kebab-case, and C# uses PascalCase for public members. Follow the conventions of the codebase you are working in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are acronyms handled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool treats consecutive capitals as part of a word, so HTTPServer becomes http_server rather than h_t_t_p_server. If a result looks odd, adding spaces between the parts usually gives a cleaner split."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it handle non-English characters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Basic Latin letters are handled reliably. For accented or non-Latin scripts, check the output carefully, because casing rules differ between languages and may not map neatly to every convention."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert camelCase to snake_case?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your identifier and the tool detects the current style, then offers camelCase, PascalCase, snake_case and kebab-case versions. Click a result to copy it. It handles acronyms such as HTTPServer sensibly rather than splitting every capital."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between snake_case and kebab-case?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "snake_case uses an underscore between words, as in user_name, and is common in Python and databases. kebab-case uses a hyphen, as in user-name, and is the usual choice for CSS classes and URLs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which naming convention should I use in JavaScript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JavaScript and Java generally use camelCase for variables and functions and PascalCase for classes and components. Python favours snake_case and CSS class names often use kebab-case. The tool converts between all of them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the case converter support non-English letters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Basic Latin letters convert reliably. For accented or non-Latin scripts, check the output, because casing rules differ between languages and may not map cleanly onto every convention."
+      }
+    }
+  ]
+}
+</script>
+
 
 <style>
 /* round4 bright theme + tree nav */
@@ -527,6 +612,15 @@ nav .nav-links{margin-left:auto!important}
       <p>The tool treats consecutive capitals as part of a word, so HTTPServer becomes http_server rather than h_t_t_p_server. If a result looks odd, adding spaces between the parts usually gives a cleaner split.</p>
       <h3>Does it handle non-English characters?</h3>
       <p>Basic Latin letters are handled reliably. For accented or non-Latin scripts, check the output carefully, because casing rules differ between languages and may not map neatly to every convention.</p>
+    
+      <h3>How do I convert camelCase to snake_case?</h3>
+      <p>Paste your identifier and the tool detects the current style, then offers camelCase, PascalCase, snake_case and kebab-case versions. Click a result to copy it. It handles acronyms such as HTTPServer sensibly rather than splitting every capital.</p>
+      <h3>What is the difference between snake_case and kebab-case?</h3>
+      <p>snake_case uses an underscore between words, as in user_name, and is common in Python and databases. kebab-case uses a hyphen, as in user-name, and is the usual choice for CSS classes and URLs.</p>
+      <h3>Which naming convention should I use in JavaScript?</h3>
+      <p>JavaScript and Java generally use camelCase for variables and functions and PascalCase for classes and components. Python favours snake_case and CSS class names often use kebab-case. The tool converts between all of them.</p>
+      <h3>Does the case converter support non-English letters?</h3>
+      <p>Basic Latin letters convert reliably. For accented or non-Latin scripts, check the output, because casing rules differ between languages and may not map cleanly onto every convention.</p>
     </section>
     </div>
   </div>

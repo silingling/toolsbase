@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Regex Tester - Test Regular Expressions | ToolsBase</title>
   <meta name="description" content="Test and debug regular expressions in real time. Supports all JavaScript regex flags, match highlighting, group capture and substitution. Free and private.">
-  <meta name="keywords" content="regex tester, regular expression tester, regex online, regex debugger, regex playground">
+  <meta name="keywords" content="regex tester, regular expression tester, regex online, regex debugger, regex playground, regex tester online, regex flags, test regex javascript">
   <link rel="canonical" href="https://toolsbase.uk/regex-tester/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
@@ -35,6 +35,91 @@
   }
 }
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ToolsBase",
+      "item": "https://toolsbase.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Regex Tester",
+      "item": "https://toolsbase.uk/regex-tester/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which regex flavour does it use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It uses JavaScript's built-in RegExp engine, so the syntax matches what you would write in browser or Node.js code. Patterns from Python or PCRE may need small adjustments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the flags mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "g finds all matches rather than the first, i ignores case, m makes anchors work per line, s lets dot match newlines, u enables Unicode mode and y sticks to the last match position."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my pattern match nothing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check escaping first: literal dots and brackets need a backslash. Then check the flags — a missing i or m often explains an unexpected empty result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test a regular expression online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type your pattern into the regex field and your sample text below it. Matches are highlighted live, and you can toggle flags such as global and case-insensitive to see how the result changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which regex flavour does this tester use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It uses JavaScript's built-in RegExp engine, so the syntax matches what you would write in browser or Node.js code. Patterns written for Python or PCRE may need small adjustments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the regex flags g, i and m do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "g finds all matches instead of only the first, i ignores case, and m makes the start and end anchors work line by line. Other flags include s to let the dot match newlines and u for Unicode mode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my regex match nothing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check escaping first, because literal dots, brackets and other special characters need a backslash. Then check the flags, since a missing i or m often explains an unexpected empty result."
+      }
+    }
+  ]
+}
+</script>
+
   <style>
     :root {
       --tools-red: #185FA5;
@@ -806,6 +891,15 @@ IPv4: 192.168.1.1</textarea>
       <p>g finds all matches rather than the first, i ignores case, m makes anchors work per line, s lets dot match newlines, u enables Unicode mode and y sticks to the last match position.</p>
       <h3>Why does my pattern match nothing?</h3>
       <p>Check escaping first: literal dots and brackets need a backslash. Then check the flags — a missing i or m often explains an unexpected empty result.</p>
+    
+      <h3>How do I test a regular expression online?</h3>
+      <p>Type your pattern into the regex field and your sample text below it. Matches are highlighted live, and you can toggle flags such as global and case-insensitive to see how the result changes.</p>
+      <h3>Which regex flavour does this tester use?</h3>
+      <p>It uses JavaScript's built-in RegExp engine, so the syntax matches what you would write in browser or Node.js code. Patterns written for Python or PCRE may need small adjustments.</p>
+      <h3>What do the regex flags g, i and m do?</h3>
+      <p>g finds all matches instead of only the first, i ignores case, and m makes the start and end anchors work line by line. Other flags include s to let the dot match newlines and u for Unicode mode.</p>
+      <h3>Why does my regex match nothing?</h3>
+      <p>Check escaping first, because literal dots, brackets and other special characters need a backslash. Then check the flags, since a missing i or m often explains an unexpected empty result.</p>
     </section>
 
       <!-- Copy Toast -->

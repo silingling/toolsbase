@@ -104,7 +104,7 @@
       "name": "What does Crawl-delay do?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Crawl-delay asks a crawler to wait a number of seconds between requests. Googlebot ignores it; Bing and several other bots honour it. Use it sparingly."
+        "text": "Crawl-delay asks a crawler to wait a number of seconds between requests. Google does not support the crawl-delay directive - Googlebot ignores it completely. Support varies by search engine: Bing and some other crawlers honour it, while many others do not. A robots.txt containing Crawl-delay only affects crawlers that choose to respect it and will not slow down Googlebot; use Google Search Console crawl rate settings to limit Googlebot."
       }
     },
     {
@@ -548,6 +548,8 @@ nav .nav-links{margin-left:auto!important}
       <h2>How do I use it?</h2>
       <p>Fill the sitemap URL if you have one, add rules with a user-agent (use <code>*</code> for all crawlers), a directive and a path, then edit the generated text if needed. Click <b>Copy to clipboard</b> or <b>Download robots.txt</b>. The preview updates as you type. Start with a preset such as <b>Allow all</b> or <b>Block admin &amp; cart</b> if you want a quick starting point.</p>
 
+      <p><strong>Note on Crawl-delay:</strong> Google does not support this directive, so a Crawl-delay line in your generated file has no effect on Googlebot. Different search engines support it to different degrees (Bing and some others honour it). Generate it only if you specifically want to politely throttle those crawlers that do respect it.</p>
+
       <h2>A minimal robots.txt example</h2>
       <table>
         <thead><tr><th>Line</th><th>Meaning</th></tr></thead>
@@ -582,7 +584,7 @@ nav .nav-links{margin-left:auto!important}
       <h3>Can robots.txt hide a page from Google?</h3>
       <p>No. Disallow blocks crawling, not indexing — a blocked URL can still appear in results. Use noindex or the URL Removal tool to remove it from the index.</p>
       <h3>What does Crawl-delay do?</h3>
-      <p>It asks a crawler to wait a number of seconds between requests. Googlebot ignores it; Bing and some other bots honour it.</p>
+      <p>It asks a crawler to wait a number of seconds between requests. <strong>Google does not support the crawl-delay directive — Googlebot ignores it completely.</strong> Support varies by search engine: Bing and some other crawlers honour it, while many others do not. If you generate a robots.txt that contains a Crawl-delay line, be aware that it only affects the crawlers that choose to respect it; it will not slow down Googlebot. To limit Googlebot, use the crawl rate settings in Google Search Console instead.</p>
       <h3>What does the Sitemap directive do?</h3>
       <p>It gives crawlers the full URL of your XML sitemap so they can discover pages more easily. It is a hint, not a guarantee of indexing.</p>
       <h3>Are wildcards supported?</h3>

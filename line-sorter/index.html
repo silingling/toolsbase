@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Line Sorter - Sort, Deduplicate & Shuffle Lines | ToolsBase</title>
   <meta name="description" content="Sort lines alphabetically, remove duplicates and shuffle text. Supports A to Z, Z to A, case-insensitive sorting and blank line trimming. Free and private.">
-  <meta name="keywords" content="line sorter, sort lines, deduplicate, shuffle, text sorter, sort tool">
+  <meta name="keywords" content="line sorter, sort lines, deduplicate, shuffle, text sorter, sort tool, sort lines online, remove duplicate lines, dedupe text, shuffle lines, blank line remover">
   <link rel="canonical" href="https://toolsbase.uk/line-sorter/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
@@ -234,6 +234,91 @@ footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!im
   }
 }
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ToolsBase",
+      "item": "https://toolsbase.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Line Sorter",
+      "item": "https://toolsbase.uk/line-sorter/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does sorting ignore case?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By default uppercase and lowercase are compared as written, which can group capitalised words first. Tick Ignore case for a natural alphabetical order regardless of capitalisation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Deduplicate consider a duplicate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lines are compared after the whitespace and case options are applied, so two lines that differ only in spacing or capitalisation can be treated as the same. Check the options before you run it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the shuffle cryptographically secure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It uses the browser's random number generator and is meant for ordering lists, not for security-sensitive draws. Use a dedicated secure random tool for anything that must be unpredictable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I sort lines of text alphabetically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your lines and choose A to Z or Z to A. The sorter arranges them alphabetically and can ignore case for a natural order regardless of capitalisation. Copy the result when done."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I remove duplicate lines from a list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the list and enable Deduplicate. Matching lines are reduced to one. Case and whitespace options are applied first, so lines differing only by capitalisation or spacing can be treated as duplicates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I randomly shuffle a list of lines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the Shuffle option to randomise line order. It is intended for ordering lists and informal draws, not for security-sensitive randomness, where a dedicated secure random source is required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I remove blank lines while sorting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Enable blank-line trimming to drop empty lines from the result. Combining it with sorting and deduplication is a quick way to clean up pasted lists before using them."
+      }
+    }
+  ]
+}
+</script>
+
 
 <style>
 /* round4 bright theme + tree nav */
@@ -528,6 +613,15 @@ nav .nav-links{margin-left:auto!important}
       <p>Lines are compared after the whitespace and case options are applied, so two lines that differ only in spacing or capitalisation can be treated as the same. Check the options before you run it.</p>
       <h3>Is the shuffle cryptographically secure?</h3>
       <p>No. It uses the browser's random number generator and is meant for ordering lists, not for security-sensitive draws. Use a dedicated secure random tool for anything that must be unpredictable.</p>
+    
+      <h3>How do I sort lines of text alphabetically?</h3>
+      <p>Paste your lines and choose A to Z or Z to A. The sorter arranges them alphabetically and can ignore case for a natural order regardless of capitalisation. Copy the result when done.</p>
+      <h3>How do I remove duplicate lines from a list?</h3>
+      <p>Paste the list and enable Deduplicate. Matching lines are reduced to one. Case and whitespace options are applied first, so lines differing only by capitalisation or spacing can be treated as duplicates.</p>
+      <h3>How do I randomly shuffle a list of lines?</h3>
+      <p>Use the Shuffle option to randomise line order. It is intended for ordering lists and informal draws, not for security-sensitive randomness, where a dedicated secure random source is required.</p>
+      <h3>Can I remove blank lines while sorting?</h3>
+      <p>Yes. Enable blank-line trimming to drop empty lines from the result. Combining it with sorting and deduplication is a quick way to clean up pasted lists before using them.</p>
     </section>
     </div>
   </main>

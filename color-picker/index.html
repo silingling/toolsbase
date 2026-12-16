@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Color Picker - HEX, RGB, HSL Converter | ToolsBase</title>
   <meta name="description" content="Pick a color and convert it between HEX, RGB and HSL instantly. Explore harmonies, save recent picks and copy any value in one click. Free and browser-based.">
-  <meta name="keywords" content="color picker, hex color, rgb, hsl, color converter, color palette">
+  <meta name="keywords" content="color picker, hex color, rgb, hsl, color converter, color palette, hex to rgb, complementary colors, color harmonies, css color picker, accessible colors">
   <link rel="canonical" href="https://toolsbase.uk/color-picker/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
@@ -32,6 +32,91 @@
     "priceCurrency": "USD"
   }
 }</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ToolsBase",
+      "item": "https://toolsbase.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Color Picker",
+      "item": "https://toolsbase.uk/color-picker/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between HEX, RGB and HSL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HEX is a compact six-digit notation for red, green and blue channels. RGB states the same channels as numbers from 0 to 255. HSL describes hue, saturation and lightness, which is often easier when you want to lighten or darken an existing color."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I use a color harmony?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Harmonies give you a set of colors that work together by design. Complementary pairs suit call-to-action buttons, while analogous schemes produce calmer backgrounds. They are a starting point, not a rule — adjust lightness until the contrast is right."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the copied values ready for CSS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. HEX and RGB values can be pasted directly into a stylesheet, and HSL is supported by every modern browser. Check contrast against your text color before shipping, especially for small text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert HEX to RGB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A HEX value such as #185FA5 is just a compact way of writing three channels: 18 hex is red, 5F is green and A5 is blue. The picker converts between HEX, RGB and HSL instantly as you adjust the colour or type a value."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a complementary colour and how do I use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A complementary colour sits opposite your chosen hue on the colour wheel, for example blue and orange. The harmony tool generates these pairs, which are useful for accent buttons and call-to-action highlights."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I choose colours that are accessible?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check contrast between text and background rather than relying on looks alone. Use the lightness control to lighten a background or darken text until the pair is easy to read, especially for small text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy colour values straight into CSS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. HEX and RGB values paste directly into a stylesheet, and HSL is supported by every modern browser. The picker gives you all three formats so you can use whichever your project prefers."
+      }
+    }
+  ]
+}
+</script>
+
   <style>
     :root{--tools-red:#185FA5;--tools-dark:#0C447C;--tools-light:#E6F1FB;--gold:#185FA5;--bg:#F7F8FA;--bg-card:#fff;--text:#2c2c2c;--text-light:#666;--text-muted:#999;--radius:16px;--shadow:0 4px 20px rgba(0,0,0,.06);--border-light:#eee;--nav-bg:var(--bg-card);--nav-border:#eee;--foot-bg:var(--bg-card);--foot-border:#eee}
     body.dark{--tools-light:#182B45;--bg:#0d0d18;--bg-card:#16162a;--text:#dddef0;--text-light:#adadc8;--text-muted:#7a7a9a;--shadow:0 4px 20px rgba(0,0,0,.4);--border-light:#2a2a48;--nav-bg:#111124;--nav-border:#282848;--foot-bg:#111124;--foot-border:#282848}
@@ -541,6 +626,15 @@ nav .nav-links{margin-left:auto!important}
       <p>Harmonies give you a set of colors that work together by design. Complementary pairs suit call-to-action buttons, while analogous schemes produce calmer backgrounds. They are a starting point, not a rule — adjust lightness until the contrast is right.</p>
       <h3>Are the copied values ready for CSS?</h3>
       <p>Yes. HEX and RGB values can be pasted directly into a stylesheet, and HSL is supported by every modern browser. Check contrast against your text color before shipping, especially for small text.</p>
+    
+      <h3>How do I convert HEX to RGB?</h3>
+      <p>A HEX value such as #185FA5 is just a compact way of writing three channels: 18 hex is red, 5F is green and A5 is blue. The picker converts between HEX, RGB and HSL instantly as you adjust the colour or type a value.</p>
+      <h3>What is a complementary colour and how do I use it?</h3>
+      <p>A complementary colour sits opposite your chosen hue on the colour wheel, for example blue and orange. The harmony tool generates these pairs, which are useful for accent buttons and call-to-action highlights.</p>
+      <h3>How do I choose colours that are accessible?</h3>
+      <p>Check contrast between text and background rather than relying on looks alone. Use the lightness control to lighten a background or darken text until the pair is easy to read, especially for small text.</p>
+      <h3>Can I copy colour values straight into CSS?</h3>
+      <p>Yes. HEX and RGB values paste directly into a stylesheet, and HSL is supported by every modern browser. The picker gives you all three formats so you can use whichever your project prefers.</p>
     </section>
   </div>
 </section>

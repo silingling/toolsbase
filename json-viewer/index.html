@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JSON Viewer - Format, Validate &amp; Explore | ToolsBase</title>
   <meta name="description" content="Paste, format, validate and explore JSON in your browser. Tree view, syntax error location, minify, copy and download. No account, no upload — data stays local.">
-  <meta name="keywords" content="JSON viewer, JSON formatter, JSON validator, JSON tree, minify JSON">
+  <meta name="keywords" content="JSON viewer, JSON formatter, JSON validator, JSON tree, minify JSON, json tree viewer, fix json error">
   <link rel="canonical" href="https://toolsbase.uk/json-viewer/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
@@ -125,6 +125,91 @@ footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!im
   }
 }
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ToolsBase",
+      "item": "https://toolsbase.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "JSON Viewer",
+      "item": "https://toolsbase.uk/json-viewer/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does it report a syntax error?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The parser reports the position where it stopped, so you can jump to the problematic character. Common causes are a missing comma, a trailing comma or an unquoted key."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the tree view good for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Large API responses are hard to read as raw text. The tree collapses arrays and objects, letting you open one branch at a time and click a value to copy it without selecting text by hand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does formatting change the data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Formatting only adds whitespace and line breaks. Minifying removes them. Neither changes keys, values or order, so the result is semantically identical to the input."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I format and validate JSON online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste JSON and the viewer checks it and pretty-prints it with indentation and line breaks. If there is a syntax error, it reports the position where parsing stopped so you can jump to the problem."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find an error in my JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look at the reported character position. Common causes are a missing comma between entries, a trailing comma after the last item, an unquoted key, or single quotes where JSON requires double quotes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does minifying JSON do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Minifying removes whitespace and line breaks to shrink the text. It does not change any keys, values or their order, so the minified version is semantically identical to the original."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a JSON tree view useful for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Large API responses are hard to read as raw text. The tree view collapses arrays and objects so you can expand one branch at a time and click a value to copy it without selecting text manually."
+      }
+    }
+  ]
+}
+</script>
+
 
 <style>
 /* bright theme + tree nav */
@@ -633,6 +718,15 @@ nav .nav-links{margin-left:auto!important}
       <p>Large API responses are hard to read as raw text. The tree collapses arrays and objects, letting you open one branch at a time and click a value to copy it without selecting text by hand.</p>
       <h3>Does formatting change the data?</h3>
       <p>No. Formatting only adds whitespace and line breaks. Minifying removes them. Neither changes keys, values or order, so the result is semantically identical to the input.</p>
+    
+      <h3>How do I format and validate JSON online?</h3>
+      <p>Paste JSON and the viewer checks it and pretty-prints it with indentation and line breaks. If there is a syntax error, it reports the position where parsing stopped so you can jump to the problem.</p>
+      <h3>How do I find an error in my JSON?</h3>
+      <p>Look at the reported character position. Common causes are a missing comma between entries, a trailing comma after the last item, an unquoted key, or single quotes where JSON requires double quotes.</p>
+      <h3>What does minifying JSON do?</h3>
+      <p>Minifying removes whitespace and line breaks to shrink the text. It does not change any keys, values or their order, so the minified version is semantically identical to the original.</p>
+      <h3>What is a JSON tree view useful for?</h3>
+      <p>Large API responses are hard to read as raw text. The tree view collapses arrays and objects so you can expand one branch at a time and click a value to copy it without selecting text manually.</p>
     </section>
     </div>
   </main>

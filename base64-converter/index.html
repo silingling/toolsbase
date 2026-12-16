@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Base64 Encoder / Decoder - Free Online Tool | ToolsBase</title>
   <meta name="description" content="Encode text to Base64 or decode Base64 back to plain text in real time. Free, private and browser-based, with UTF-8 support, auto-detection and one-click copy.">
-  <meta name="keywords" content="base64, base64 encoder, base64 decoder, base64 converter, base64 online">
+  <meta name="keywords" content="base64, base64 encoder, base64 decoder, base64 converter, base64 online, base64 encode text, base64 decode online, base64 utf8, base64 data url">
   <link rel="canonical" href="https://toolsbase.uk/base64-converter/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
@@ -261,6 +261,91 @@ footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!im
   }
 }
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ToolsBase",
+      "item": "https://toolsbase.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Base64 Encoder / Decoder",
+      "item": "https://toolsbase.uk/base64-converter/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Base64 a form of encryption?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Base64 is an encoding scheme, not encryption. Anyone can decode it instantly, so never use it to protect secrets. It is only meant to make binary data safe to transport through text-only channels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do encoded strings end with equal signs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The equals signs are padding characters. Base64 works in groups of three bytes, and padding fills the leftover space so the encoded length is always a multiple of four. They can be removed by some decoders but are part of the standard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I decode non-English text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The tool uses UTF-8, so characters such as Chinese, Cyrillic and emoji round-trip correctly. If the decoded output looks garbled, the original string was probably encoded with a different character set."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I encode text to Base64?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type or paste plain text into the input and the encoded Base64 string appears instantly on the other side. Encoding runs locally with UTF-8, so accented letters and emoji are preserved, and you can copy the result in one click."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I decode a Base64 string back to text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the Base64 string into either panel and the tool decodes it to readable text in real time. It auto-detects which side you are editing. If the output looks garbled, the original text was probably encoded with a character set other than UTF-8."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Base64 safe for storing passwords or API keys?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Base64 is reversible encoding, not encryption, so anyone can decode it instantly. Never use it to protect secrets. For sensitive values use real encryption or a secret manager instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Base64 used for in practice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is mainly used to carry binary data through text-only channels, such as email attachments, data URLs in web pages, and small payloads in JSON APIs. It makes bytes safe to transport, not private."
+      }
+    }
+  ]
+}
+</script>
+
 
 <style>
 /* round4 bright theme + tree nav */
@@ -538,6 +623,15 @@ nav .nav-links{margin-left:auto!important}
       <p>The equals signs are padding characters. Base64 works in groups of three bytes, and padding fills the leftover space so the encoded length is always a multiple of four. They can be removed by some decoders but are part of the standard.</p>
       <h3>Can I decode non-English text?</h3>
       <p>Yes. The tool uses UTF-8, so characters such as Chinese, Cyrillic and emoji round-trip correctly. If the decoded output looks garbled, the original string was probably encoded with a different character set.</p>
+    
+      <h3>How do I encode text to Base64?</h3>
+      <p>Type or paste plain text into the input and the encoded Base64 string appears instantly on the other side. Encoding runs locally with UTF-8, so accented letters and emoji are preserved, and you can copy the result in one click.</p>
+      <h3>How do I decode a Base64 string back to text?</h3>
+      <p>Paste the Base64 string into either panel and the tool decodes it to readable text in real time. It auto-detects which side you are editing. If the output looks garbled, the original text was probably encoded with a character set other than UTF-8.</p>
+      <h3>Is Base64 safe for storing passwords or API keys?</h3>
+      <p>No. Base64 is reversible encoding, not encryption, so anyone can decode it instantly. Never use it to protect secrets. For sensitive values use real encryption or a secret manager instead.</p>
+      <h3>What is Base64 used for in practice?</h3>
+      <p>It is mainly used to carry binary data through text-only channels, such as email attachments, data URLs in web pages, and small payloads in JSON APIs. It makes bytes safe to transport, not private.</p>
     </section>
     </div>
   </div>

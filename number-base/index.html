@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Number Base Converter - Binary to Hex | ToolsBase</title>
   <meta name="description" content="Convert numbers between binary, octal, decimal, hexadecimal and any base from 2 to 62. Free, private and browser-based, with instant results and validity hints.">
-  <meta name="keywords" content="base converter, binary converter, hex converter, octal, decimal, number conversion">
+  <meta name="keywords" content="base converter, binary converter, hex converter, octal, decimal, number conversion, binary to decimal, decimal to hex, base converter online, octal converter, binary to hex">
   <link rel="canonical" href="https://toolsbase.uk/number-base/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
@@ -32,6 +32,91 @@
     "priceCurrency": "USD"
   }
 }</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ToolsBase",
+      "item": "https://toolsbase.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Number Base Converter",
+      "item": "https://toolsbase.uk/number-base/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are bases above 16 used for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Base 36 uses digits 0-9 and letters A-Z, which makes it a compact way to represent large integers in short strings. It is common in short URLs and ticket references."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my input show as invalid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each base only allows digits below its value. Binary accepts only 0 and 1, octal 0-7, and hexadecimal 0-9 plus A-F. The tool flags characters outside the selected base as you type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert fractional numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This tool is designed for integers. Fractional values and signs are not part of the standard integer-base conversion it performs, so convert the whole-number part and handle any fraction separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert binary to decimal or hex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type the binary number and choose the target base. The converter supports binary, octal, decimal and hexadecimal, plus any base from 2 to 62, and updates the result as you type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are bases above 16 used for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Base 36 uses digits 0-9 and letters A-Z, making it a compact way to represent large integers in short strings. It appears in short URLs and ticket references, while base 64 style alphabets show up in encoding schemes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my number show as invalid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each base only allows digits smaller than its value. Binary accepts only 0 and 1, octal 0-7, and hexadecimal 0-9 plus A-F. The tool flags characters that do not belong to the selected base as you type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert fractional or negative numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This tool is designed for integers. Fractional values and signs are outside the integer-base conversion it performs, so convert the whole-number part and handle any fraction separately."
+      }
+    }
+  ]
+}
+</script>
+
   <style>
     :root { --tools-red: #185FA5; --tools-dark: #0C447C; --tools-light: #E6F1FB; --bg: #F7F8FA; --bg-card: #fff; --text: #2c2c2c; --text-light: #666; --text-muted: #999; --radius: 16px; --shadow: 0 4px 20px rgba(0,0,0,.06); }
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -441,6 +526,15 @@ nav .nav-links{margin-left:auto!important}
       <p>Each base only allows digits below its value. Binary accepts only 0 and 1, octal 0-7, and hexadecimal 0-9 plus A-F. The tool flags characters outside the selected base as you type.</p>
       <h3>Can I convert fractional numbers?</h3>
       <p>This tool is designed for integers. Fractional values and signs are not part of the standard integer-base conversion it performs, so convert the whole-number part and handle any fraction separately.</p>
+    
+      <h3>How do I convert binary to decimal or hex?</h3>
+      <p>Type the binary number and choose the target base. The converter supports binary, octal, decimal and hexadecimal, plus any base from 2 to 62, and updates the result as you type.</p>
+      <h3>What are bases above 16 used for?</h3>
+      <p>Base 36 uses digits 0-9 and letters A-Z, making it a compact way to represent large integers in short strings. It appears in short URLs and ticket references, while base 64 style alphabets show up in encoding schemes.</p>
+      <h3>Why does my number show as invalid?</h3>
+      <p>Each base only allows digits smaller than its value. Binary accepts only 0 and 1, octal 0-7, and hexadecimal 0-9 plus A-F. The tool flags characters that do not belong to the selected base as you type.</p>
+      <h3>Can I convert fractional or negative numbers?</h3>
+      <p>This tool is designed for integers. Fractional values and signs are outside the integer-base conversion it performs, so convert the whole-number part and handle any fraction separately.</p>
     </section>
   </div>
 </section>

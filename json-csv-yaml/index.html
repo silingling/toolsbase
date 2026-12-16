@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JSON CSV YAML Converter - Free Online Tool | ToolsBase</title>
   <meta name="description" content="Convert data between JSON, CSV and YAML instantly. Free converter with auto-detect, line numbers and validation. Convert locally and copy the result — no upload.">
-  <meta name="keywords" content="json converter, csv converter, yaml converter, json to csv, data converter">
+  <meta name="keywords" content="json converter, csv converter, yaml converter, json to csv, data converter, csv to json, yaml to json, convert json online, data format converter">
   <link rel="canonical" href="https://toolsbase.uk/json-csv-yaml/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
@@ -35,6 +35,91 @@
   }
 }
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ToolsBase",
+      "item": "https://toolsbase.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "JSON CSV YAML Converter",
+      "item": "https://toolsbase.uk/json-csv-yaml/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "When should I use CSV instead of JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CSV is compact and opens directly in spreadsheets, which suits flat tabular data. JSON keeps types and nesting, so prefer it for APIs, nested objects and anything a spreadsheet would flatten badly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does sorting keys do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It writes object keys in alphabetical order instead of their original order. This makes diffs stable and output reproducible, which is useful when files are version-controlled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it handle arrays of objects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A CSV with a header row maps naturally to a JSON array of objects, and the converter reverses that on the way back. For deeply nested structures, check the result, because CSV is a flat format."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert JSON to CSV?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste a JSON array of objects into the tool and it produces a CSV with a header row drawn from the object keys. Nested objects are flattened, so check the result for deeply structured data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert CSV to JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste CSV with a header row and the tool maps each row to a JSON object, producing an array of objects. It auto-detects the input format, so you can paste either side and copy the converted output."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I use YAML instead of JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "YAML is easier to read for configuration files because it uses indentation and avoids many quotes and brackets. JSON is stricter and parses faster, so it is preferred for APIs and machine-to-machine data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does converting JSON to CSV lose data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CSV is a flat format, so nested objects and arrays cannot be represented directly and are flattened or simplified. For data with deep nesting, keep a JSON version as the source of truth."
+      }
+    }
+  ]
+}
+</script>
+
   <style>
     :root {
       --tools-red: #185FA5;
@@ -616,6 +701,15 @@ nav .nav-links{margin-left:auto!important}
       <p>It writes object keys in alphabetical order instead of their original order. This makes diffs stable and output reproducible, which is useful when files are version-controlled.</p>
       <h3>Can it handle arrays of objects?</h3>
       <p>Yes. A CSV with a header row maps naturally to a JSON array of objects, and the converter reverses that on the way back. For deeply nested structures, check the result, because CSV is a flat format.</p>
+    
+      <h3>How do I convert JSON to CSV?</h3>
+      <p>Paste a JSON array of objects into the tool and it produces a CSV with a header row drawn from the object keys. Nested objects are flattened, so check the result for deeply structured data.</p>
+      <h3>How do I convert CSV to JSON?</h3>
+      <p>Paste CSV with a header row and the tool maps each row to a JSON object, producing an array of objects. It auto-detects the input format, so you can paste either side and copy the converted output.</p>
+      <h3>When should I use YAML instead of JSON?</h3>
+      <p>YAML is easier to read for configuration files because it uses indentation and avoids many quotes and brackets. JSON is stricter and parses faster, so it is preferred for APIs and machine-to-machine data.</p>
+      <h3>Does converting JSON to CSV lose data?</h3>
+      <p>CSV is a flat format, so nested objects and arrays cannot be represented directly and are flattened or simplified. For data with deep nesting, keep a JSON version as the source of truth.</p>
     </section>
 
     </div>
