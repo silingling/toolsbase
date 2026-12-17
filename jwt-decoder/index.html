@@ -546,8 +546,6 @@ nav .nav-links{margin-left:auto!important}
       <h2>Decoding is not signature verification</h2>
       <p>This tool <b>decodes</b> — it splits the token and reverses the Base64URL encoding so you can read the JSON. It does <b>not</b> verify the signature or confirm the token was issued by who it claims. Decoding a forged token still produces perfectly readable output. To truly validate a token you need the secret or public key and a JWT library (for example <code>jwt.io</code> or your server). Never make trust decisions from claims you have not verified.</p>
 
-      <h2>Is my data private?</h2>
-      <p>Yes. Decoding happens locally with JavaScript in your browser. The token is never uploaded, stored or logged by ToolsBase.</p>
 
       <h2>Frequently asked questions</h2>
       <h3>What is a JWT?</h3>
