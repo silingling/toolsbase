@@ -972,42 +972,74 @@ function buildPalettePDF() {
     groups.push({ label: label, colors: colors });
   });
   const ops = [];
-  const BLACK = [0.10, 0.10, 0.12], GRAY = [0.40, 0.40, 0.45];
+  const INK = [0.13, 0.14, 0.18], GRAY = [0.45, 0.46, 0.52], FAINT = [0.72, 0.73, 0.78];
+  const CARD = [0.965, 0.966, 0.972], LINE = [0.90, 0.91, 0.93];
   function T(x, y, size, font, color, str) {
     ops.push('BT /' + font + ' ' + size + ' Tf ' + color.join(' ') + ' rg ' + x + ' ' + y + ' Td (' + escPdf(str) + ') Tj ET');
   }
   function R(x, y, w, h, color) {
     ops.push(color.join(' ') + ' rg ' + x + ' ' + y + ' ' + w + ' ' + h + ' re f');
   }
-  function rule(y) {
-    ops.push('0.85 0.85 0.85 RG 0.8 w 48 ' + y + ' m 547 ' + y + ' l S');
+  function S(x, y, w, h, color, lw) {
+    ops.push(color.join(' ') + ' RG ' + lw + ' w ' + x + ' ' + y + ' ' + w + ' ' + h + ' re S');
+  }
+  function rule(y, x1, x2) {
+    ops.push(LINE.join(' ') + ' RG 0.7 w ' + x1 + ' ' + y + ' m ' + x2 + ' ' + y + ' l S');
   }
   function hx(h) {
     const v = parseInt(h.replace('#', ''), 16);
     return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255];
   }
-  T(48, 790, 20, 'F2', BLACK, 'Color Palette');
-  T(48, 772, 9, 'F1', GRAY, 'Generated with ToolsBase Color Wheel - toolsbase.uk/color-picker');
-  rule(762);
-  T(48, 738, 11, 'F2', BLACK, 'Base color');
-  R(48, 688, 80, 44, hx(hex));
-  T(144, 718, 12, 'F2', BLACK, hex);
-  T(144, 701, 10, 'F1', GRAY, rgb);
-  T(144, 686, 10, 'F1', GRAY, hsl);
-  rule(668);
-  T(48, 644, 11, 'F2', BLACK, 'Color harmonies');
-  let y = 616;
-  groups.forEach(function(g) {
-    T(48, y, 10, 'F2', BLACK, g.label);
+  const base = hx(hex);
+  const lum = 0.299 * base[0] + 0.587 * base[1] + 0.114 * base[2];
+  const headInk = lum > 0.6 ? [0.13, 0.14, 0.18] : [1, 1, 1];
+  const headSub = lum > 0.6 ? [0.30, 0.31, 0.36] : [0.90, 0.90, 0.94];
+
+  // Header band tinted with the base color; text flips for contrast.
+  R(0, 742, 595, 100, base);
+  S(0, 742, 595, 100, LINE, 0.6);
+  T(42, 800, 25, 'F2', headInk, 'Color Palette');
+  T(42, 778, 9, 'F1', headSub, 'toolsbase.uk/color-picker');
+  T(553 - hex.length * 9.5, 800, 16, 'F2', headInk, hex);
+  T(489, 778, 8, 'F1', headSub, 'BASE COLOR');
+
+  // Base color detail: large swatch + numeric card.
+  T(42, 716, 9, 'F2', GRAY, 'BASE COLOR');
+  R(42, 620, 130, 84, base);
+  S(42, 620, 130, 84, LINE, 0.6);
+  T(190, 680, 20, 'F2', INK, hex);
+  T(190, 656, 10, 'F1', GRAY, rgb);
+  T(190, 638, 10, 'F1', GRAY, hsl);
+  rule(606, 42, 553);
+
+  // Harmony schemes in a 2 x 3 card grid.
+  T(42, 584, 9, 'F2', GRAY, 'COLOR HARMONIES');
+  const colW = 245, gapX = 21, cardH = 80, gapY = 12;
+  const colX = [42, 42 + colW + gapX];
+  const rowTop = [562, 562 - cardH - gapY, 562 - 2 * (cardH + gapY)];
+  groups.forEach(function(g, gi) {
+    const cx = colX[gi % 2], cy = rowTop[Math.floor(gi / 2)];
+    R(cx, cy - cardH, colW, cardH, CARD);
+    S(cx, cy - cardH, colW, cardH, LINE, 0.6);
+    T(cx + 12, cy - 16, 10, 'F2', INK, g.label);
+    const n = g.colors.length, ggap = 6, inner = colW - 24;
+    const sw = (inner - (n - 1) * ggap) / n;
     g.colors.forEach(function(c, i) {
-      const x = 170 + i * 50;
-      R(x, y - 4, 42, 22, hx(c));
-      T(x, y - 20, 8, 'F1', GRAY, c);
+      const sx = cx + 12 + i * (sw + ggap);
+      R(sx, cy - 58, sw, 30, hx(c));
+      S(sx, cy - 58, sw, 30, LINE, 0.4);
+      T(sx + sw / 2 - c.length * 2.1, cy - 70, 7.5, 'F1', GRAY, c);
     });
-    y -= 86;
   });
-  rule(64);
-  T(48, 48, 8, 'F1', GRAY, 'Colors are suggestions. Check contrast before production use.');
+
+  // Full palette strip for an at-a-glance overview.
+  const allColors = [hex].concat(groups.reduce(function(a, g) { return a.concat(g.colors); }, []));
+  const stripW = 511 / allColors.length;
+  allColors.forEach(function(c, i) { R(42 + i * stripW, 246, stripW + 0.5, 26, hx(c)); });
+
+  // Footer
+  T(42, 224, 8, 'F1', GRAY, 'ToolsBase Color Wheel  |  toolsbase.uk/color-picker');
+  T(42, 210, 7.5, 'F1', FAINT, 'Colors are suggestions. Check contrast before production use.');
   const content = ops.join('\n');
   const objects = [
     '<< /Type /Catalog /Pages 2 0 R >>',
