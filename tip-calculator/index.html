@@ -244,18 +244,42 @@ footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!im
     },
     {
       "@type": "Question",
-      "name": "Should I tip on the pre-tax or post-tax amount?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Practice varies by country. In the United States tips are commonly calculated on the pre-tax subtotal, while elsewhere rounding up or a service charge may be normal. Adjust the bill amount you enter to match local custom."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "What is a reasonable tip percentage?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "In the US, 15 to 20 percent is a common range for table service, with lower rates for counter service. Elsewhere a service charge may be included, so check the bill before adding more."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate tip percentage from a total bill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the bill already includes the tip and you want the percentage, divide the tip by the pre-tip subtotal and multiply by 100. A £9 tip on a £60 bill is 9 divided by 60, which is 15 percent. If you only know the final total, subtract the original bill first to find the tip amount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate the total cost including tip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the bill by your chosen tip percentage, then add that tip back to the bill. A 20 percent tip on an £80 bill is £16, so the total is £96. This calculator does both steps at once and updates the total as you type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate the total with tax and tip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Calculate the tip on the pre-tax subtotal, then add the tip and the tax to the bill separately. On a £50 bill with a 20 percent tip and 8 percent tax, the tip is £10 and the tax is £4, for a £64 total. Enter the pre-tax amount here and add your local tax afterwards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the original price before tip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the final amount by 1 plus the tip rate as a decimal. For a £100 total that includes a 20 percent tip, divide 100 by 1.20 to get about £83.33 as the original bill. This reverses the tip calculation exactly."
       }
     }
   ]
@@ -572,10 +596,16 @@ nav .nav-links{margin-left:auto!important}
       <p>Enter the bill amount, choose a tip percentage or type a custom one, and the tool shows the tip and the total in real time. Presets cover the common 10 to 25 percent range.</p>
       <h3>How is the bill split between people?</h3>
       <p>The tool adds the tip to the bill and divides the total by the number of people. Each person's share is shown immediately, so you can settle a group bill without doing the maths by hand.</p>
-      <h3>Should I tip on the pre-tax or post-tax amount?</h3>
-      <p>Practice varies by country. In the United States tips are commonly calculated on the pre-tax subtotal, while elsewhere rounding up or a service charge may be normal. Adjust the bill amount you enter to match local custom.</p>
       <h3>What is a reasonable tip percentage?</h3>
       <p>In the US, 15 to 20 percent is a common range for table service, with lower rates for counter service. Elsewhere a service charge may be included, so check the bill before adding more.</p>
+      <h3>How do I calculate tip percentage from a total bill?</h3>
+      <p>If the bill already includes the tip and you want the percentage, divide the tip by the pre-tip subtotal and multiply by 100. A £9 tip on a £60 bill is 9 divided by 60, which is 15 percent. If you only know the final total, subtract the original bill first to find the tip amount.</p>
+      <h3>How do I calculate the total cost including tip?</h3>
+      <p>Multiply the bill by your chosen tip percentage, then add that tip back to the bill. A 20 percent tip on an £80 bill is £16, so the total is £96. This calculator does both steps at once and updates the total as you type.</p>
+      <h3>How do I calculate the total with tax and tip?</h3>
+      <p>Calculate the tip on the pre-tax subtotal, then add the tip and the tax to the bill separately. On a £50 bill with a 20 percent tip and 8 percent tax, the tip is £10 and the tax is £4, for a £64 total. Enter the pre-tax amount here and add your local tax afterwards.</p>
+      <h3>How do I find the original price before tip?</h3>
+      <p>Divide the final amount by 1 plus the tip rate as a decimal. For a £100 total that includes a 20 percent tip, divide 100 by 1.20 to get about £83.33 as the original bill. This reverses the tip calculation exactly.</p>
     </section>
   </div>
 </section>
