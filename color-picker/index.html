@@ -982,6 +982,7 @@ function buildPalettePDF() {
   });
   const ops = [];
   const INK = [0.13, 0.14, 0.18], GRAY = [0.45, 0.46, 0.52], FAINT = [0.72, 0.73, 0.78];
+  const TEAL = [0.055, 0.486, 0.482], TEAL_SOFT = [0.290, 0.608, 0.596]; // ToolsBase theme green #0E7C7B
   const CARD = [0.965, 0.966, 0.972], LINE = [0.90, 0.91, 0.93];
   function T(x, y, size, font, color, str) {
     ops.push('BT /' + font + ' ' + size + ' Tf ' + color.join(' ') + ' rg ' + x + ' ' + y + ' Td (' + escPdf(str) + ') Tj ET');
@@ -1065,11 +1066,11 @@ function buildPalettePDF() {
   // Brand / tool intro: real ToolsBase logo (embedded JPEG) + one-line description + URL.
   rule(140, 42, 553);
   ops.push('q 24 0 0 24 42 100 cm /Im1 Do Q');
-  T(74, 120, 14, 'F2', INK, 'ToolsBase');
-  T(74, 107, 8, 'F1', GRAY, 'Free, private browser tools - no uploads, no signup.');
-  T(42, 88, 8, 'F1', GRAY, 'This color wheel picks a hue, converts HEX / RGB / HSL and builds harmonious palettes you can export as a PDF.');
-  T(42, 72, 7.5, 'F1', FAINT, 'toolsbase.uk/color-picker');
-  T(42, 58, 7.5, 'F1', FAINT, 'Colors are suggestions. Check contrast before production use.');
+  T(74, 120, 14, 'F2', TEAL, 'ToolsBase');
+  T(74, 107, 8, 'F1', TEAL, 'Free, private browser tools - no uploads, no signup.');
+  T(42, 88, 8, 'F1', TEAL, 'This color wheel picks a hue, converts HEX / RGB / HSL and builds harmonious palettes you can export as a PDF.');
+  T(42, 72, 7.5, 'F1', TEAL_SOFT, 'toolsbase.uk/color-picker');
+  T(42, 58, 7.5, 'F1', TEAL_SOFT, 'Colors are suggestions. Check contrast before production use.');
   const content = ops.join('\n');
   const logoBin = atob(LOGO_B64);
   const objects = [
