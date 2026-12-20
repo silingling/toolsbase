@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JSON Viewer - Format, Validate &amp; Explore | ToolsBase</title>
-  <meta name="description" content="Paste, format, validate and explore JSON in your browser. Tree view, syntax error location, minify, copy and download. No account, no upload — data stays local.">
-  <meta name="keywords" content="JSON viewer, JSON formatter, JSON validator, JSON tree, minify JSON, json tree viewer, fix json error">
+  <title>JSON Validator &amp; Beautifier — Free JSON Viewer | ToolsBase</title>
+  <meta name="description" content="Validate, format and beautify JSON online in your browser. Paste JSON to check syntax, pretty-print with a tree view, minify, copy or download. No account, no upload.">
+  <meta name="keywords" content="JSON validator, json beautify, beautify json, JSON viewer, JSON formatter, JSON beautifier, validate JSON online, JSON tree, minify JSON, json tree viewer, fix json error">
   <link rel="canonical" href="https://toolsbase.uk/json-viewer/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
-<meta property="og:title" content="JSON Viewer - Format, Validate &amp; Explore | ToolsBase">
-  <meta property="og:description" content="Paste, format, validate and explore JSON locally in your browser. Tree view, syntax error location, minify, copy and download. No account.">
+<meta property="og:title" content="JSON Validator &amp; Beautifier — Free JSON Viewer | ToolsBase">
+  <meta property="og:description" content="Validate, format and beautify JSON online in your browser. Check syntax, pretty-print with a tree view, minify, copy or download. No account.">
   <meta property="og:url" content="https://toolsbase.uk/json-viewer/">
   <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="JSON Viewer - Format, Validate &amp; Explore | ToolsBase">
-  <meta name="twitter:description" content="Paste, format, validate and explore JSON locally in your browser. Tree view, syntax error location, minify, copy and download. No account.">
+  <meta name="twitter:title" content="JSON Validator &amp; Beautifier — Free JSON Viewer | ToolsBase">
+  <meta name="twitter:description" content="Validate, format and beautify JSON online in your browser. Check syntax, pretty-print with a tree view, minify, copy or download. No account.">
   <meta name="twitter:image" content="https://toolsbase.uk/assets/og-image.png">
   <style>
     :root {
@@ -114,8 +114,8 @@ footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!im
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "publisher": { "@type": "Organization", "@id": "https://toolsbase.uk/#organization", "name": "ToolsBase", "url": "https://toolsbase.uk/" },
-  "name": "JSON Viewer & Formatter",
-  "description": "Format, validate and explore JSON locally in your browser with a collapsible tree view and syntax error location.",
+  "name": "JSON Validator & Beautifier",
+  "description": "Validate, format and beautify JSON online in your browser with a collapsible tree view and syntax error location.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "All",
   "offers": {
@@ -184,14 +184,6 @@ footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!im
     },
     {
       "@type": "Question",
-      "name": "How do I find an error in my JSON?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Look at the reported character position. Common causes are a missing comma between entries, a trailing comma after the last item, an unquoted key, or single quotes where JSON requires double quotes."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "What does minifying JSON do?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -200,10 +192,10 @@ footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!im
     },
     {
       "@type": "Question",
-      "name": "What is a JSON tree view useful for?",
+      "name": "Is this a free JSON validator and beautifier?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Large API responses are hard to read as raw text. The tree view collapses arrays and objects so you can expand one branch at a time and click a value to copy it without selecting text manually."
+        "text": "Yes. ToolsBase is a free online JSON validator and JSON beautifier. Paste your text to check it for syntax errors, beautify JSON with readable indentation, or minify it — all locally in your browser with no account and no upload."
       }
     }
   ]
@@ -593,8 +585,8 @@ nav .nav-links{margin-left:auto!important}
 
   <div class="hero-compact">
     <div class="container">
-      <h1>JSON Viewer &amp; Formatter — Format, Validate &amp; Explore</h1>
-      <p class="hero-desc">Paste, format, validate and explore JSON locally in your browser. Tree view, syntax error location, minify, copy and download — nothing leaves your browser.</p>
+      <h1>JSON Validator &amp; Beautifier — Free JSON Viewer</h1>
+      <p class="hero-desc">Validate, format and beautify JSON online in your browser. Tree view, syntax error location, minify, copy and download — nothing leaves your browser.</p>
     </div>
   </div>
 
@@ -698,8 +690,8 @@ nav .nav-links{margin-left:auto!important}
       </div>
 
     <section class="learn-more">
-      <h2>What does the JSON Viewer do?</h2>
-      <p>The JSON Viewer formats, validates and explores JSON without sending it anywhere. Paste a raw string and the tool pretty-prints it with configurable indentation, points to the exact location of a syntax error, and offers a collapsible tree view so you can expand only the branches you care about.</p>
+      <h2>What does the JSON validator and beautifier do?</h2>
+      <p>This free JSON validator and beautifier checks and pretty-prints JSON without sending it anywhere. Paste a raw string to beautify JSON with configurable indentation, see the exact location of a syntax error, and explore a collapsible tree view so you can expand only the branches you care about.</p>
 
       <h2>How do I use the JSON Viewer?</h2>
       <p>Paste JSON into the input area and press Format, or use Load example to see a sample. Choose two spaces, four spaces or a tab for indentation, or press Minify to strip whitespace. The Tree view tab turns the document into a clickable outline where clicking a value copies it. Expand all, Collapse all, Copy and Download round out the workflow.</p>
@@ -721,12 +713,10 @@ nav .nav-links{margin-left:auto!important}
     
       <h3>How do I format and validate JSON online?</h3>
       <p>Paste JSON and the viewer checks it and pretty-prints it with indentation and line breaks. If there is a syntax error, it reports the position where parsing stopped so you can jump to the problem.</p>
-      <h3>How do I find an error in my JSON?</h3>
-      <p>Look at the reported character position. Common causes are a missing comma between entries, a trailing comma after the last item, an unquoted key, or single quotes where JSON requires double quotes.</p>
       <h3>What does minifying JSON do?</h3>
       <p>Minifying removes whitespace and line breaks to shrink the text. It does not change any keys, values or their order, so the minified version is semantically identical to the original.</p>
-      <h3>What is a JSON tree view useful for?</h3>
-      <p>Large API responses are hard to read as raw text. The tree view collapses arrays and objects so you can expand one branch at a time and click a value to copy it without selecting text manually.</p>
+      <h3>Is this a free JSON validator and beautifier?</h3>
+      <p>Yes. ToolsBase is a free online JSON validator and JSON beautifier. Paste your text to check it for syntax errors, beautify JSON with readable indentation, or minify it — all locally in your browser with no account and no upload.</p>
     </section>
     </div>
   </main>
