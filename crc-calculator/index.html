@@ -130,9 +130,6 @@ footer,.site-footer{position:relative!important;flex-shrink:0;margin-top:auto!im
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      {"@type":"Question","name":"What does the CRC Calculator do?","acceptedAnswer":{"@type":"Answer","text":"A cyclic redundancy check is a short checksum used to detect accidental changes to data. This calculator computes CRC-8, CRC-16, CRC-32 and CRC-64 values, including common variants such as Modbus, CCITT, X25 and Profibus, plus CAN and CAN-FD. It accepts either hex bytes or plain text and can read a small file directly from your device."}},
-      {"@type":"Question","name":"How do I use the CRC Calculator?","acceptedAnswer":{"@type":"Answer","text":"Pick Hex bytes or ASCII / UTF-8 as the input mode, choose the algorithm from the dropdown, and paste your data. Press Calculate to see the checksum in hex, decimal and binary, along with the CRC bytes appended to the frame. The byte-order toggle switches between low byte first and high byte first, which matters for protocols such as Modbus RTU."}},
-      {"@type":"Question","name":"Is my data private when I use this tool?","acceptedAnswer":{"@type":"Answer","text":"The entire computation runs locally with JavaScript. Your bytes, text and files never leave the browser, and ToolsBase does not keep a copy. There is no upload step and no account, so the tool is safe to use on proprietary firmware images or protocol frames."}},
       {"@type":"Question","name":"Does CRC detect every error?","acceptedAnswer":{"@type":"Answer","text":"No. A CRC is very good at catching accidental bit flips and burst errors, but it is not a cryptographic hash and can be defeated deliberately. Use a cryptographic <a class=\"ctx-filehash\" href=\"/file-hash/\" title=\"Hash Calculator - SHA, MD5, RIPEMD, ED2K for Files &amp; Data\">hash calculator</a> when you need tamper resistance rather than simple corruption detection."}},
       {"@type":"Question","name":"Why does byte order matter?","acceptedAnswer":{"@type":"Answer","text":"Different protocols append the two CRC bytes in different orders. Modbus RTU transmits the low byte first, while some other protocols use the high byte first. The checksum value is the same; only how you place it in the frame changes."}},
       {"@type":"Question","name":"How large a file can I check?","acceptedAnswer":{"@type":"Answer","text":"The tool limits a single file to about 2 KB, which is roughly 6,144 hex characters. The limit keeps the browser responsive and covers typical protocol frames and configuration blocks rather than large binaries."}}
@@ -541,7 +538,7 @@ nav .nav-links{margin-left:auto!important}
 
       <h2>Frequently asked questions</h2>
       <h3>Does CRC detect every error?</h3>
-      <p>No. A CRC is very good at catching accidental bit flips and burst errors, but it is not a cryptographic hash and can be defeated deliberately. Use a cryptographic hash when you need tamper resistance rather than simple corruption detection.</p>
+      <p>No. A CRC is very good at catching accidental bit flips and burst errors, but it is not a cryptographic hash and can be defeated deliberately. Use a cryptographic <a class="ctx-filehash" href="/file-hash/" title="Hash Calculator - SHA, MD5, RIPEMD, ED2K for Files &amp; Data">hash calculator</a> when you need tamper resistance rather than simple corruption detection.</p>
       <h3>Why does byte order matter?</h3>
       <p>Different protocols append the two CRC bytes in different orders. Modbus RTU transmits the low byte first, while some other protocols use the high byte first. The checksum value is the same; only how you place it in the frame changes.</p>
       <h3>How large a file can I check?</h3>
