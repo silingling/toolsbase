@@ -128,6 +128,14 @@
         "@type": "Answer",
         "text": "Pick a base colour on the wheel and the Complementary harmony shows the hue directly opposite it. Triadic and Tetradic schemes use evenly spaced points, Analogous uses neighbours, and Monochromatic varies lightness of a single hue. Click any swatch to use that colour."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export my palette as a PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Choose Export PDF to save a one-page A4 sheet with your base color in HEX, RGB and HSL, plus all six harmony schemes as labeled swatches. It is handy for handing a palette to a designer or adding it to a project brief. The PDF is built locally in your browser and nothing is uploaded."
+      }
     }
   ]
 }
@@ -481,6 +489,9 @@ html{scrollbar-gutter:stable}
 .tool-card .section-card-title{font-size:13px!important;font-weight:600!important;letter-spacing:.4px!important}
 .tool-card .slider-row .val{font-size:14px!important;font-weight:600!important}
 .tool-card .random-btn{font-size:14px!important;font-weight:600!important}
+.tool-card .export-btn { padding: 10px 18px; margin-left: 8px; border-radius: 10px; border: 1px solid #e0d8d0; background: var(--bg-card); color: var(--text-light); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; }
+.tool-card .export-btn:hover { border-color: var(--tools-red); color: var(--tools-dark); }
+body.dark .export-btn { border-color: #2a2a48; }
 .tool-card .value-card .label{font-size:12px!important;font-weight:600!important;letter-spacing:.4px!important}
 .tool-card .value-card .value{font-size:19px!important;font-weight:600!important;line-height:1.3!important}
 .tool-card .value-card .copy-btn{font-size:13px!important;font-weight:600!important}
@@ -614,6 +625,7 @@ nav .nav-links{margin-left:auto!important}
             <div class="section-divider"></div>
             <div class="section-part">
               <button class="random-btn" onclick="randomColor()">Random</button>
+              <button class="export-btn" onclick="exportPalettePDF()">Export PDF</button>
             </div>
           </div>
         </div>
@@ -689,6 +701,8 @@ nav .nav-links{margin-left:auto!important}
       <p>A color wheel arranges hues around a circle so you can see how colours relate. Click or drag on the wheel: the angle sets the hue and the distance from the centre sets saturation. The HEX, RGB and HSL values update as you move, and the harmonies below suggest matching palettes.</p>
       <h3>How do I find complementary colours on the wheel?</h3>
       <p>Pick a base colour on the wheel and the Complementary harmony shows the hue directly opposite it. Triadic and Tetradic schemes use evenly spaced points, Analogous uses neighbours, and Monochromatic varies lightness of a single hue. Click any swatch to use that colour.</p>
+      <h3>Can I export my palette as a PDF?</h3>
+      <p>Yes. Choose Export PDF to save a one-page A4 sheet with your base color in HEX, RGB and HSL, plus all six harmony schemes as labeled swatches. It is handy for handing a palette to a designer or adding it to a project brief. The PDF is built locally in your browser and nothing is uploaded.</p>
     </section>
   </div>
 </section>
@@ -940,6 +954,99 @@ function renderHarmonies(hex) {
     html += '</div></div>';
   });
   el.innerHTML = html;
+}
+
+
+function escPdf(s) {
+  return String(s).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+}
+
+function buildPalettePDF() {
+  const hex = document.getElementById('hexVal').textContent.trim();
+  const rgb = document.getElementById('rgbVal').textContent.trim();
+  const hsl = document.getElementById('hslVal').textContent.trim();
+  const groups = [];
+  document.querySelectorAll('.harmony-group').forEach(function(g) {
+    const label = g.querySelector('.harmony-label').textContent;
+    const colors = Array.prototype.map.call(g.querySelectorAll('.harmony-swatch'), function(sw) { return sw.title; });
+    groups.push({ label: label, colors: colors });
+  });
+  const ops = [];
+  const BLACK = [0.10, 0.10, 0.12], GRAY = [0.40, 0.40, 0.45];
+  function T(x, y, size, font, color, str) {
+    ops.push('BT /' + font + ' ' + size + ' Tf ' + color.join(' ') + ' rg ' + x + ' ' + y + ' Td (' + escPdf(str) + ') Tj ET');
+  }
+  function R(x, y, w, h, color) {
+    ops.push(color.join(' ') + ' rg ' + x + ' ' + y + ' ' + w + ' ' + h + ' re f');
+  }
+  function rule(y) {
+    ops.push('0.85 0.85 0.85 RG 0.8 w 48 ' + y + ' m 547 ' + y + ' l S');
+  }
+  function hx(h) {
+    const v = parseInt(h.replace('#', ''), 16);
+    return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255];
+  }
+  T(48, 790, 20, 'F2', BLACK, 'Color Palette');
+  T(48, 772, 9, 'F1', GRAY, 'Generated with ToolsBase Color Wheel - toolsbase.uk/color-picker');
+  rule(762);
+  T(48, 738, 11, 'F2', BLACK, 'Base color');
+  R(48, 688, 80, 44, hx(hex));
+  T(144, 718, 12, 'F2', BLACK, hex);
+  T(144, 701, 10, 'F1', GRAY, rgb);
+  T(144, 686, 10, 'F1', GRAY, hsl);
+  rule(668);
+  T(48, 644, 11, 'F2', BLACK, 'Color harmonies');
+  let y = 616;
+  groups.forEach(function(g) {
+    T(48, y, 10, 'F2', BLACK, g.label);
+    g.colors.forEach(function(c, i) {
+      const x = 170 + i * 50;
+      R(x, y - 4, 42, 22, hx(c));
+      T(x, y - 20, 8, 'F1', GRAY, c);
+    });
+    y -= 86;
+  });
+  rule(64);
+  T(48, 48, 8, 'F1', GRAY, 'Colors are suggestions. Check contrast before production use.');
+  const content = ops.join('\n');
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+    '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream'
+  ];
+  let pdf = '%PDF-1.4\n';
+  const offsets = [0];
+  objects.forEach(function(o, i) {
+    offsets.push(pdf.length);
+    pdf += (i + 1) + ' 0 obj\n' + o + '\nendobj\n';
+  });
+  const xref = pdf.length;
+  pdf += 'xref\n0 ' + (objects.length + 1) + '\n0000000000 65535 f \n';
+  for (let i = 1; i <= objects.length; i++) {
+    pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+  }
+  pdf += 'trailer\n<< /Size ' + (objects.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+  return pdf;
+}
+
+function exportPalettePDF() {
+  try {
+    const pdf = buildPalettePDF();
+    const blob = new Blob([pdf], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'toolsbase-color-palette-' + document.getElementById('hexVal').textContent.trim().replace('#', '') + '.pdf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+  } catch (e) {
+    console.error('PDF export failed:', e);
+  }
 }
 
 function drawWheel() {
