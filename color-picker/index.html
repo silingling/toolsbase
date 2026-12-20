@@ -5,8 +5,8 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Color Wheel - Free Online Color Wheel &amp; Picker | ToolsBase</title>
-  <meta name="description" content="Interactive color wheel: click or drag to pick a hue, then convert between HEX, RGB and HSL. Explore color harmonies, save recent picks and copy any value. Free, private and browser-based.">
-  <meta name="keywords" content="color wheel, color wheel generator, online color wheel, rgb color wheel, color picker, hex color, rgb, hsl, color converter, color palette, hex to rgb, complementary colors, color harmonies, css color picker, accessible colors">
+  <meta name="description" content="Interactive color wheel: click or drag to pick a hue, convert HEX, RGB and HSL, then export a one-page A4 palette PDF for designers. Explore harmonies, save picks, copy any value. Free, private and browser-based.">
+  <meta name="keywords" content="color wheel, color wheel generator, online color wheel, rgb color wheel, color picker, hex color, rgb, hsl, color converter, color palette, hex to rgb, complementary colors, color harmonies, css color picker, accessible colors, export color palette, palette pdf, download color palette, design handoff">
   <link rel="canonical" href="https://toolsbase.uk/color-picker/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
@@ -23,7 +23,7 @@
   "@type": "WebApplication",
   "publisher": { "@type": "Organization", "@id": "https://toolsbase.uk/#organization", "name": "ToolsBase", "url": "https://toolsbase.uk/" },
   "name": "Color Wheel & Picker",
-  "description": "Interactive color wheel to pick hues and convert HEX, RGB and HSL with palette harmonies",
+  "description": "Interactive color wheel to pick hues, convert HEX, RGB and HSL, explore palette harmonies and export a one-page A4 palette PDF",
   "applicationCategory": "Utility",
   "operatingSystem": "All",
   "offers": {
@@ -671,10 +671,10 @@ nav .nav-links{margin-left:auto!important}
       <p>A color wheel arranges hues around a circle so their relationships are easy to see. This is an RGB (additive) color wheel, the model used for screens: red, green and blue sit 120 degrees apart, their secondary colors sit opposite them, and the spaces between form the rest of the spectrum. The angle you pick sets the hue, while distance from the centre sets saturation — move outward for a vivid colour or inward toward grey.</p>
 
       <h2>What does the Color Wheel &amp; Picker do?</h2>
-      <p>Click or drag anywhere on the wheel to choose a hue and saturation, then fine-tune brightness with the V slider. The tool converts your pick into the three formats designers and developers use most: HEX, RGB and HSL. It also builds harmonies from your chosen color and keeps a short history of recent picks, so you can compare options without losing track of a shade you liked.</p>
+      <p>Click or drag anywhere on the wheel to choose a hue and saturation, then fine-tune brightness with the V slider. The tool converts your pick into the three formats designers and developers use most: HEX, RGB and HSL. It also builds harmonies from your chosen color and keeps a short history of recent picks, so you can compare options without losing track of a shade you liked. When you have a combination you like, Export PDF saves a one-page A4 palette sheet with every color value, ready to hand to a designer or drop into a project brief.</p>
 
       <h2>How do I use the Color Wheel?</h2>
-      <p>Click or drag on the wheel to choose a hue; adjust S and V for saturation and brightness. For an exact match you can also type values into the R, G and B boxes below. The HEX, RGB and HSL readouts update together and each has a Copy button. Use Random for a fresh starting point, the harmony row to see matching palettes, and Clear to reset your history.</p>
+      <p>Click or drag on the wheel to choose a hue; adjust S and V for saturation and brightness. For an exact match you can also type values into the R, G and B boxes below. The HEX, RGB and HSL readouts update together and each has a Copy button. Use Random for a fresh starting point, the harmony row to see matching palettes, and Clear to reset your history. Choose Export PDF to download the current palette as a print-ready A4 sheet.</p>
 
       <h2>Is my data private when I use this tool?</h2>
       <p>All color maths happens locally in your browser. No palette, value or selection is sent to a server, and the history is kept only for the current page view. There is no sign-up, so you can experiment with brand colors and client palettes without leaving a trail.</p>
@@ -1037,9 +1037,31 @@ function buildPalettePDF() {
   const stripW = 511 / allColors.length;
   allColors.forEach(function(c, i) { R(42 + i * stripW, 246, stripW + 0.5, 26, hx(c)); });
 
-  // Footer
-  T(42, 224, 8, 'F1', GRAY, 'ToolsBase Color Wheel  |  toolsbase.uk/color-picker');
-  T(42, 210, 7.5, 'F1', FAINT, 'Colors are suggestions. Check contrast before production use.');
+  // Color knowledge card: current hue facts + a complementary-colour tip.
+  const nums = hsl.replace(/[^0-9.,]/g, '').split(',');
+  const hDeg = parseInt(nums[0], 10) || 0;
+  const sPct = parseInt(nums[1], 10) || 0;
+  const lPct = parseInt(nums[2], 10) || 0;
+  const hueBands = [[15,'Red'],[45,'Orange'],[70,'Yellow'],[160,'Green'],[200,'Cyan'],[255,'Blue'],[290,'Purple'],[345,'Magenta']];
+  let hueName = 'Red';
+  for (let k = 0; k < hueBands.length; k++) { if (hDeg < hueBands[k][0]) { hueName = hueBands[k][1]; break; } }
+  const compDeg = (hDeg + 180) % 360;
+  rule(226, 42, 553);
+  T(42, 206, 9, 'F2', GRAY, 'COLOR NOTES');
+  R(42, 158, 511, 38, CARD);
+  S(42, 158, 511, 38, LINE, 0.5);
+  T(54, 182, 10.5, 'F2', INK, hueName + '  /  Hue ' + hDeg + ' deg  /  Sat ' + sPct + '%  /  Light ' + lPct + '%');
+  T(54, 167, 8.5, 'F1', GRAY, 'Its complement sits at ' + compDeg + ' deg. Pair them for strong contrast.');
+
+  // Brand / tool intro: local logo mark + one-line description + URL.
+  rule(140, 42, 553);
+  R(42, 108, 16, 16, base);
+  S(42, 108, 16, 16, LINE, 0.5);
+  T(66, 120, 14, 'F2', INK, 'ToolsBase');
+  T(66, 107, 8, 'F1', GRAY, 'Free, private browser tools - no uploads, no signup.');
+  T(42, 88, 8, 'F1', GRAY, 'This color wheel picks a hue, converts HEX / RGB / HSL and builds harmonious palettes you can export as a PDF.');
+  T(42, 72, 7.5, 'F1', FAINT, 'toolsbase.uk/color-picker');
+  T(42, 58, 7.5, 'F1', FAINT, 'Colors are suggestions. Check contrast before production use.');
   const content = ops.join('\n');
   const objects = [
     '<< /Type /Catalog /Pages 2 0 R >>',
