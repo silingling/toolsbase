@@ -1056,12 +1056,16 @@ function buildPalettePDF() {
   let hueName = 'Red';
   for (let k = 0; k < hueBands.length; k++) { if (hDeg < hueBands[k][0]) { hueName = hueBands[k][1]; break; } }
   const compDeg = (hDeg + 180) % 360;
+  // COLOR NOTES echoes the current selection: readable dark ink + pale tint of the same hue.
+  const noteInk = base.map(function(v) { return Math.min(1, v * 0.62 + 0.06); });
+  const noteInkSoft = base.map(function(v) { return Math.min(1, v * 0.55 + 0.22); });
+  const noteTint = base.map(function(v) { return 0.945 + v * 0.05; });
   rule(226, 42, 553);
-  T(42, 206, 9, 'F2', GRAY, 'COLOR NOTES');
-  R(42, 158, 511, 38, CARD);
-  S(42, 158, 511, 38, LINE, 0.5);
+  T(42, 206, 9, 'F2', noteInk, 'COLOR NOTES');
+  R(42, 158, 511, 38, noteTint);
+  S(42, 158, 511, 38, noteInkSoft, 0.7);
   T(54, 182, 10.5, 'F2', INK, hueName + '  /  Hue ' + hDeg + ' deg  /  Sat ' + sPct + '%  /  Light ' + lPct + '%');
-  T(54, 167, 8.5, 'F1', GRAY, 'Its complement sits at ' + compDeg + ' deg. Pair them for strong contrast.');
+  T(54, 167, 8.5, 'F1', noteInkSoft, 'Its complement sits at ' + compDeg + ' deg. Pair them for strong contrast.');
 
   // Brand / tool intro: real ToolsBase logo (embedded JPEG) + one-line description + URL.
   rule(140, 42, 553);
