@@ -4,26 +4,26 @@
   <meta charset="UTF-8">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Color Picker - HEX, RGB, HSL Converter | ToolsBase</title>
-  <meta name="description" content="Pick a color and convert it between HEX, RGB and HSL instantly. Explore harmonies, save recent picks and copy any value in one click. Free and browser-based.">
-  <meta name="keywords" content="color picker, hex color, rgb, hsl, color converter, color palette, hex to rgb, complementary colors, color harmonies, css color picker, accessible colors">
+  <title>Color Wheel - Free Online Color Wheel &amp; Picker | ToolsBase</title>
+  <meta name="description" content="Interactive color wheel: click or drag to pick a hue, then convert between HEX, RGB and HSL. Explore color harmonies, save recent picks and copy any value. Free, private and browser-based.">
+  <meta name="keywords" content="color wheel, color wheel generator, online color wheel, rgb color wheel, color picker, hex color, rgb, hsl, color converter, color palette, hex to rgb, complementary colors, color harmonies, css color picker, accessible colors">
   <link rel="canonical" href="https://toolsbase.uk/color-picker/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
-<meta property="og:title" content="Color Picker - HEX, RGB, HSL Converter | ToolsBase">
-  <meta property="og:description" content="Pick a color and convert it between HEX, RGB and HSL instantly. Explore harmonies, save recent picks and copy any value in one click. Free and browser-based.">
+<meta property="og:title" content="Color Wheel - Free Online Color Wheel &amp; Picker | ToolsBase">
+  <meta property="og:description" content="Interactive color wheel: click or drag to pick a hue, then convert between HEX, RGB and HSL. Explore harmonies and copy any value. Free and browser-based.">
   <meta property="og:url" content="https://toolsbase.uk/color-picker/">
   <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Color Picker - HEX, RGB, HSL Converter | ToolsBase">
-  <meta name="twitter:description" content="Pick a color and convert it between HEX, RGB and HSL instantly. Explore harmonies, save recent picks and copy any value in one click. Free and browser-based.">
+  <meta name="twitter:title" content="Color Wheel - Free Online Color Wheel &amp; Picker | ToolsBase">
+  <meta name="twitter:description" content="Interactive color wheel: click or drag to pick a hue, then convert between HEX, RGB and HSL. Explore harmonies and copy any value. Free and browser-based.">
   <meta name="twitter:image" content="https://toolsbase.uk/assets/og-image.png">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "publisher": { "@type": "Organization", "@id": "https://toolsbase.uk/#organization", "name": "ToolsBase", "url": "https://toolsbase.uk/" },
-  "name": "Color Picker",
-  "description": "Pick colors and copy HEX, RGB, HSL values",
+  "name": "Color Wheel & Picker",
+  "description": "Interactive color wheel to pick hues and convert HEX, RGB and HSL with palette harmonies",
   "applicationCategory": "Utility",
   "operatingSystem": "All",
   "offers": {
@@ -111,6 +111,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. HEX and RGB values paste directly into a stylesheet, and HSL is supported by every modern browser. The picker gives you all three formats so you can use whichever your project prefers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a color wheel and how do I use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A color wheel arranges hues around a circle so you can see how colours relate. Click or drag on the wheel: the angle sets the hue and the distance from the centre sets saturation. The HEX, RGB and HSL values update as you move, and the harmonies below suggest matching palettes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find complementary colours on the wheel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick a base colour on the wheel and the Complementary harmony shows the hue directly opposite it. Triadic and Tetradic schemes use evenly spaced points, Analogous uses neighbours, and Monochromatic varies lightness of a single hue. Click any swatch to use that colour."
       }
     }
   ]
@@ -499,6 +515,17 @@ nav .nav-links{margin-left:auto!important}
 .learn-more ul{margin:8px 0 14px;padding-left:22px;color:#3D4852;font-size:14px;line-height:1.7}
 .learn-more li{margin:0 0 6px;font-size:14px}
 
+/* color wheel upgrade */
+.wheel-row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin-bottom:16px}
+.wheel-canvas-wrap{position:relative;width:220px;height:220px;flex:none}
+#wheelCanvas{width:220px;height:220px;border-radius:50%;cursor:crosshair;touch-action:none;display:block;border:1px solid var(--line)}
+.wheel-marker{position:absolute;width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.55);pointer-events:none;transform:translate(-50%,-50%);left:110px;top:110px}
+.wheel-panel{flex:1;min-width:220px;display:flex;flex-direction:column;gap:10px}
+.wheel-panel .slider-row input[type="range"]{width:100%}
+.wheel-hint{font-size:13px!important;color:var(--text-light)!important;line-height:1.5!important;margin:0!important}
+.wheel-mode-label{font-size:13px;font-weight:600;color:var(--text)}
+@media(max-width:640px){.wheel-row{flex-direction:column;align-items:center}.wheel-panel{width:100%}}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -520,14 +547,34 @@ nav .nav-links{margin-left:auto!important}
 <section class="hero-compact">
   <div class="container">
     <div class="hero-inline">
-      <h1>Color Picker — HEX, RGB &amp; HSL Converter</h1>
+      <h1>Color Wheel — Free Online Color Wheel &amp; Picker</h1>
     </div>
-    <p class="hero-desc">Pick a color and convert it between HEX, RGB and HSL instantly. Explore color harmonies, save your recent picks and copy any value with a single click.</p>
+    <p class="hero-desc">Click or drag the color wheel to pick a hue, then convert it between HEX, RGB and HSL instantly. Explore harmonies, save recent picks and copy any value with a single click.</p>
   </div>
 </section>
 <section class="tool-section">
   <div class="container">
     <div class="tool-card">
+      <div class="wheel-row">
+        <div class="wheel-canvas-wrap">
+          <canvas id="wheelCanvas" width="220" height="220" aria-label="Color wheel"></canvas>
+          <div class="wheel-marker" id="wheelMarker"></div>
+        </div>
+        <div class="wheel-panel">
+          <div class="wheel-mode-label">Click or drag the wheel to pick a hue</div>
+          <div class="slider-row">
+            <label style="width:auto">S</label>
+            <input type="range" id="sSlider" min="0" max="100" value="75">
+            <span class="val" id="sVal">75</span>
+          </div>
+          <div class="slider-row">
+            <label style="width:auto">V</label>
+            <input type="range" id="vSlider" min="0" max="100" value="65">
+            <span class="val" id="vVal">65</span>
+          </div>
+          <p class="wheel-hint">The angle around the wheel sets the hue; distance from the centre sets saturation. Fine-tune with S (saturation) and V (brightness), or keep using the RGB sliders below.</p>
+        </div>
+      </div>
       <div class="picker-row">
         <div class="color-display" id="colorDisplay">
           <div class="hex-preview" id="previewHex">#185FA5</div>
@@ -608,11 +655,14 @@ nav .nav-links{margin-left:auto!important}
     </div>
 
     <section class="learn-more">
-      <h2>What does the Color Picker do?</h2>
-      <p>The Color Picker lets you choose a color visually and see its value in the three formats designers and developers use most: HEX, RGB and HSL. It also builds harmonies from your chosen color and keeps a short history of recent picks, so you can compare options without losing track of a shade you liked.</p>
+      <h2>What is a color wheel?</h2>
+      <p>A color wheel arranges hues around a circle so their relationships are easy to see. This is an RGB (additive) color wheel, the model used for screens: red, green and blue sit 120 degrees apart, their secondary colors sit opposite them, and the spaces between form the rest of the spectrum. The angle you pick sets the hue, while distance from the centre sets saturation — move outward for a vivid colour or inward toward grey.</p>
 
-      <h2>How do I use the Color Picker?</h2>
-      <p>Click inside the color field to pick a shade, or type a value straight into the R, G and B number boxes for an exact match. The HEX, RGB and HSL readouts update together and each has a Copy button. Use Random when you want a fresh starting point, and the harmony row to see complementary or analogous palettes. Clear resets the picker to its default state.</p>
+      <h2>What does the Color Wheel &amp; Picker do?</h2>
+      <p>Click or drag anywhere on the wheel to choose a hue and saturation, then fine-tune brightness with the V slider. The tool converts your pick into the three formats designers and developers use most: HEX, RGB and HSL. It also builds harmonies from your chosen color and keeps a short history of recent picks, so you can compare options without losing track of a shade you liked.</p>
+
+      <h2>How do I use the Color Wheel?</h2>
+      <p>Click or drag on the wheel to choose a hue; adjust S and V for saturation and brightness. For an exact match you can also type values into the R, G and B boxes below. The HEX, RGB and HSL readouts update together and each has a Copy button. Use Random for a fresh starting point, the harmony row to see matching palettes, and Clear to reset your history.</p>
 
       <h2>Is my data private when I use this tool?</h2>
       <p>All color maths happens locally in your browser. No palette, value or selection is sent to a server, and the history is kept only for the current page view. There is no sign-up, so you can experiment with brand colors and client palettes without leaving a trail.</p>
@@ -635,6 +685,10 @@ nav .nav-links{margin-left:auto!important}
       <p>Check contrast between text and background rather than relying on looks alone. Use the lightness control to lighten a background or darken text until the pair is easy to read, especially for small text.</p>
       <h3>Can I copy colour values straight into CSS?</h3>
       <p>Yes. HEX and RGB values paste directly into a stylesheet, and HSL is supported by every modern browser. The picker gives you all three formats so you can use whichever your project prefers.</p>
+      <h3>What is a color wheel and how do I use it?</h3>
+      <p>A color wheel arranges hues around a circle so you can see how colours relate. Click or drag on the wheel: the angle sets the hue and the distance from the centre sets saturation. The HEX, RGB and HSL values update as you move, and the harmonies below suggest matching palettes.</p>
+      <h3>How do I find complementary colours on the wheel?</h3>
+      <p>Pick a base colour on the wheel and the Complementary harmony shows the hue directly opposite it. Triadic and Tetradic schemes use evenly spaced points, Analogous uses neighbours, and Monochromatic varies lightness of a single hue. Click any swatch to use that colour.</p>
     </section>
   </div>
 </section>
@@ -711,6 +765,35 @@ function isLight(r, g, b) {
   return (r * 299 + g * 587 + b * 114) / 1000 > 128;
 }
 
+function hsvToRgb(h, s, v) {
+  s /= 100; v /= 100;
+  const c = v * s;
+  const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  const m = v - c;
+  let r, g, b;
+  if (h < 60) [r,g,b] = [c,x,0];
+  else if (h < 120) [r,g,b] = [x,c,0];
+  else if (h < 180) [r,g,b] = [0,c,x];
+  else if (h < 240) [r,g,b] = [0,x,c];
+  else if (h < 300) [r,g,b] = [x,0,c];
+  else [r,g,b] = [c,0,x];
+  return [Math.round((r+m)*255), Math.round((g+m)*255), Math.round((b+m)*255)];
+}
+
+function rgbToHsv(r, g, b) {
+  r/=255; g/=255; b/=255;
+  const max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min;
+  let h=0;
+  if (d!==0) {
+    if (max===r) h=60*(((g-b)/d)%6);
+    else if (max===g) h=60*((b-r)/d+2);
+    else h=60*((r-g)/d+4);
+    if (h<0) h+=360;
+  }
+  const s=max===0?0:d/max;
+  return [h, s*100, max*100];
+}
+
 function updateColor(r, g, b, save) {
   if (updating) return;
   updating = true;
@@ -741,6 +824,14 @@ function updateColor(r, g, b, save) {
 
   // Native picker
   document.getElementById('nativePicker').value = hex;
+
+  // Color wheel marker + S/V sliders
+  const [ch, cs, cv] = rgbToHsv(r, g, b);
+  updateWheelMarker(ch, cs);
+  document.getElementById('sSlider').value = Math.round(cs);
+  document.getElementById('vSlider').value = Math.round(cv);
+  document.getElementById('sVal').textContent = Math.round(cs);
+  document.getElementById('vVal').textContent = Math.round(cv);
 
   // Harmonies
   renderHarmonies(hex);
@@ -825,11 +916,14 @@ function renderHarmonies(hex) {
   const [h, s, l] = rgbToHsl(r, g, b);
   const el = document.getElementById('harmonies');
 
+  const ml = Math.max(12, Math.min(88, l));
   const harmonies = [
     { name: 'Complementary', colors: [(h + 180) % 360] },
-    { name: 'Triadic', colors: [(h + 120) % 360, (h + 240) % 360] },
     { name: 'Analogous', colors: [(h + 30) % 360, (h - 30 + 360) % 360] },
+    { name: 'Triadic', colors: [(h + 120) % 360, (h + 240) % 360] },
+    { name: 'Tetradic', colors: [(h + 90) % 360, (h + 180) % 360, (h + 270) % 360] },
     { name: 'Split Comp', colors: [(h + 150) % 360, (h + 210) % 360] },
+    { name: 'Monochromatic', colors: [h, h, h], lightness: [Math.max(12, ml - 24), ml, Math.min(88, ml + 24)] },
   ];
 
   let html = '';
@@ -837,14 +931,73 @@ function renderHarmonies(hex) {
     html += '<div class="harmony-group">';
     html += '<div class="harmony-label">' + harm.name + '</div>';
     html += '<div class="harmony-swatches">';
-    html += harm.colors.map(ch => {
-      const [cr, cg, cb] = hslToRgb(ch, s, l);
+    html += harm.colors.map((ch, idx) => {
+      const cl = harm.lightness ? harm.lightness[idx] : l;
+      const [cr, cg, cb] = hslToRgb(ch, s, cl);
       const chex = rgbToHex(cr, cg, cb);
       return '<div class="harmony-swatch" style="background:' + chex + '" onclick="pickHarmony(\'' + chex + '\')" title="' + chex + '"></div>';
     }).join('');
     html += '</div></div>';
   });
   el.innerHTML = html;
+}
+
+function drawWheel() {
+  const canvas = document.getElementById('wheelCanvas');
+  const ctx = canvas.getContext('2d');
+  const cx = 110, cy = 110, R = 108;
+  const img = ctx.createImageData(220, 220);
+  for (let y = 0; y < 220; y++) {
+    for (let x = 0; x < 220; x++) {
+      const dx = x - cx, dy = y - cy;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      const i = (y*220 + x) * 4;
+      if (dist > R) { img.data[i+3] = 0; continue; }
+      const hue = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
+      const sat = Math.min(dist / R, 1) * 100;
+      const [r, g, b] = hsvToRgb(hue, sat, 100);
+      img.data[i] = r; img.data[i+1] = g; img.data[i+2] = b; img.data[i+3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+function updateWheelMarker(h, s) {
+  const cx = 110, cy = 110, R = 108;
+  const rad = h * Math.PI / 180;
+  const dist = (s / 100) * R;
+  const x = cx + Math.cos(rad) * dist;
+  const y = cy + Math.sin(rad) * dist;
+  const m = document.getElementById('wheelMarker');
+  m.style.left = x + 'px';
+  m.style.top = y + 'px';
+}
+
+let wheelDragging = false;
+function wheelPick(e) {
+  const canvas = document.getElementById('wheelCanvas');
+  const rect = canvas.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * (220 / rect.width) - 110;
+  const y = (e.clientY - rect.top) * (220 / rect.height) - 110;
+  let dist = Math.sqrt(x*x + y*y);
+  if (dist > 108) dist = 108;
+  const hue = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  const sat = (dist / 108) * 100;
+  const v = parseInt(document.getElementById('vSlider').value, 10);
+  const [r, g, b] = hsvToRgb(hue, sat, v);
+  updateColor(r, g, b);
+}
+
+function handleSV() {
+  const s = parseInt(document.getElementById('sSlider').value, 10);
+  const v = parseInt(document.getElementById('vSlider').value, 10);
+  const [h] = rgbToHsv(
+    parseInt(document.getElementById('rSlider').value, 10),
+    parseInt(document.getElementById('gSlider').value, 10),
+    parseInt(document.getElementById('bSlider').value, 10)
+  );
+  const [r, g, b] = hsvToRgb(h, s, v);
+  updateColor(r, g, b);
 }
 
 function pickHarmony(hex) {
@@ -858,6 +1011,20 @@ document.getElementById('gSlider').addEventListener('input', handleSlider);
 document.getElementById('bSlider').addEventListener('input', handleSlider);
 document.getElementById('nativePicker').addEventListener('input', handleNativePicker);
 renderPalette();
+drawWheel();
+(function bindWheel() {
+  const canvas = document.getElementById('wheelCanvas');
+  canvas.addEventListener('pointerdown', function(e) {
+    wheelDragging = true;
+    canvas.setPointerCapture(e.pointerId);
+    wheelPick(e);
+  });
+  canvas.addEventListener('pointermove', function(e) { if (wheelDragging) wheelPick(e); });
+  canvas.addEventListener('pointerup', function() { wheelDragging = false; });
+  canvas.addEventListener('pointercancel', function() { wheelDragging = false; });
+  document.getElementById('sSlider').addEventListener('input', handleSV);
+  document.getElementById('vSlider').addEventListener('input', handleSV);
+})();
 updateColor(24, 95, 165);
 
 var darkModeKey = 'regex-dark-mode';
