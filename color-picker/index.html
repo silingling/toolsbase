@@ -1056,10 +1056,10 @@ function buildPalettePDF() {
   let hueName = 'Red';
   for (let k = 0; k < hueBands.length; k++) { if (hDeg < hueBands[k][0]) { hueName = hueBands[k][1]; break; } }
   const compDeg = (hDeg + 180) % 360;
-  // COLOR NOTES echoes the current selection: readable dark ink + pale tint of the same hue.
-  const noteInk = base.map(function(v) { return Math.min(1, v * 0.62 + 0.06); });
-  const noteInkSoft = base.map(function(v) { return Math.min(1, v * 0.55 + 0.22); });
-  const noteTint = base.map(function(v) { return 0.945 + v * 0.05; });
+  // COLOR NOTES uses the fixed ToolsBase theme green (same palette as the brand footer).
+  const noteInk = TEAL;                     // heading: theme green main tone
+  const noteInkSoft = TEAL_SOFT;            // subtext + border: theme green soft tone
+  const noteTint = [0.941, 0.976, 0.973];   // card fill: very pale theme green
   rule(226, 42, 553);
   T(42, 206, 9, 'F2', noteInk, 'COLOR NOTES');
   R(42, 158, 511, 38, noteTint);
