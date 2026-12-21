@@ -5,28 +5,38 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About ToolsBase — Free Tools, Methodology & Contact</title>
-  <meta name="description" content="About ToolsBase: free online calculators for work and study. Each tool shows its formula, assumptions and limits. Independent project maintained by an engineer.">
+  <meta name="description" content="About ToolsBase: 33 free online calculators, converters and developer tools that run privately in your browser. See our methodology, accuracy policy and contact details.">
   <link rel="canonical" href="https://toolsbase.uk/about">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsBase">
   <meta property="og:title" content="About ToolsBase — Free Tools, Methodology & Contact">
-  <meta property="og:description" content="About ToolsBase: free online calculators for work and study. Each tool shows its formula, assumptions and limits. Independent project maintained by an engineer.">
+  <meta property="og:description" content="About ToolsBase: 33 free online calculators, converters and developer tools that run privately in your browser. See our methodology, accuracy policy and contact details.">
   <meta property="og:url" content="https://toolsbase.uk/about">
   <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="About ToolsBase — Free Tools, Methodology & Contact">
-  <meta name="twitter:description" content="About ToolsBase: free online calculators for work and study. Each tool shows its formula, assumptions and limits. Independent project maintained by an engineer.">
+  <meta name="twitter:description" content="About ToolsBase: 33 free online calculators, converters and developer tools that run privately in your browser. See our methodology, accuracy policy and contact details.">
   <meta name="twitter:image" content="https://toolsbase.uk/assets/og-image.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "name": "About ToolsBase",
-    "description": "About ToolsBase, a collection of free online tools that run entirely in your browser, with methodology, sources, and contact information.",
+    "description": "About ToolsBase: 33 free online calculators, converters and developer tools that run privately in your browser, with published formulas, methodology and contact details.",
     "url": "https://toolsbase.uk/about",
     "inLanguage": "en",
-    "dateModified": "2026-12-05",
+    "dateModified": "2026-12-21",
+    "knowsAbout": [
+      "Online calculators",
+      "Unit conversion",
+      "Time zone conversion",
+      "Color wheel and palette generation",
+      "Regular expressions",
+      "JSON formatting and validation",
+      "File hashing and checksums",
+      "Image resizing and compression"
+    ],
     "publisher": {
       "@type": "Organization",
       "name": "ToolsBase",
@@ -267,6 +277,7 @@ nav .nav-links{margin-left:auto!important}
  
 /* round91: align static-page content with tool pages - left-aligned 760px card + menu right edge aligned to card */
 main .card{max-width:760px!important;margin-left:0!important;margin-right:0!important;padding:24px!important}
+main .card h3{font-size:15px!important;font-weight:600!important;margin:20px 0 8px!important;color:var(--ink)!important}
 nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
 
 /* mobile: remove default blue tap-highlight flash on tap */
@@ -292,24 +303,77 @@ nav .nav-links{margin-right:max(0px,calc(100% - 760px))!important}
     <div class="container">
       <div class="card">
         <h1>About ToolsBase</h1>
-        <p class="updated">Last updated: December 5, 2026</p>
+        <p class="updated">Last updated: December 21, 2026</p>
 
         <p>ToolsBase is a collection of simple, fast, and free online tools for everyone — built to solve everyday problems. No sign-ups, no bloat — just tools that work. Simple Tools. Everyday Solutions.</p>
 
         <p>Our mission is to provide high-quality web-based tools that are fast, easy to use, and process your input locally in the browser. Each tool is a self-contained HTML file; a few load a JavaScript library from a public CDN. See our <a href="/privacy" title="Privacy Policy for ToolsBase">Privacy Policy</a> for details.</p>
 
         <h2>What We Offer</h2>
-        <p>We currently host <strong>33 free tools</strong> across 5 categories:</p>
+        <p>We host <strong>33 free tools</strong> in five categories. Every one runs in your browser, needs no account, and is free to use as often as you like. Follow any link to see the tool, its options and the notes explaining how it works.</p>
+
+        <h3>Calculators</h3>
         <ul>
-          <li> Calculators — BMI, Tip, Percentage, Loan, Age &amp; Date, CRC, Hash</li>
-          <li> Converters — Unit, Time Zone, Number Base, Timestamp Converter</li>
-          <li> Creative — Color Picker, Password Generator, JSON ↔ CSV ↔ YAML, Random Picker, QR Code, Image Resizer, Image Compressor, ICO Maker, Aspect Ratio Calculator</li>
-          <li> Text — Word Counter, UUID, Countdown Timer</li>
-          <li> Developer — Regex Tester, Base64, Formats, HTML ↔ Markdown, Text Diff, Line Sorter, JSON Viewer &amp; Formatter, Robots.txt Generator, UTM Generator, JWT Decoder</li>
+          <li><a href="/loan-calculator/">Loan calculator</a> — monthly repayments, total interest and a full amortisation schedule in 12 currencies.</li>
+          <li><a href="/bmi-calculator/">BMI calculator</a> — body mass index with the standard underweight-to-obese bands.</li>
+          <li><a href="/tip-calculator/">Tip calculator</a> — tip, total bill and each person's share, with presets.</li>
+          <li><a href="/percentage-calculator/">Percentage calculator</a> — percentages, percentage change and percentage difference.</li>
+          <li><a href="/age-calculator/">Age &amp; date calculator</a> — exact age in years, months and days, or the interval between two dates.</li>
+          <li><a href="/crc-calculator/">CRC calculator</a> — CRC-8/16/32/64, Modbus, CCITT, BCC and LRC checksums from hex or ASCII.</li>
+          <li><a href="/file-hash/">Hash calculator</a> — SHA-1/256/384/512, MD5, RIPEMD-160, ED2K and CRC-32 for files, hex or text.</li>
+        </ul>
+
+        <h3>Converters</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit converter</a> — length, weight, temperature, area, volume and speed.</li>
+          <li><a href="/timezone-converter/">Time Zone Converter</a> — live time in 30 cities, time differences and a 12/24-hour clock.</li>
+          <li><a href="/number-base/">Number base converter</a> — binary, octal, decimal, hex and any base from 2 to 62.</li>
+          <li><a href="/timestamp-converter/">Timestamp converter</a> — Unix/epoch to date and back, seconds or milliseconds, UTC or local, with batch conversion.</li>
+        </ul>
+
+        <h3>Creative</h3>
+        <ul>
+          <li><a href="/color-picker/">Color picker</a> — interactive colour wheel, HEX/RGB/HSL conversion, six harmonies and a one-page A4 palette PDF export.</li>
+          <li><a href="/password-generator/">Password generator</a> — strong random passwords with custom length and character sets.</li>
+          <li><a href="/json-csv-yaml/">JSON ↔ CSV ↔ YAML</a> — convert between three data formats with auto-detect and validation.</li>
+          <li><a href="/random-picker/">Random picker</a> — spin the wheel or draw a name instantly.</li>
+          <li><a href="/qr-code-generator/">QR code generator</a> — create and download QR codes with a custom size.</li>
+          <li><a href="/image-resizer/">Image resizer</a> — resize to exact pixels with one-click presets for X, Instagram, Facebook and more.</li>
+          <li><a href="/image-compressor/">Image compressor</a> — shrink JPG/PNG/WebP photos to an exact target size in KB.</li>
+          <li><a href="/ico-maker/">ICO maker</a> — turn any image into an ICO icon or favicon with multiple sizes.</li>
+          <li><a href="/aspect-ratio-calculator/">Aspect ratio calculator</a> — find and simplify an image's ratio, with 16:9 and other presets.</li>
+        </ul>
+
+        <h3>Text</h3>
+        <ul>
+          <li><a href="/word-counter/">Word counter</a> — words, characters, sentences, paragraphs and reading time.</li>
+          <li><a href="/uuid-generator/">UUID generator</a> — random UUID/GUID v4 identifiers in bulk, with several output formats.</li>
+          <li><a href="/countdown-timer/">Countdown timer</a> — countdown and stopwatch with laps and presets.</li>
+        </ul>
+
+        <h3>Developer</h3>
+        <ul>
+          <li><a href="/regex-tester/">Regex tester</a> — test JavaScript regular expressions with live match highlighting.</li>
+          <li><a href="/base64-converter/">Base64 encoder / decoder</a> — encode and decode text in real time.</li>
+          <li><a href="/formats-converter/">Formats converter</a> — switch between camelCase, snake_case, kebab-case and other naming styles.</li>
+          <li><a href="/html-markdown-converter/">HTML ↔ Markdown</a> — convert in both directions instantly.</li>
+          <li><a href="/text-diff/">Text diff</a> — compare two texts side by side with changes highlighted.</li>
+          <li><a href="/line-sorter/">Line sorter</a> — sort, deduplicate and shuffle lines.</li>
+          <li><a href="/json-viewer/">JSON viewer</a> — validate, format and beautify JSON with a collapsible tree view.</li>
+          <li><a href="/robots-txt-generator/">Robots.txt generator</a> — build a valid robots.txt with Allow/Disallow rules and a sitemap URL.</li>
+          <li><a href="/utm-generator/">UTM generator</a> — build campaign tracking URLs with one-click presets.</li>
+          <li><a href="/jwt-decoder/">JWT decoder</a> — decode a JWT's header and payload into readable JSON.</li>
         </ul>
 
         <h2>How Our Tools Work</h2>
         <p>Every tool on ToolsBase runs entirely in your browser. We do not operate servers that receive your input, and we do not store the numbers, text, or files you enter. This is not a marketing claim — it is how the code is written: each tool is a self-contained HTML page whose calculations are performed by JavaScript on your own device.</p>
+        <h2>Why choose ToolsBase</h2>
+        <ul>
+          <li><strong>Private by design.</strong> Your input stays on your device. Nothing you type, paste or upload is sent to a server.</li>
+          <li><strong>No account, no paywall.</strong> Every tool is free and open to everyone, with no sign-up and no usage limit.</li>
+          <li><strong>Transparent methods.</strong> Each calculator shows the formula, assumptions and limits behind its result, so you can see how a number is produced rather than trusting a black box.</li>
+          <li><strong>Built on standards.</strong> We use published formulas, standards and browser APIs — not proprietary hidden methods — and review tools when those standards change.</li>
+        </ul>
 
         <h2>Who maintains ToolsBase</h2>
         <p>ToolsBase is maintained by an engineer with a background in electrical engineering. It is an independent project, built around calculation and conversion problems that come up in everyday work and study. Each tool documents the formula, assumptions and limits it uses, so you can see how a result is produced rather than trusting a black box.</p>
