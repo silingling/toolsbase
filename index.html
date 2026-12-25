@@ -6,19 +6,19 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 
 <title>ToolsBase — Free Online Tools, Calculators &amp; Image Editor</title>
-<meta name="description" content="33 free online tools: calculators, converters, JSON and text utilities, an image resizer with one-click social sizes, plus JWT, UTM, timestamp and favicon tools. Free, no sign-up, all in your browser.">
-<meta name="keywords" content="free online tools, image resizer, social media image sizes, resize photo to exact pixels, compress image, remove image background, CRC calculator Modbus, file hash ED2K checksum, number base converter binary hex, loan calculator 12 currencies, random name picker wheel, no sign up, browser based, private, calculators, converters, JSON tools">
+<meta name="description" content="33 free online tools: calculators, converters, JSON and text utilities, an image resizer, compressor, ICO maker, QR and UTM tools. Free, no sign-up, in-browser.">
+<meta name="keywords" content="free online tools, image resizer, compressor, ICO maker, JSON tools, QR code, no sign up">
 <link rel="canonical" href="https://toolsbase.uk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolsBase">
 <meta property="og:title" content="ToolsBase — Free Online Tools, Calculators &amp; Image Editor">
-<meta property="og:description" content="33 free online tools, including an image resizer with one-click social media sizes for X, Instagram, Facebook, LinkedIn, YouTube, TikTok and Pinterest. No sign-up, no paywall, all in your browser.">
+<meta property="og:description" content="33 free online tools: calculators, converters, JSON and text utilities, an image resizer, compressor, ICO maker, QR and UTM tools. Free, no sign-up, in-browser.">
 <meta property="og:url" content="https://toolsbase.uk/">
 <meta property="og:image" content="https://toolsbase.uk/assets/og-image.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="ToolsBase — Free Online Tools, Calculators &amp; Image Editor">
 <meta name="twitter:image" content="https://toolsbase.uk/assets/og-image.png">
-<meta name="twitter:description" content="33 free online tools, including an image resizer with one-click social media sizes. No sign-up, no paywall, all in your browser.">
+<meta name="twitter:description" content="33 free online tools: calculators, converters, JSON and text utilities, an image resizer, compressor, ICO maker, QR and UTM tools. Free, no sign-up, in-browser.">
 
 <style>
 /* ToolsBase · scientific aesthetic (2026-11-30) */
@@ -339,6 +339,21 @@ html.tree-ready main>.secondary>.container::before{left:0;right:0}
 .hero p:not(.tagline),.intro-lead,.narrative p,.faq .faq-a{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;word-break:normal}
 /* mobile: remove default blue tap-highlight flash on tap */
 *{-webkit-tap-highlight-color:transparent}
+
+/* Popular Tools: top-of-page card row highlighting tools with real click demand */
+.popular{margin-top:20px}
+.popular-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.popular-head h2{font-size:18px;font-weight:600;color:var(--ink);letter-spacing:-.2px;margin:0}
+.popular-head .num{font-size:15px;font-weight:700;color:#fff;background:var(--accent);padding:4px 11px;border-radius:5px;letter-spacing:.4px}
+.popular-head .hint{margin-left:auto;font-size:14px;color:var(--faint)}
+.popular-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.popular-card{display:block;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:14px 16px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.popular-card:hover{border-color:var(--accent);box-shadow:0 3px 12px rgba(14,124,123,.10);transform:translateY(-1px);text-decoration:none}
+.popular-card .pt{font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-.2px}
+.popular-card:hover .pt{color:var(--accent-dark)}
+.popular-card .pd{font-size:14px;color:var(--muted);margin-top:3px;line-height:1.45}
+@media(max-width:760px){.popular-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.popular-grid{grid-template-columns:1fr}.popular-head .hint{display:none}}
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <meta name="theme-color" content="#0E7C7B"></head>
@@ -371,6 +386,18 @@ html.tree-ready main>.secondary>.container::before{left:0;right:0}
 <main class="container">
 
   <div id="emptyState" class="empty" style="display:none"></div>
+
+  <section class="popular" aria-label="Popular tools">
+    <div class="popular-head"><span class="num">★</span><h2>Popular Tools</h2><span class="hint">Most used on ToolsBase</span></div>
+    <div class="popular-grid">
+      <a class="popular-card" href="/timezone-converter/"><div class="pt">Time Zone Converter</div><div class="pd">World clock &amp; time difference</div></a>
+      <a class="popular-card" href="/countdown-timer/"><div class="pt">Countdown Timer</div><div class="pd">Timer, stopwatch &amp; laps</div></a>
+      <a class="popular-card" href="/ico-maker/"><div class="pt">ICO Maker</div><div class="pd">Create .ico icons &amp; favicons</div></a>
+      <a class="popular-card" href="/loan-calculator/"><div class="pt">Loan Calculator</div><div class="pd">Monthly repayment &amp; APR</div></a>
+      <a class="popular-card" href="/image-compressor/"><div class="pt">Image Compressor</div><div class="pd">Shrink JPG, PNG &amp; WebP to KB</div></a>
+      <a class="popular-card" href="/uuid-generator/"><div class="pt">UUID Generator</div><div class="pd">Instant UUID v4, client-side</div></a>
+    </div>
+  </section>
 
   <section class="group" data-group="calc">
     <div class="group-head"><span class="num">01</span><h2>Calculators</h2><span class="count">07 TOOLS</span></div>
@@ -600,7 +627,7 @@ html.tree-ready main>.secondary>.container::before{left:0;right:0}
     </div>
   </div>
 </footer>
-<script>(function(){var input=document.getElementById('toolSearch'),rows=document.querySelectorAll('.tool-row'),groups=document.querySelectorAll('.group'),empty=document.getElementById('emptyState');input.addEventListener('input',function(){var q=(input.value||'').toLowerCase().trim(),n=0;rows.forEach(function(r){var hit=(r.dataset.name+' '+r.dataset.desc).indexOf(q)>-1;r.style.display=hit?'':'none';if(hit)n++;});groups.forEach(function(g){var any=Array.prototype.some.call(g.querySelectorAll('.tool-row'),function(r){return r.style.display!=='none';});g.style.display=any?'':'none';});if(n===0){empty.textContent='No tools match that search.';empty.style.display='block';}else{empty.textContent='';empty.style.display='none';}});})();</script>
+<script>(function(){var input=document.getElementById('toolSearch'),rows=document.querySelectorAll('.tool-row'),groups=document.querySelectorAll('.group'),popular=document.querySelector('.popular'),empty=document.getElementById('emptyState');input.addEventListener('input',function(){var q=(input.value||'').toLowerCase().trim(),n=0;if(popular)popular.style.display=q?'none':'';rows.forEach(function(r){var hit=(r.dataset.name+' '+r.dataset.desc).indexOf(q)>-1;r.style.display=hit?'':'none';if(hit)n++;});groups.forEach(function(g){var any=Array.prototype.some.call(g.querySelectorAll('.tool-row'),function(r){return r.style.display!=='none';});g.style.display=any?'':'none';});if(n===0){empty.textContent='No tools match that search.';empty.style.display='block';}else{empty.textContent='';empty.style.display='none';}});})();</script>
 <script>
 /* round77: derive tool-count copy from the actual number of tool rows, so it stays in sync when tools are added */
 (function(){
